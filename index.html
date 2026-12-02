@@ -259,6 +259,88 @@ button,input,select,textarea{font-family:inherit;}
   .det-cats{grid-template-columns:1fr 1fr;}
 }
 
+/* PORTADA */
+.home-hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 30px;color:#fff;margin-bottom:16px;
+  background:radial-gradient(circle at 15% 20%,rgba(108,92,231,.55) 0%,transparent 50%),radial-gradient(circle at 85% 85%,rgba(0,205,148,.45) 0%,transparent 55%),linear-gradient(135deg,#1a2340 0%,#2a3870 100%);
+  background-size:200% 200%,200% 200%,100% 100%;animation:meshShift 20s ease-in-out infinite;box-shadow:var(--shadow-lg);}
+.home-hero .hh-date{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}
+.home-hero h1{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:6px 0 6px;}
+.home-hero p{font-size:14px;opacity:.85;max-width:560px;line-height:1.5;}
+.home-hero .hh-emoji{position:absolute;right:30px;top:50%;transform:translateY(-50%);font-size:90px;opacity:.95;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25));animation:floaty 5s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(-50%) rotate(-4deg);}50%{transform:translateY(-58%) rotate(4deg);}}
+.hh-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.hh-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;color:#fff;}
+.hh-chip:hover{background:#fff;color:#1a2340;}
+.home-live{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px;}
+.live-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;position:relative;overflow:hidden;}
+.live-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.live-card .lc-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px;}
+.live-card .lc-lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.live-card .lc-val{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-top:2px;}
+.live-card .lc-sub{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.up{color:#c0392b;font-weight:800;} .down{color:var(--avanza-md);font-weight:800;}
+.home-h2{font-size:13px;font-weight:800;margin:4px 0 10px;display:flex;align-items:center;gap:8px;}
+.home-h2 span{font-size:11.5px;color:var(--muted);font-weight:500;}
+.mod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+.mod-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;}
+.mod-card::after{content:'';position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:var(--mc-bg);}
+.mod-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1;}
+.mod-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--mc-bg);}
+.mod-title{font-size:17px;font-weight:800;letter-spacing:-.3px;}
+.mod-desc{font-size:12.5px;color:var(--muted);line-height:1.45;}
+.steps{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1;}
+.step{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;line-height:1.4;}
+.step b{display:inline-flex;flex-shrink:0;width:22px;height:22px;border-radius:7px;align-items:center;justify-content:center;font-size:11px;color:#fff;background:var(--mc);}
+.mod-card .btn.primary{align-self:flex-start;background:var(--mc);border-color:var(--mc);position:relative;z-index:1;}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.tip{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:12px 14px;font-size:12px;line-height:1.45;color:var(--text);}
+.tip .t-ico{font-size:18px;margin-bottom:4px;}
+@media (max-width:900px){
+  .home-live{grid-template-columns:1fr 1fr;}
+  .mod-grid,.tips{grid-template-columns:1fr;}
+  .home-hero{padding:22px 20px;}
+  .home-hero h1{font-size:24px;}
+  .home-hero .hh-emoji{font-size:54px;right:14px;top:26px;transform:none;animation:none;}
+}
+
+/* PLANILLA MENSUAL */
+.ll-tabs{display:inline-flex;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:3px;margin-bottom:12px;}
+.ll-tabs button{border:none;background:none;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;}
+.ll-tabs button.active{background:var(--impulsa);color:#fff;}
+.pm-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:auto;max-height:72vh;}
+.pm{border-collapse:separate;border-spacing:0;font-size:12px;}
+.pm th,.pm td{border-bottom:1px solid var(--border);border-right:1px solid var(--border);}
+.pm thead th{position:sticky;top:0;background:var(--white);z-index:3;padding:6px 2px;text-align:center;min-width:40px;}
+.pm thead th .d-n{font-size:13px;font-weight:800;}
+.pm thead th .d-w{font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;}
+.pm thead th.sat{background:#f4f0fd;}
+[data-theme="dark"] .pm thead th.sat{background:#231f36;}
+.pm thead th.today .d-n{background:var(--impulsa);color:#fff;border-radius:7px;padding:0 5px;}
+.pm .c-name{position:sticky;left:0;background:var(--card);z-index:2;text-align:left;padding:6px 12px;font-weight:700;white-space:nowrap;min-width:210px;max-width:240px;overflow:hidden;text-overflow:ellipsis;}
+.pm thead th.c-name{z-index:4;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.pm .c-tot{position:sticky;right:0;background:var(--white);font-weight:800;text-align:center;min-width:52px;z-index:2;}
+.pm td.cell{height:34px;min-width:40px;text-align:center;cursor:pointer;transition:background .1s;padding:2px;}
+.pm td.cell:hover{background:var(--slot-hover);}
+.pm td.cell.sat{background:rgba(142,107,216,.05);}
+.pm td.cell.future{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(100,116,139,.04) 5px 10px);}
+.pm td.cell.week-start{border-left:2px solid var(--border);}
+.pm tr:hover .c-name{color:var(--impulsa);}
+.dots{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;}
+.dot{min-width:15px;height:15px;border-radius:5px;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 3px;}
+.pm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.pm-month{font-size:17px;font-weight:800;letter-spacing:-.3px;min-width:170px;text-align:center;text-transform:capitalize;}
+.pm-new{font-size:10.5px;font-weight:800;background:var(--avanza-lt);color:var(--avanza-md);padding:3px 8px;border-radius:7px;}
+.cat-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.cat-btn{border:2px solid var(--border);background:var(--white);border-radius:12px;padding:12px 10px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;transition:.12s;color:var(--text);}
+.cat-btn:hover{border-color:var(--cc);}
+.cat-btn.sel{border-color:var(--cc);background:var(--cbg);color:var(--cc);}
+.cat-btn i{width:12px;height:12px;border-radius:4px;background:var(--cc);flex-shrink:0;}
+.exist{margin-bottom:12px;}
+.exist .det-item{justify-content:flex-start;}
+.anular{margin-left:auto;border:none;background:none;color:var(--danger);font-size:11.5px;font-weight:700;cursor:pointer;padding:4px 6px;border-radius:7px;}
+.anular:hover{background:var(--danger-lt);}
+@media (max-width:700px){ .pm .c-name{min-width:130px;max-width:140px;font-size:11px;} }
+
 /* HISTORIAL */
 .hist-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px 0;}
 .hist-row{display:grid;grid-template-columns:140px 100px 1fr;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);font-size:12.5px;align-items:center;}
@@ -392,8 +474,9 @@ button,input,select,textarea{font-family:inherit;}
       <div class="sb-sub">CAT · Jerárquicos Salud</div>
     </div>
     <nav class="sb-nav">
+      <div class="nav-item" data-view="inicio" onclick="goView('inicio')"><span class="ni-icon">🏠</span>Inicio</div>
       <div class="sb-section">Organización</div>
-      <div class="nav-item active" data-view="sala" onclick="goView('sala')"><span class="ni-icon">🗓️</span>Sala de reuniones</div>
+      <div class="nav-item" data-view="sala" onclick="goView('sala')"><span class="ni-icon">🗓️</span>Sala de reuniones</div>
       <div class="nav-item" data-view="mias" onclick="goView('mias')"><span class="ni-icon">⭐</span>Mis reservas</div>
       <div class="nav-item" data-view="historial" onclick="goView('historial')"><span class="ni-icon">🕘</span>Historial</div>
       <div class="sb-section">Colaboradores</div>
@@ -422,8 +505,56 @@ button,input,select,textarea{font-family:inherit;}
     </header>
 
     <div class="content">
+      <!-- PORTADA -->
+      <section id="view-inicio">
+        <div class="home-hero">
+          <div class="hh-date" id="hh-date"></div>
+          <h1 id="hh-hello">¡Hola!</h1>
+          <p>Este es el espacio compartido de <b>Supervisores, Jefes y Subgerencia</b> del CAT. Desde acá reservás la sala de reuniones y seguís los llamados de atención de los colaboradores. Todo lo que cargás lo ven los demás al instante.</p>
+          <div class="hh-chips">
+            <span class="hh-chip" onclick="goView('sala');setTimeout(openNew,150)">⚡ Reservar la sala</span>
+            <span class="hh-chip" onclick="goView('llamados');setTimeout(()=>llOpenAdd(),300)">＋ Cargar un llamado</span>
+            <span class="hh-chip" onclick="goView('mias')">⭐ Mis reservas</span>
+          </div>
+          <div class="hh-emoji">🗂️</div>
+        </div>
+        <div class="home-live" id="home-live"></div>
+
+        <div class="home-h2">🧭 ¿Cómo se usa? <span>Dos módulos, tres pasos cada uno</span></div>
+        <div class="mod-grid">
+          <div class="mod-card" style="--mc:#5b9bd5;--mc-bg:rgba(91,155,213,.12)">
+            <div class="mod-top"><div class="mod-ico">🗓️</div><div><div class="mod-title">Sala de reuniones</div><div class="mod-desc">Turnos de 30 minutos, de lunes a sábado de 07 a 20 hs.</div></div></div>
+            <div class="steps">
+              <div class="step"><b>1</b><div>Elegí el día en el calendario (<b style="all:unset;font-weight:700">Mes</b>, Semana o Día).</div></div>
+              <div class="step"><b>2</b><div>Tocá un turno libre (verde) o el <b style="all:unset;font-weight:700">＋</b> del día. En compu podés arrastrar para tomar varios turnos.</div></div>
+              <div class="step"><b>3</b><div>Poné el motivo y guardá. Si choca con otra reserva, te avisa antes. Después podés editarla, cancelarla o bajarla en PDF.</div></div>
+            </div>
+            <button class="btn primary" onclick="goView('sala')">Ir a la sala →</button>
+          </div>
+          <div class="mod-card" style="--mc:#e8618c;--mc-bg:rgba(232,97,140,.10)">
+            <div class="mod-top"><div class="mod-ico">⚠️</div><div><div class="mod-title">Llamados de atención</div><div class="mod-desc">Reclamos mal generados, pedidos devueltos, errores de información y alertas actitudinales.</div></div></div>
+            <div class="steps">
+              <div class="step"><b>1</b><div>Entrá a <b style="all:unset;font-weight:700">Planilla mensual</b> y elegí el mes. Los meses nuevos se arman solos, de lunes a sábado.</div></div>
+              <div class="step"><b>2</b><div>Tocá el casillero del colaborador en el día que corresponde.</div></div>
+              <div class="step"><b>3</b><div>Elegí la categoría y guardá. En <b style="all:unset;font-weight:700">Resumen</b> ves el ranking, la evolución y el detalle de cada uno.</div></div>
+            </div>
+            <button class="btn primary" onclick="goView('llamados')">Ir a llamados →</button>
+          </div>
+        </div>
+
+        <div class="home-h2">💡 Tips rápidos</div>
+        <div class="tips">
+          <div class="tip"><div class="t-ico">🔴</div>La línea roja en la grilla marca la hora actual. Lo rayado ya pasó y no se puede reservar.</div>
+          <div class="tip"><div class="t-ico">⏹️</div>¿Terminaron antes? Abrí la reserva y tocá <b>Terminamos antes</b>: la sala queda libre para otro.</div>
+          <div class="tip"><div class="t-ico">🔍</div>En Llamados podés buscar por nombre sin importar tildes, y tocar un mes del gráfico para filtrar.</div>
+          <div class="tip"><div class="t-ico">🧾</div>Nada se borra del todo: las reservas canceladas y los llamados anulados quedan registrados.</div>
+          <div class="tip"><div class="t-ico">🌓</div>Arriba a la derecha tenés el modo oscuro, y tocando tu nombre cambiás de usuario.</div>
+          <div class="tip"><div class="t-ico">📱</div>Funciona en el celu: agregala a la pantalla de inicio desde el menú del navegador.</div>
+        </div>
+      </section>
+
       <!-- VISTA SALA -->
-      <section id="view-sala">
+      <section id="view-sala" style="display:none">
         <div class="hero">
           <div class="status-card free" id="status-card">
             <div class="sc-label" id="sc-label">Ahora</div>
@@ -469,6 +600,26 @@ button,input,select,textarea{font-family:inherit;}
 
       <!-- LLAMADOS DE ATENCIÓN -->
       <section id="view-llamados" style="display:none">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="ll-tabs"><button data-tab="resumen" class="active" onclick="llTab('resumen')">📊 Resumen</button><button data-tab="planilla" onclick="llTab('planilla')">🗓️ Planilla mensual</button></div>
+          <div class="tb-spacer"></div>
+          <button class="btn primary" style="margin-bottom:12px" onclick="llOpenAdd()">＋ Cargar llamado</button>
+        </div>
+        <div id="ll-planilla" style="display:none">
+          <div class="pm-bar">
+            <button class="btn icon" onclick="pmShift(-1)">‹</button>
+            <div class="pm-month" id="pm-month"></div>
+            <button class="btn icon" onclick="pmShift(1)">›</button>
+            <button class="btn" onclick="pmToday()">Mes actual</button>
+            <span id="pm-badge"></span>
+            <div class="search" style="max-width:300px"><input id="pm-q" placeholder="Buscar colaborador…" oninput="renderPM()"></div>
+            <label style="font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="pm-solo" onchange="renderPM()"> Solo con llamados</label>
+            <div class="tb-spacer"></div>
+            <button class="btn" onclick="pmAddColab()">＋ Colaborador</button>
+          </div>
+          <div class="pm-wrap"><table class="pm" id="pm-table"></table></div>
+        </div>
+        <div id="ll-resumen">
         <div class="kpis" id="ll-kpis"></div>
         <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div><div class="ll-count" id="ll-legend"></div></div><div class="evo-bars" id="ll-evo"></div></div>
         <div class="ll-toolbar">
@@ -480,6 +631,7 @@ button,input,select,textarea{font-family:inherit;}
           <button class="btn" onclick="llReset()">Limpiar filtros</button>
         </div>
         <div class="ll-table-wrap"><table class="ll-table" id="ll-table"></table></div>
+        </div>
       </section>
 
       <!-- HISTORIAL -->
@@ -557,6 +709,29 @@ button,input,select,textarea{font-family:inherit;}
   </div>
 </div>
 
+<div class="overlay" id="m-lladd" onclick="if(event.target===this)closeModal('m-lladd')">
+  <div class="modal">
+    <div class="m-head"><div><h3 id="la-title">Cargar llamado de atención</h3><div class="m-sub" id="la-sub">De lunes a sábado</div></div><button class="m-close" onclick="closeModal('m-lladd')">✕</button></div>
+    <div class="m-body">
+      <div class="exist" id="la-exist"></div>
+      <div class="warn" id="la-warn"></div>
+      <div class="field" id="la-colab-f"><label>Colaborador</label><input id="la-colab" list="la-colabs" placeholder="Escribí para buscar…" autocomplete="off"><datalist id="la-colabs"></datalist></div>
+      <div class="field" id="la-fecha-f"><label>Fecha</label><input type="date" id="la-fecha"></div>
+      <div class="field"><label>Categoría</label></div>
+      <div class="cat-btns" id="la-cats"></div>
+      <div class="row2">
+        <div class="field"><label>Cantidad</label><select id="la-cant"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label>Marca</label><select id="la-marca"><option value="">Sin marca</option><option>*</option><option>**</option><option>***</option></select></div>
+      </div>
+      <div class="field"><label>Observación (opcional)</label><input id="la-nota" maxlength="200" placeholder="Ej: N° de reclamo, detalle breve…"></div>
+    </div>
+    <div class="m-foot">
+      <button class="btn" onclick="closeModal('m-lladd')">Cerrar</button>
+      <button class="btn primary" id="la-save" onclick="llSave()">Guardar llamado</button>
+    </div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -583,7 +758,7 @@ const DOW_SHORT = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 // ═══════════════════════════════════════════════════════════════
 const S = {
   user: localStorage.getItem('sala_user') || '',
-  view: 'sala', mode: localStorage.getItem('sala_mode') || 'mes',
+  view: 'inicio', mode: localStorage.getItem('sala_mode') || 'mes',
   date: todayStr(), salaId: null,
   salas: [], personas: [], reservas: [], historial: [],
   current: null, editingId: null, drag: null,
@@ -637,7 +812,7 @@ document.getElementById('g-p').addEventListener('keydown', e => { if (e.key === 
 async function afterGate(){
   await loadBase();
   if (!S.user || !S.personas.some(p => p.nombre === S.user)) showWho(); else updateBadge();
-  await loadReservas();
+  goView('inicio');
   subscribeRealtime();
 }
 
@@ -686,7 +861,7 @@ async function loadBase(){
 }
 
 function rangeForView(){
-  if (S.view === 'mias') return [todayStr(), addDays(todayStr(), 120)];
+  if (S.view === 'mias' || S.view === 'inicio') return [todayStr(), addDays(todayStr(), 120)];
   if (S.mode === 'semana'){ const ws = weekStart(S.date); return [ws, addDays(ws, 7)]; }
   if (S.mode === 'mes'){ const ms = weekStart(S.date.slice(0,8)+'01'); return [ms, addDays(ms, 42)]; }
   // día: siempre incluye hoy para el panel "Ahora"
@@ -711,6 +886,7 @@ let channel = null, pollTimer = null;
 function subscribeRealtime(){
   channel = sb.channel('sala_reservas_live')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'sala_reservas' }, () => loadReservas())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'sj_llamados' }, () => { if (LL.data) loadLL(true); })
     .subscribe(status => setLive(status === 'SUBSCRIBED'));
   // respaldo por si se corta el tiempo real
   pollTimer = setInterval(loadReservas, 45000);
@@ -727,11 +903,15 @@ function setLive(on){
 function goView(v){
   S.view = v;
   document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
-  ['sala','mias','historial','llamados'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
-  document.getElementById('tb-title').textContent = {sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios', llamados:'Llamados de atención'}[v];
-  document.querySelector('.tb-sub').textContent = v === 'llamados' ? 'Por colaborador · desde julio 2025' : 'Turnos de 30 minutos · visibles para todos';
+  ['inicio','sala','mias','historial','llamados'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
+  document.getElementById('tb-title').textContent = {inicio:'Inicio', sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios', llamados:'Llamados de atención'}[v];
+  document.querySelector('.tb-sub').textContent = v === 'llamados' ? 'Por colaborador · lunes a sábado' : v === 'inicio' ? 'Supervisores, Jefes y Subgerencia' : 'Turnos de 30 minutos · visibles para todos';
   toggleSidebar(false);
-  if (v === 'historial') loadHistorial(); else if (v === 'llamados') loadLL(); else loadReservas();
+  window.scrollTo(0, 0);
+  if (v === 'historial') loadHistorial();
+  else if (v === 'llamados') loadLL();
+  else if (v === 'inicio'){ loadReservas(); loadLL(); }
+  else loadReservas();
 }
 function setMode(m){ S.mode = m; localStorage.setItem('sala_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === m)); loadReservas(); }
 function setDate(d){ if (!d) return; S.date = d; loadReservas(); }
@@ -754,6 +934,7 @@ function resOfDay(dateStr, salaId = S.salaId){
 
 function render(){
   if (S.view === 'mias') return renderMias();
+  if (S.view === 'inicio') return renderHome();
   if (S.view !== 'sala') return;
   renderStatus();
   document.getElementById('date-pick').value = S.date;
@@ -1230,14 +1411,19 @@ function normTxt(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,''
 
 async function loadLL(force){
   if (LL.data && !force){ renderLL(); return; }
+  if (force && LL.data && !LL.loading) LL.silent = true;
   if (LL.loading) return; LL.loading = true;
-  document.getElementById('ll-table').innerHTML = '<tbody><tr><td class="ll-empty">Cargando…</td></tr></tbody>';
+  if (!LL.silent) document.getElementById('ll-table').innerHTML = '<tbody><tr><td class="ll-empty">Cargando…</td></tr></tbody>';
+  LL.silent = false;
   const all = []; let from = 0;
   while (true){
-    const { data, error } = await sb.from('sj_llamados').select('fecha,mes,colaborador,categoria,cantidad,marca').order('id').range(from, from + 999);
+    const { data, error } = await sb.from('sj_llamados').select('id,fecha,mes,colaborador,categoria,cantidad,marca,nota,cargado_por,created_at,origen').eq('anulado', false).order('id').range(from, from + 999);
     if (error){ LL.loading = false; toast('No se pudieron cargar los llamados', 'err'); return; }
     all.push(...data); if (data.length < 1000) break; from += 1000;
   }
+  const cq = await sb.from('sj_colaboradores').select('nombre,activo').order('nombre');
+  LL.colabs = cq.error ? [...new Set(all.map(r => r.colaborador))].sort().map(n => ({ nombre: n, activo: true })) : cq.data;
+  document.getElementById('la-colabs').innerHTML = LL.colabs.filter(c => c.activo).map(c => `<option value="${esc(c.nombre)}">`).join('');
   LL.data = all; LL.loading = false;
   const meses = [...new Set(all.map(r => r.mes))].sort().reverse();
   document.getElementById('ll-mes').innerHTML = '<option value="">Todos los meses</option>' + meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
@@ -1251,6 +1437,8 @@ function llSort(k){ if (LL.sort === k) LL.dir *= -1; else { LL.sort = k; LL.dir 
 
 function renderLL(){
   if (!LL.data) return;
+  if (S.view === 'inicio') return renderHome();
+  if (LL.tab === 'planilla') renderPM();
   document.getElementById('ll-mes').value = LL.mes;
   const base = LL.data.filter(r => !LL.mes || r.mes === LL.mes);
   const rows = base.filter(r => !LL.cat || r.categoria === LL.cat);
@@ -1334,7 +1522,8 @@ function llDetail(nombre){
       ms.map(r => { const c = LL_CATS.find(x => x.k === r.categoria);
         return `<div class="det-item"><span class="di-date">${r.fecha ? fmtShort(r.fecha) : 'Sin fecha'}</span>
           <span class="cat-pill" style="background:${c.bg};color:${c.c}">● ${r.categoria}</span>
-          ${r.marca ? `<span class="mark" title="Marcado con ${r.marca} en la planilla original">${r.marca}</span>` : ''}
+          ${r.marca ? `<span class="mark" title="Marcado con ${r.marca}">${r.marca}</span>` : ''}
+          ${r.nota ? `<span style="color:var(--muted);font-size:11.5px">${esc(r.nota)}</span>` : ''}
           <span class="di-q">${r.cantidad > 1 ? '×' + r.cantidad : ''}</span></div>`; }).join('') + '</div>';
   });
   document.getElementById('ll-d-body').innerHTML = html;
@@ -1342,11 +1531,175 @@ function llDetail(nombre){
 }
 
 // ═══════════════════════════════════════════════════════════════
+// PLANILLA MENSUAL + CARGA DE LLAMADOS
+// ═══════════════════════════════════════════════════════════════
+LL.tab = 'resumen'; LL.pm = todayStr().slice(0,7);
+function llTab(t){
+  LL.tab = t;
+  document.querySelectorAll('.ll-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  document.getElementById('ll-planilla').style.display = t === 'planilla' ? '' : 'none';
+  document.getElementById('ll-resumen').style.display = t === 'resumen' ? '' : 'none';
+  if (LL.data) renderLL();
+}
+function pmShift(n){ const [y, m] = LL.pm.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); LL.pm = d.toISOString().slice(0,7); renderPM(); }
+function pmToday(){ LL.pm = todayStr().slice(0,7); renderPM(); }
+function monthDays(ym){ // lunes a sábado
+  const out = []; let d = ym + '-01';
+  while (d.slice(0,7) === ym){ if (dow(d) !== 0) out.push(d); d = addDays(d, 1); }
+  return out;
+}
+function renderPM(){
+  if (!LL.data) return;
+  const ym = LL.pm, days = monthDays(ym), t = todayStr();
+  document.getElementById('pm-month').textContent = mesLbl(ym);
+  const has = LL.data.some(r => r.mes === ym);
+  document.getElementById('pm-badge').innerHTML = has ? '' : `<span class="pm-new">✨ Mes nuevo · ${days.length} días hábiles (lun a sáb)</span>`;
+  const q = normTxt(document.getElementById('pm-q').value.trim());
+  const solo = document.getElementById('pm-solo').checked;
+  const recs = LL.data.filter(r => r.mes === ym);
+  const cell = new Map();
+  recs.forEach(r => { const k = r.colaborador + '|' + (r.fecha || 'sf'); (cell.get(k) || cell.set(k, []).get(k)).push(r); });
+  const totBy = {}; recs.forEach(r => totBy[r.colaborador] = (totBy[r.colaborador] || 0) + r.cantidad);
+  let names = LL.colabs.filter(c => c.activo || totBy[c.nombre]).map(c => c.nombre);
+  recs.forEach(r => { if (!names.includes(r.colaborador)) names.push(r.colaborador); });
+  names.sort((a, b) => a.localeCompare(b));
+  if (q) names = names.filter(n => normTxt(n).includes(q));
+  if (solo) names = names.filter(n => totBy[n]);
+  const dayTot = d => recs.filter(r => r.fecha === d).reduce((a, r) => a + r.cantidad, 0);
+  let html = `<thead><tr><th class="c-name">Colaborador (${names.length})</th>` + days.map(d => {
+    const w = dow(d), n = dayTot(d);
+    return `<th class="${w===6?'sat':''} ${d===t?'today':''}" title="${fmtLong(d)}${n ? ' · ' + n + ' llamados' : ''}"><div class="d-w">${DOW_SHORT[w].slice(0,2)}</div><div class="d-n">${+d.slice(8)}</div></th>`;
+  }).join('') + `<th class="c-tot">Total</th></tr></thead><tbody>`;
+  if (!names.length) html += `<tr><td class="ll-empty" colspan="${days.length+2}">No hay colaboradores que coincidan.</td></tr>`;
+  names.forEach(n => {
+    const nn = esc(n).replace(/'/g, "\\'");
+    html += `<tr><td class="c-name" title="${esc(n)}">${esc(n)}</td>` + days.map(d => {
+      const rs = cell.get(n + '|' + d) || [];
+      const w = dow(d);
+      const dots = LL_CATS.map(c => { const k = rs.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0); return k ? `<span class="dot" style="background:${c.c}" title="${c.k}: ${k}">${k > 1 ? k : ''}</span>` : ''; }).join('');
+      return `<td class="cell ${w===6?'sat':''} ${w===1?'week-start':''} ${d>t?'future':''}" onclick="llOpenAdd('${nn}','${d}')">${dots ? `<div class="dots">${dots}</div>` : ''}</td>`;
+    }).join('') + `<td class="c-tot">${totBy[n] || ''}</td></tr>`;
+  });
+  html += '</tbody>';
+  document.getElementById('pm-table').innerHTML = html;
+}
+
+LL.sel = null;
+function llOpenAdd(colab, fecha){
+  if (!S.user) return showWho();
+  if (!LL.data){ loadLL().then(() => llOpenAdd(colab, fecha)); return; }
+  const fixed = !!(colab && fecha);
+  let f = fecha || todayStr(); if (dow(f) === 0) f = addDays(f, -1);
+  document.getElementById('la-colab').value = colab || '';
+  document.getElementById('la-fecha').value = f;
+  document.getElementById('la-colab-f').style.display = fixed ? 'none' : '';
+  document.getElementById('la-fecha-f').style.display = fixed ? 'none' : '';
+  document.getElementById('la-title').textContent = fixed ? colab : 'Cargar llamado de atención';
+  document.getElementById('la-sub').textContent = fixed ? fmtLong(fecha).replace(/^./, c => c.toUpperCase()) : 'De lunes a sábado';
+  document.getElementById('la-cant').value = '1'; document.getElementById('la-marca').value = ''; document.getElementById('la-nota').value = '';
+  LL.sel = null; renderCatBtns(); renderExist(); llValidate();
+  openModal('m-lladd');
+  if (!fixed) setTimeout(() => document.getElementById('la-colab').focus(), 60);
+}
+function renderCatBtns(){
+  document.getElementById('la-cats').innerHTML = LL_CATS.map(c => `<button type="button" class="cat-btn ${LL.sel===c.k?'sel':''}" style="--cc:${c.c};--cbg:${c.bg}" onclick="LL.sel='${c.k}';renderCatBtns();llValidate()"><i></i>${c.k}</button>`).join('');
+}
+function renderExist(){
+  const n = document.getElementById('la-colab').value.trim(), f = document.getElementById('la-fecha').value;
+  const rs = (LL.data || []).filter(r => r.colaborador === n && r.fecha === f);
+  document.getElementById('la-exist').innerHTML = rs.length ? `<div class="field"><label>Ya cargado ese día</label></div>` + rs.map(r => { const c = LL_CATS.find(x => x.k === r.categoria);
+    return `<div class="det-item"><span class="cat-pill" style="background:${c.bg};color:${c.c}">● ${r.categoria}</span>${r.cantidad>1?`<b>×${r.cantidad}</b>`:''}${r.marca?`<span class="mark">${r.marca}</span>`:''}
+      <span style="color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.nota || (r.cargado_por ? 'por ' + firstName(r.cargado_por) : 'planilla original'))}</span>
+      <button class="anular" onclick="llAnular(${r.id})">Anular</button></div>`; }).join('') : '';
+}
+function llValidate(){
+  const n = document.getElementById('la-colab').value.trim(), f = document.getElementById('la-fecha').value;
+  let msg = '';
+  if (!n) msg = 'Elegí un colaborador.';
+  else if (!f) msg = 'Elegí una fecha.';
+  else if (dow(f) === 0) msg = 'Los domingos no se cargan llamados (solo lunes a sábado).';
+  else if (f > todayStr()) msg = 'La fecha todavía no llegó.';
+  else if (!LL.sel) msg = '';
+  const w = document.getElementById('la-warn'); w.textContent = msg; w.classList.toggle('show', !!msg);
+  document.getElementById('la-save').disabled = !!msg || !LL.sel;
+  return !msg && !!LL.sel;
+}
+['la-colab','la-fecha'].forEach(id => document.getElementById(id).addEventListener('input', () => { renderExist(); llValidate(); }));
+
+async function llSave(){
+  if (!llValidate()) return;
+  let n = document.getElementById('la-colab').value.trim().replace(/\s+/g, ' ');
+  const f = document.getElementById('la-fecha').value;
+  const known = LL.colabs.find(c => normTxt(c.nombre) === normTxt(n));
+  if (known) n = known.nombre;
+  else {
+    const { error } = await sb.from('sj_colaboradores').insert({ nombre: n, creado_por: S.user });
+    if (error && error.code !== '23505') return toast('No se pudo agregar al colaborador: ' + error.message, 'err');
+    LL.colabs.push({ nombre: n, activo: true });
+  }
+  const row = { fecha: f, mes: f.slice(0,7), colaborador: n, categoria: LL.sel, cantidad: +document.getElementById('la-cant').value,
+    marca: document.getElementById('la-marca').value || null, nota: document.getElementById('la-nota').value.trim() || null, origen: 'app', cargado_por: S.user };
+  const btn = document.getElementById('la-save'); btn.disabled = true; btn.textContent = 'Guardando…';
+  const { error } = await sb.from('sj_llamados').insert(row);
+  btn.textContent = 'Guardar llamado';
+  if (error){ btn.disabled = false; return toast('No se pudo guardar: ' + error.message, 'err'); }
+  toast(`Cargado ✓ ${firstName(n.split(', ').reverse().join(' '))} · ${LL.sel}`, 'ok');
+  await loadLL(true);
+  LL.sel = null; renderCatBtns(); renderExist(); llValidate();
+  document.getElementById('la-nota').value = '';
+}
+async function llAnular(id){
+  const { error } = await sb.from('sj_llamados').update({ anulado: true, anulado_por: S.user, anulado_at: new Date().toISOString() }).eq('id', id);
+  if (error) return toast('No se pudo anular: ' + error.message, 'err');
+  toast('Llamado anulado (queda registrado)', 'ok');
+  await loadLL(true); renderExist();
+}
+async function pmAddColab(){
+  const n = prompt('Nombre del colaborador (Apellido, Nombre):');
+  if (!n || !n.trim()) return;
+  const nombre = n.trim().replace(/\s+/g, ' ');
+  if (LL.colabs.some(c => normTxt(c.nombre) === normTxt(nombre))) return toast('Ya está en la lista', 'err');
+  const { error } = await sb.from('sj_colaboradores').insert({ nombre, creado_por: S.user });
+  if (error) return toast('No se pudo agregar: ' + error.message, 'err');
+  LL.colabs.push({ nombre, activo: true }); renderPM(); toast('Colaborador agregado ✓', 'ok');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PORTADA
+// ═══════════════════════════════════════════════════════════════
+function renderHome(){
+  const t = todayStr(), hr = Math.floor(nowMin()/60);
+  const saludo = hr < 12 ? '¡Buen día' : hr < 20 ? '¡Buenas tardes' : '¡Buenas noches';
+  const persona = S.personas.find(p => p.nombre === S.user);
+  document.getElementById('hh-date').textContent = fmtLong(t) + ' · ' + hm(nowMin()) + ' hs';
+  document.getElementById('hh-hello').textContent = `${saludo}${S.user ? ', ' + S.user.split(' ')[0] : ''}! 👋`;
+  const st = currentStatus();
+  const hoy = resOfDay(t);
+  const mine = S.reservas.filter(r => r.reservado_por === S.user).map(r => ({ ...r, a: parseISO(r.inicio), b: parseISO(r.fin) }))
+    .filter(r => r.a.date > t || (r.a.date === t && r.b.min > nowMin())).sort((x, y) => x.inicio.localeCompare(y.inicio));
+  const ym = t.slice(0,7); const prevYm = (() => { const [y,m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m-2, 1)).toISOString().slice(0,7); })();
+  const llM = LL.data ? LL.data.filter(r => r.mes === ym).reduce((a,r)=>a+r.cantidad,0) : null;
+  const llP = LL.data ? LL.data.filter(r => r.mes === prevYm).reduce((a,r)=>a+r.cantidad,0) : null;
+  const llHoy = LL.data ? LL.data.filter(r => r.fecha === t).reduce((a,r)=>a+r.cantidad,0) : null;
+  const icoBg = { free:'var(--avanza-lt)', busy:'var(--danger-lt)', closed:'var(--impulsa-lt)' }[st.kind];
+  document.getElementById('home-live').innerHTML = `
+    <div class="live-card" onclick="goView('sala')"><div class="lc-ico" style="background:${icoBg}">${st.kind==='free'?'🟢':st.kind==='busy'?'🔴':'🌙'}</div>
+      <div class="lc-lbl">La sala ahora</div><div class="lc-val">${st.kind==='free'?'Libre':st.kind==='busy'?'Ocupada':'Cerrada'}</div><div class="lc-sub">${esc(st.main)}</div></div>
+    <div class="live-card" onclick="S.date=todayStr();goView('sala');setMode('dia')"><div class="lc-ico" style="background:var(--impulsa-lt)">📅</div>
+      <div class="lc-lbl">Reuniones hoy</div><div class="lc-val">${hoy.length}</div><div class="lc-sub">${hoy.length ? hoy.slice(0,2).map(r => hm(r.s) + ' ' + esc(r.titulo)).join(' · ') : 'Sala libre todo el día'}</div></div>
+    <div class="live-card" onclick="goView('mias')"><div class="lc-ico" style="background:var(--save-lt)">⭐</div>
+      <div class="lc-lbl">Tus próximas reservas</div><div class="lc-val">${mine.length}</div><div class="lc-sub">${mine[0] ? fmtShort(mine[0].a.date) + ' ' + hm(mine[0].a.min) + ' · ' + esc(mine[0].titulo) : 'No tenés reservas próximas'}</div></div>
+    <div class="live-card" onclick="goView('llamados')"><div class="lc-ico" style="background:rgba(232,97,140,.12)">⚠️</div>
+      <div class="lc-lbl">Llamados · ${MESES[+ym.slice(5)-1]}</div><div class="lc-val">${llM ?? '…'}</div>
+      <div class="lc-sub">${llM == null ? 'Cargando…' : (llHoy ? llHoy + ' hoy · ' : '') + (llP ? (llM > llP ? `<span class="up">▲</span> vs ${llP} el mes pasado` : llM < llP ? `<span class="down">▼</span> vs ${llP} el mes pasado` : `igual que el mes pasado`) : '')}</div></div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
 // INICIO
 // ═══════════════════════════════════════════════════════════════
 document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === S.mode));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-form','m-det','m-ll'].forEach(closeModal); });
-setInterval(() => { if (S.view === 'sala') render(); }, 60000); // mueve la línea de "ahora" y el estado
+setInterval(() => { if (S.view === 'sala' || S.view === 'inicio') render(); }, 60000); // mueve la línea de "ahora" y el estado
 let lastW = window.innerWidth;
 window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) > 80){ lastW = window.innerWidth; render(); } });
 if (sessionStorage.getItem('sala_gate') === '1'){ document.getElementById('gate').style.display = 'none'; afterGate(); }
