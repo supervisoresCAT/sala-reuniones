@@ -11,6 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%233d6fa0%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EJS%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <style>
 :root{
   --impulsa:#5b9bd5; --impulsa-lt:#eaf4fb; --impulsa-md:#47799f;
@@ -304,7 +305,7 @@ button,input,select,textarea{font-family:inherit;}
       <div class="who-new-form" id="who-new-form">
         <div class="field"><label>Nombre y apellido</label><input id="wn-nombre" placeholder="Ej: Juan Pérez"></div>
         <div class="field"><label>Rol</label>
-          <select id="wn-rol"><option>Jefe</option><option>Supervisor</option><option>Otro</option></select></div>
+          <select id="wn-rol"><option>Jefe</option><option>Supervisor</option><option value="Subgerente">Subgerencia</option><option>Otro</option></select></div>
         <button class="btn primary" style="width:100%" onclick="addPersona()">Agregarme y entrar</button>
       </div>
     </div>
@@ -454,6 +455,7 @@ button,input,select,textarea{font-family:inherit;}
     <div class="m-foot" id="d-foot">
       <button class="btn danger" id="d-cancel" onclick="document.getElementById('d-confirm').classList.add('show')">Cancelar reserva</button>
       <button class="btn" id="d-release" onclick="releaseNow()" style="display:none">⏹ Terminamos antes</button>
+      <button class="btn" onclick="downloadPDF()">📄 PDF</button>
       <button class="btn primary" id="d-edit" onclick="editCurrent()">Editar</button>
     </div>
   </div>
@@ -476,6 +478,7 @@ const SLOT = 30;
 const WORK_DAYS = [1,2,3,4,5,6]; // lunes a sábado
 const TZ = '-03:00';             // Argentina (sin horario de verano)
 const PALETTE = ['#5b9bd5','#00b884','#b688ea','#4a537d','#f39c12','#e8618c','#0e7c86','#5b3a9e','#d35400','#2e86de','#16a085','#8e44ad','#c0392b','#27ae60','#7f8c8d'];
+const ROLES = [['Subgerente','Subgerencia'],['Jefe','Jefes'],['Supervisor','Supervisores'],['Otro','Otros']];
 const DOW = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const DOW_SHORT = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 
@@ -514,7 +517,11 @@ function durTxt(m){ const h = Math.floor(m/60), r = m%60; return (h? h+' h':'') 
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toast(msg, type=''){ const t = document.createElement('div'); t.className = 'toast '+type; t.textContent = msg; document.getElementById('toasts').appendChild(t); setTimeout(()=>t.remove(), 3200); }
 function colorFor(name){ let h = 0; for (const c of String(name)) h = (h*31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
-function firstName(n){ return String(n||'').split(' ')[0]; }
+function firstName(n){
+  const parts = String(n||'').split(' '), f = parts[0];
+  const dup = (S.personas||[]).some(p => p.nombre !== n && p.nombre.split(' ')[0] === f);
+  return dup && parts[1] ? `${f} ${parts[1][0]}.` : f;
+}
 function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); clearSel(); }
 function toggleSidebar(open){ document.getElementById('sidebar').classList.toggle('open', open); document.getElementById('sb-backdrop').classList.toggle('show', open); }
@@ -540,7 +547,7 @@ async function afterGate(){
 
 function showWho(){
   const box = document.getElementById('who-list');
-  const groups = [['Jefe','Jefes'],['Supervisor','Supervisores'],['Otro','Otros']];
+  const groups = ROLES;
   box.innerHTML = groups.map(([rol, lbl]) => {
     const ps = S.personas.filter(p => p.rol === rol && p.activo);
     if (!ps.length) return '';
@@ -861,9 +868,9 @@ function quickBook(){
 }
 function fillQuien(sel){
   const opts = S.personas.filter(p => p.activo || p.nombre === sel);
-  document.getElementById('f-quien').innerHTML = ['Jefe','Supervisor','Otro'].map(rol => {
+  document.getElementById('f-quien').innerHTML = ROLES.map(([rol, lbl]) => {
     const ps = opts.filter(p => p.rol === rol); if (!ps.length) return '';
-    return `<optgroup label="${rol==='Jefe'?'Jefes':rol==='Supervisor'?'Supervisores':'Otros'}">` + ps.map(p => `<option ${p.nombre===sel?'selected':''}>${esc(p.nombre)}</option>`).join('') + '</optgroup>';
+    return `<optgroup label="${lbl}">` + ps.map(p => `<option ${p.nombre===sel?'selected':''}>${esc(p.nombre)}</option>`).join('') + '</optgroup>';
   }).join('');
 }
 
@@ -981,6 +988,84 @@ async function releaseNow(){
   const { error } = await sb.from('sala_reservas').update({ fin: toISO(a.date, end), editado_por: S.user }).eq('id', r.id);
   if (error) return toast('No se pudo liberar: ' + error.message, 'err');
   closeModal('m-det'); toast(`Listo, la sala queda libre desde las ${hm(end)}`, 'ok'); loadReservas();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PDF DE LA REUNIÓN
+// ═══════════════════════════════════════════════════════════════
+function downloadPDF(){
+  const r = S.current; if (!r) return;
+  if (!window.jspdf) return toast('No se pudo cargar el generador de PDF. Revisá la conexión.', 'err');
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, M = 18;
+  const a = parseISO(r.inicio), b = parseISO(r.fin);
+  const sala = S.salas.find(x => x.id === r.sala_id);
+  const persona = S.personas.find(p => p.nombre === r.reservado_por);
+  const rolLbl = persona ? (ROLES.find(x => x[0] === persona.rol) || [])[1] : '';
+  const hex = c => [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)];
+  const fecha = fmtLong(a.date); const fechaCap = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+
+  // encabezado
+  doc.setFillColor(26,35,64); doc.rect(0, 0, W, 38, 'F');
+  doc.setFillColor(0,205,148); doc.rect(0, 38, W, 1.6, 'F');
+  doc.setFillColor(255,255,255); doc.roundedRect(M, 11, 15, 15, 3, 3, 'F');
+  doc.setTextColor(61,111,160); doc.setFont('helvetica','bolditalic'); doc.setFontSize(12); doc.text('JS', M + 7.5, 20.6, { align:'center' });
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.text('Detalle de reunión', M + 21, 18);
+  doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(200,208,225);
+  doc.text('Sala de Reuniones · Supervisores y Jefes · Jerárquicos Salud', M + 21, 24.5);
+
+  // título + franja de color de la persona
+  let y = 54;
+  doc.setFillColor(...hex(colorFor(r.reservado_por))); doc.roundedRect(M, y - 7, 2.2, 16, 1, 1, 'F');
+  doc.setTextColor(30,41,59); doc.setFont('helvetica','bold'); doc.setFontSize(19);
+  const tl = doc.splitTextToSize(r.titulo || 'Reunión', W - 2*M - 8);
+  doc.text(tl, M + 6, y); y += tl.length * 7.5;
+  doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.setTextColor(100,116,139);
+  doc.text(`${fechaCap} · ${hm(a.min)} a ${hm(b.min)} hs`, M + 6, y); y += 12;
+
+  // tarjeta de datos
+  const rows = [
+    ['Fecha', fechaCap],
+    ['Horario', `${hm(a.min)} a ${hm(b.min)} hs (${durTxt(b.min - a.min)})`],
+    ['Sala', sala ? sala.nombre : 'Sala de reuniones'],
+    ['Reservado por', r.reservado_por + (rolLbl ? ` · ${rolLbl}` : '')],
+    ['Estado', r.cancelada ? 'Cancelada' : 'Confirmada'],
+  ];
+  const cardH = rows.length * 11 + 6;
+  doc.setFillColor(247,250,253); doc.setDrawColor(219,225,235); doc.roundedRect(M, y, W - 2*M, cardH, 3, 3, 'FD');
+  let ry = y + 10;
+  rows.forEach(([k, v], i) => {
+    doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(100,116,139); doc.text(k.toUpperCase(), M + 6, ry);
+    doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(30,41,59); doc.text(String(v), M + 48, ry);
+    if (i < rows.length - 1){ doc.setDrawColor(226,232,240); doc.line(M + 6, ry + 4, W - M - 6, ry + 4); }
+    ry += 11;
+  });
+  y += cardH + 12;
+
+  // notas
+  doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(91,155,213); doc.text('NOTAS / TEMARIO', M, y); y += 6;
+  doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.setTextColor(30,41,59);
+  const notas = doc.splitTextToSize(r.notas || 'Sin notas cargadas.', W - 2*M);
+  doc.text(notas, M, y); y += notas.length * 5.5 + 10;
+
+  // espacio para anotar
+  if (y < 230){
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(91,155,213); doc.text('ANOTACIONES', M, y); y += 4;
+    doc.setDrawColor(219,225,235);
+    for (let ly = y + 8; ly < 262; ly += 9) doc.line(M, ly, W - M, ly);
+  }
+
+  // pie
+  doc.setDrawColor(219,225,235); doc.line(M, 276, W - M, 276);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(136,150,179);
+  const now = new Date().toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short', timeZone:'America/Argentina/Buenos_Aires' });
+  doc.text(`Última modificación: ${r.editado_por || r.reservado_por} · ${new Date(r.updated_at).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Argentina/Buenos_Aires'})}`, M, 282);
+  doc.text(`Descargado por ${S.user || '—'} · ${now}`, W - M, 282, { align:'right' });
+
+  const slug = (r.titulo || 'reunion').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);
+  doc.save(`Reunion_${a.date}_${hm(a.min).replace(':','')}_${slug}.pdf`);
+  toast('PDF descargado ✓', 'ok');
 }
 
 // ═══════════════════════════════════════════════════════════════
