@@ -236,7 +236,11 @@ button,input,select,textarea{font-family:inherit;}
 .save-state.busy{background:var(--impulsa-lt);color:var(--impulsa);}
 .save-state.warn{background:var(--save-lt);color:#b9770e;}
 .save-state.err{background:var(--danger-lt);color:var(--danger);}
-@media (max-width:600px){ .save-state .ss-txt{display:none;} }
+@media (max-width:600px){ .save-state .ss-txt{display:none;} .btn-save .bs-txt{display:none;} }
+.btn-save{background:var(--avanza);border-color:var(--avanza);color:#fff;}
+.btn-save:hover{background:var(--avanza-md);border-color:var(--avanza-md);color:#fff;}
+.draft-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:900;background:#1e293b;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-lg);max-width:calc(100% - 24px);}
+.draft-bar .btn{padding:6px 10px;font-size:12px;}
 
 /* HISTORIAL */
 .hist-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px 0;}
@@ -394,6 +398,7 @@ button,input,select,textarea{font-family:inherit;}
         <div class="tb-sub">Turnos de 30 minutos · visibles para todos</div>
       </div>
       <div class="tb-right">
+        <button class="btn btn-save" onclick="manualSave()" title="Guardar y verificar que todo quedó en el servidor">💾 <span class="bs-txt">Guardar</span></button>
         <span class="save-state" id="save-state" title="Estado de guardado"><span id="ss-ico">✓</span><span class="ss-txt" id="ss-txt">Todo guardado</span></span>
         <button class="btn icon ghost" title="Modo oscuro" onclick="toggleTheme()">🌓</button>
         <button class="user-badge" id="user-badge" onclick="showWho()" title="Cambiar de usuario">👤 <span class="ub-name" id="ub-name">—</span></button>
@@ -443,6 +448,7 @@ button,input,select,textarea{font-family:inherit;}
           <div class="tip"><div class="t-ico">🔴</div>La línea roja en la grilla marca la hora actual. Lo rayado ya pasó y no se puede reservar.</div>
           <div class="tip"><div class="t-ico">⏹️</div>¿Terminaron antes? Abrí la reserva y tocá <b>Terminamos antes</b>: la sala queda libre para otro.</div>
           <div class="tip"><div class="t-ico">🖱️</div>En compu podés arrastrar sobre la grilla del día para tomar varios turnos de una.</div>
+          <div class="tip"><div class="t-ico">💾</div>Lo que vas cargando se guarda solo. Igual tenés el botón <b>Guardar</b> (o Ctrl+S) para confirmar que todo quedó en el servidor.</div>
           <div class="tip"><div class="t-ico">🧾</div>Nada se borra del todo: las reservas canceladas y los cambios quedan registrados en el Historial.</div>
           <div class="tip"><div class="t-ico">🌓</div>Arriba a la derecha tenés el modo oscuro, y tocando tu nombre cambiás de usuario.</div>
           <div class="tip"><div class="t-ico">📱</div>Funciona en el celu: agregala a la pantalla de inicio desde el menú del navegador.</div>
@@ -530,7 +536,7 @@ button,input,select,textarea{font-family:inherit;}
       <div class="field"><label>Notas (opcional)</label><textarea id="f-notas" maxlength="300" placeholder="Participantes, necesita proyector, etc."></textarea></div>
     </div>
     <div class="m-foot">
-      <button class="btn" onclick="closeModal('m-form')">Cancelar</button>
+      <button class="btn" onclick="clearDraft();closeModal('m-form')">Cancelar</button>
       <button class="btn primary" id="f-save" onclick="saveReserva()">Guardar reserva</button>
     </div>
   </div>
@@ -675,7 +681,69 @@ async function afterGate(){
   if (!S.user || !S.personas.some(p => p.nombre === S.user)) showWho(); else updateBadge();
   goView('inicio');
   subscribeRealtime();
+  offerDraft();
 }
+
+// ═══════════════════════════════════════════════════════════════
+// BORRADOR AUTOMÁTICO + GUARDADO MANUAL
+// ═══════════════════════════════════════════════════════════════
+// Mientras completás una reserva, se guarda sola en este dispositivo.
+// Si se cierra la pestaña o se corta la luz, al volver te ofrece retomarla.
+const DRAFT_KEY = 'sala_borrador';
+const DRAFT_FIELDS = ['f-motivo','f-fecha','f-sala','f-desde','f-hasta','f-quien','f-notas'];
+function saveDraft(){
+  if (!document.getElementById('m-form').classList.contains('open')) return;
+  const d = { at: Date.now(), editingId: S.editingId, editingStamp: S.editingStamp, newId: S.newId };
+  DRAFT_FIELDS.forEach(id => d[id] = document.getElementById(id).value);
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch {}
+}
+function clearDraft(){ try { localStorage.removeItem(DRAFT_KEY); } catch {} const b = document.getElementById('draft-bar'); if (b) b.remove(); }
+function getDraft(){ try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); return d && Date.now() - d.at < 24*3600*1000 ? d : null; } catch { return null; } }
+DRAFT_FIELDS.forEach(id => { const el = document.getElementById(id); el.addEventListener('input', saveDraft); el.addEventListener('change', saveDraft); });
+function offerDraft(){
+  const d = getDraft(); if (!d || (!d['f-motivo'] && !d['f-notas'])) return;
+  const bar = document.createElement('div'); bar.className = 'draft-bar'; bar.id = 'draft-bar';
+  bar.innerHTML = `📝 Tenés una reserva sin guardar${d['f-motivo'] ? ': <b>' + esc(d['f-motivo']) + '</b>' : ''}
+    <button class="btn primary" onclick="resumeDraft()">Retomar</button><button class="btn" onclick="clearDraft()">Descartar</button>`;
+  document.body.appendChild(bar);
+}
+async function resumeDraft(){
+  const d = getDraft(); document.getElementById('draft-bar')?.remove(); if (!d) return;
+  goView('sala');
+  if (d.editingId){
+    await loadReservas();
+    const r = S.reservas.find(x => x.id === d.editingId);
+    if (!r){ clearDraft(); return toast('Esa reserva ya no existe (alguien la canceló).', 'err'); }
+    S.current = r; editCurrent(); S.editingStamp = d.editingStamp || r.updated_at; // si alguien la cambió mientras tanto, se avisa al guardar
+  } else {
+    await ensureLoaded(d['f-fecha']);
+    openNew(d['f-fecha'], +d['f-desde'], +d['f-hasta']);
+  }
+  DRAFT_FIELDS.forEach(id => { if (d[id] != null && d[id] !== '') document.getElementById(id).value = d[id]; });
+  if (!d.editingId) S.newId = d.newId || null;
+  validateForm();
+  toast('Retomaste la reserva que estabas cargando', 'ok');
+}
+
+// Botón 💾 Guardar: guarda lo que esté abierto y verifica contra el servidor que todo quedó.
+let manualBusy = false;
+async function manualSave(){
+  if (manualBusy) return; manualBusy = true;
+  try {
+    if (document.getElementById('m-form').classList.contains('open')){
+      if (!validateForm()) { toast('Revisá la reserva: falta completar algo o choca con otra.', 'err'); return; }
+      await saveReserva();
+      if (document.getElementById('m-form').classList.contains('open')) return; // no se pudo: el aviso ya lo dio saveReserva
+    }
+    const r = await withRetry(() => sb.from('sala_reservas').select('id').limit(1));
+    if (r.error){ setSave('err', 'Sin conexión'); return toast('No hay conexión con el servidor. Lo que esté a medio cargar queda guardado en este dispositivo.', 'err'); }
+    await loadReservas();
+    const hora = hm(nowMin());
+    setSave('ok', 'Guardado ' + hora);
+    toast(`✓ Todo guardado y verificado con el servidor · ${hora}`, 'ok');
+  } finally { manualBusy = false; }
+}
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); manualSave(); } });
 
 function showWho(){
   const box = document.getElementById('who-list');
@@ -994,7 +1062,7 @@ function openNew(date, s, e){
   document.getElementById('f-sala').value = S.salaId;
   fillQuien(S.user);
   fillTimeSelects(s, e);
-  validateForm(); openModal('m-form');
+  validateForm(); openModal('m-form'); saveDraft();
   setTimeout(() => document.getElementById('f-motivo').focus(), 60);
 }
 function quickBook(){
@@ -1079,6 +1147,7 @@ async function saveReserva(){
     return;
   }
   S.newId = null;
+  clearDraft();
   closeModal('m-form');
   toast(S.editingId ? 'Reserva actualizada ✓' : `Reservado ✓ ${fmtShort(date)} ${hm(s)}–${hm(e)}`, 'ok');
   S.editingId = null;
@@ -1124,7 +1193,7 @@ function editCurrent(){
   document.getElementById('f-sala').value = r.sala_id;
   fillQuien(r.reservado_por);
   fillTimeSelects(a.min, b.min);
-  validateForm(); openModal('m-form');
+  validateForm(); openModal('m-form'); saveDraft();
 }
 async function cancelReserva(){
   const r = S.current; if (!r) return;
