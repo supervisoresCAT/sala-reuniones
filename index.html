@@ -187,6 +187,78 @@ button,input,select,textarea{font-family:inherit;}
   .month-head div{font-size:9px;padding:8px 4px;text-align:center;}
 }
 
+/* LLAMADOS DE ATENCIÓN */
+.kpis{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:.15s;}
+.kpi:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg);}
+.kpi.kmain{background:linear-gradient(135deg,#1a2340 0%,#2c3a6b 100%);color:#fff;border:none;cursor:default;}
+.kpi.kmain:hover{transform:none;}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc,transparent);}
+.kpi.active{outline:2px solid var(--kc);outline-offset:-2px;box-shadow:0 6px 18px var(--kbg);}
+.kpi .k-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
+.kpi.kmain .k-lbl{color:rgba(255,255,255,.65);}
+.kpi .k-val{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-top:4px;font-variant-numeric:tabular-nums;}
+.kpi .k-sub{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.kpi.kmain .k-sub{color:rgba(255,255,255,.75);}
+.evo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px 10px;box-shadow:var(--shadow);margin-bottom:14px;}
+.evo-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.evo-title{font-size:12px;font-weight:800;}
+.evo-hint{font-size:11px;color:var(--muted);}
+.evo-bars{display:flex;align-items:flex-end;gap:6px;height:120px;overflow-x:auto;scrollbar-width:thin;}
+.evo-col{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0;height:100%;justify-content:flex-end;}
+.evo-stack{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;transition:.15s;}
+.evo-col:hover .evo-stack{filter:brightness(1.08);transform:scaleY(1.02);}
+.evo-col.sel .evo-stack{outline:2px solid var(--text);outline-offset:2px;}
+.evo-col.dim{opacity:.35;}
+.evo-n{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;}
+.evo-m{font-size:9.5px;color:var(--muted);font-weight:700;text-transform:capitalize;white-space:nowrap;}
+.ll-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.search{flex:1;min-width:220px;position:relative;}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:12px;font-size:13px;background:var(--white);color:var(--text);outline:none;}
+.search input:focus{border-color:var(--impulsa);box-shadow:0 0 0 3px rgba(91,155,213,.15);}
+.search::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;}
+.ll-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:auto;max-height:70vh;}
+.ll-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+.ll-table th{position:sticky;top:0;background:var(--white);z-index:2;text-align:left;padding:10px 12px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap;user-select:none;}
+.ll-table th:hover{color:var(--impulsa);}
+.ll-table th.sorted{color:var(--impulsa);}
+.ll-table th.num,.ll-table td.num{text-align:center;}
+.ll-table td{padding:9px 12px;border-bottom:1px solid var(--border);}
+.ll-table tbody tr{cursor:pointer;transition:background .1s;}
+.ll-table tbody tr:hover td{background:var(--slot-hover);}
+.ll-table tbody tr:last-child td{border-bottom:none;}
+.rank{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;background:var(--bg);color:var(--muted);}
+.rank.top{background:#fdeaea;color:#c0392b;}
+.cname{font-weight:700;}
+.cnt{display:inline-block;min-width:26px;padding:3px 7px;border-radius:7px;font-weight:800;font-variant-numeric:tabular-nums;font-size:12px;}
+.cnt.zero{color:var(--border);font-weight:600;}
+.tot{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;}
+.minibar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--bg);min-width:90px;}
+.ll-empty{padding:40px;text-align:center;color:var(--muted);}
+.ll-count{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:auto;}
+.cat-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.det-modal{max-width:620px;}
+.det-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.det-cat{border-radius:12px;padding:10px;text-align:center;}
+.det-cat .dc-n{font-size:22px;font-weight:800;}
+.det-cat .dc-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85;}
+.det-month{margin-bottom:12px;}
+.det-month-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;margin-bottom:6px;text-transform:capitalize;}
+.det-month-h span{font-size:11px;color:var(--muted);font-weight:600;text-transform:none;}
+.det-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:var(--bg);margin-bottom:4px;font-size:12.5px;}
+.det-item .di-date{font-weight:700;min-width:96px;font-variant-numeric:tabular-nums;text-transform:capitalize;}
+.det-item .di-q{margin-left:auto;font-weight:800;}
+.mark{font-size:10px;font-weight:800;color:#b9770e;background:var(--save-lt);padding:2px 6px;border-radius:6px;}
+@media (max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr;}
+  .evo-head{flex-wrap:wrap;}
+  .evo-head .ll-count{margin-left:0;width:100%;}
+  .evo-n{font-size:9.5px;}
+  .kpi.kmain{grid-column:span 2;}
+  .ll-table .hide-sm{display:none;}
+  .det-cats{grid-template-columns:1fr 1fr;}
+}
+
 /* HISTORIAL */
 .hist-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px 0;}
 .hist-row{display:grid;grid-template-columns:140px 100px 1fr;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);font-size:12.5px;align-items:center;}
@@ -324,6 +396,8 @@ button,input,select,textarea{font-family:inherit;}
       <div class="nav-item active" data-view="sala" onclick="goView('sala')"><span class="ni-icon">🗓️</span>Sala de reuniones</div>
       <div class="nav-item" data-view="mias" onclick="goView('mias')"><span class="ni-icon">⭐</span>Mis reservas</div>
       <div class="nav-item" data-view="historial" onclick="goView('historial')"><span class="ni-icon">🕘</span>Historial</div>
+      <div class="sb-section">Colaboradores</div>
+      <div class="nav-item" data-view="llamados" onclick="goView('llamados')"><span class="ni-icon">⚠️</span>Llamados de atención</div>
       <div class="sb-section">Próximamente</div>
       <div class="nav-item soon"><span class="ni-icon">🧩</span>Más módulos<span class="soon-tag">PRONTO</span></div>
     </nav>
@@ -393,6 +467,21 @@ button,input,select,textarea{font-family:inherit;}
         <div class="hist-card" id="mias-list"></div>
       </section>
 
+      <!-- LLAMADOS DE ATENCIÓN -->
+      <section id="view-llamados" style="display:none">
+        <div class="kpis" id="ll-kpis"></div>
+        <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div><div class="ll-count" id="ll-legend"></div></div><div class="evo-bars" id="ll-evo"></div></div>
+        <div class="ll-toolbar">
+          <div class="search"><input id="ll-q" placeholder="Buscar colaborador…" oninput="LL.q=this.value;renderLL()"></div>
+          <select class="sala-select" id="ll-mes" onchange="LL.mes=this.value;renderLL()"></select>
+          <select class="sala-select" id="ll-ord" onchange="LL.sort=this.value;LL.dir=this.value==='nombre'?1:-1;renderLL()">
+            <option value="total">Ordenar: más llamados</option><option value="nombre">Ordenar: A → Z</option><option value="ultimo">Ordenar: más reciente</option>
+          </select>
+          <button class="btn" onclick="llReset()">Limpiar filtros</button>
+        </div>
+        <div class="ll-table-wrap"><table class="ll-table" id="ll-table"></table></div>
+      </section>
+
       <!-- HISTORIAL -->
       <section id="view-historial" style="display:none">
         <div class="toolbar">
@@ -458,6 +547,13 @@ button,input,select,textarea{font-family:inherit;}
       <button class="btn" onclick="downloadPDF()">📄 PDF</button>
       <button class="btn primary" id="d-edit" onclick="editCurrent()">Editar</button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="m-ll" onclick="if(event.target===this)closeModal('m-ll')">
+  <div class="modal det-modal">
+    <div class="m-head"><div><h3 id="ll-d-title"></h3><div class="m-sub" id="ll-d-sub"></div></div><button class="m-close" onclick="closeModal('m-ll')">✕</button></div>
+    <div class="m-body" id="ll-d-body" style="padding-bottom:18px"></div>
   </div>
 </div>
 
@@ -631,10 +727,11 @@ function setLive(on){
 function goView(v){
   S.view = v;
   document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
-  ['sala','mias','historial'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
-  document.getElementById('tb-title').textContent = {sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios'}[v];
+  ['sala','mias','historial','llamados'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
+  document.getElementById('tb-title').textContent = {sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios', llamados:'Llamados de atención'}[v];
+  document.querySelector('.tb-sub').textContent = v === 'llamados' ? 'Por colaborador · desde julio 2025' : 'Turnos de 30 minutos · visibles para todos';
   toggleSidebar(false);
-  if (v === 'historial') loadHistorial(); else loadReservas();
+  if (v === 'historial') loadHistorial(); else if (v === 'llamados') loadLL(); else loadReservas();
 }
 function setMode(m){ S.mode = m; localStorage.setItem('sala_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === m)); loadReservas(); }
 function setDate(d){ if (!d) return; S.date = d; loadReservas(); }
@@ -1118,10 +1215,137 @@ function renderHistorial(){
 }
 
 // ═══════════════════════════════════════════════════════════════
+// LLAMADOS DE ATENCIÓN
+// ═══════════════════════════════════════════════════════════════
+const LL_CATS = [
+  { k:'Reclamo mal generado',  short:'Reclamo mal gen.', c:'#e8618c', bg:'rgba(232,97,140,.12)' },
+  { k:'Pedido devuelto',       short:'Pedido devuelto',  c:'#f39c12', bg:'rgba(243,156,18,.14)' },
+  { k:'Error de información',  short:'Error de info.',   c:'#5b9bd5', bg:'rgba(91,155,213,.14)' },
+  { k:'Alertas actitudinales', short:'Alertas actit.',   c:'#8e6bd8', bg:'rgba(142,107,216,.14)' },
+];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const LL = { data: null, q: '', mes: '', cat: '', sort: 'total', dir: -1, loading: false };
+function mesLbl(m, corto){ const [y, mm] = m.split('-'); const n = MESES[+mm-1]; return corto ? n.slice(0,3) + ' ' + y.slice(2) : n + ' ' + y; }
+function normTxt(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+
+async function loadLL(force){
+  if (LL.data && !force){ renderLL(); return; }
+  if (LL.loading) return; LL.loading = true;
+  document.getElementById('ll-table').innerHTML = '<tbody><tr><td class="ll-empty">Cargando…</td></tr></tbody>';
+  const all = []; let from = 0;
+  while (true){
+    const { data, error } = await sb.from('sj_llamados').select('fecha,mes,colaborador,categoria,cantidad,marca').order('id').range(from, from + 999);
+    if (error){ LL.loading = false; toast('No se pudieron cargar los llamados', 'err'); return; }
+    all.push(...data); if (data.length < 1000) break; from += 1000;
+  }
+  LL.data = all; LL.loading = false;
+  const meses = [...new Set(all.map(r => r.mes))].sort().reverse();
+  document.getElementById('ll-mes').innerHTML = '<option value="">Todos los meses</option>' + meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
+  document.getElementById('ll-legend').innerHTML = LL_CATS.map(c => `<span style="display:inline-flex;align-items:center;gap:4px;margin-left:10px"><i style="width:9px;height:9px;border-radius:3px;background:${c.c};display:inline-block"></i>${c.short}</span>`).join('');
+  renderLL();
+}
+function llReset(){ LL.q=''; LL.mes=''; LL.cat=''; LL.sort='total'; LL.dir=-1; document.getElementById('ll-q').value=''; document.getElementById('ll-ord').value='total'; renderLL(); }
+function llSetCat(k){ LL.cat = LL.cat === k ? '' : k; renderLL(); }
+function llSetMes(m){ LL.mes = LL.mes === m ? '' : m; renderLL(); }
+function llSort(k){ if (LL.sort === k) LL.dir *= -1; else { LL.sort = k; LL.dir = k === 'nombre' ? 1 : -1; } renderLL(); }
+
+function renderLL(){
+  if (!LL.data) return;
+  document.getElementById('ll-mes').value = LL.mes;
+  const base = LL.data.filter(r => !LL.mes || r.mes === LL.mes);
+  const rows = base.filter(r => !LL.cat || r.categoria === LL.cat);
+
+  // KPIs
+  const tot = rows.reduce((a, r) => a + r.cantidad, 0);
+  const colabs = new Set(rows.map(r => r.colaborador)).size;
+  const byCat = Object.fromEntries(LL_CATS.map(c => [c.k, base.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0)]));
+  const baseTot = Object.values(byCat).reduce((a,b) => a+b, 0) || 1;
+  document.getElementById('ll-kpis').innerHTML = `
+    <div class="kpi kmain"><div class="k-lbl">${LL.mes ? mesLbl(LL.mes) : 'Total histórico'}${LL.cat ? ' · ' + LL.cat : ''}</div>
+      <div class="k-val">${tot}</div><div class="k-sub">llamados · ${colabs} colaboradores</div></div>` +
+    LL_CATS.map(c => `<div class="kpi ${LL.cat===c.k?'active':''}" style="--kc:${c.c};--kbg:${c.bg}" onclick="llSetCat('${c.k}')" title="Filtrar por ${c.k}">
+      <div class="k-lbl">${c.k}</div><div class="k-val" style="color:${c.c}">${byCat[c.k]}</div><div class="k-sub">${Math.round(byCat[c.k]/baseTot*100)}% del total</div></div>`).join('');
+
+  // Evolución mensual
+  const meses = [...new Set(LL.data.map(r => r.mes))].sort();
+  const evo = meses.map(m => { const rs = LL.data.filter(r => r.mes === m && (!LL.cat || r.categoria === LL.cat)); return { m, t: rs.reduce((a,r)=>a+r.cantidad,0), c: LL_CATS.map(c => rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0)) }; });
+  const mx = Math.max(1, ...evo.map(e => e.t));
+  document.getElementById('ll-evo').innerHTML = evo.map(e => `<div class="evo-col ${LL.mes===e.m?'sel':''} ${LL.mes && LL.mes!==e.m?'dim':''}" onclick="llSetMes('${e.m}')" title="${mesLbl(e.m)}: ${e.t} llamados">
+      <div class="evo-n">${e.t}</div>
+      <div class="evo-stack" style="height:${Math.max(3, e.t/mx*88)}px">${e.c.map((n,i) => n ? `<div style="height:${n/e.t*100}%;background:${LL_CATS[i].c}"></div>` : '').join('')}</div>
+      <div class="evo-m">${mesLbl(e.m, true)}</div></div>`).join('');
+
+  // Tabla por colaborador
+  const map = new Map();
+  rows.forEach(r => {
+    let o = map.get(r.colaborador);
+    if (!o){ o = { nombre: r.colaborador, total: 0, ultimo: '', cats: Object.fromEntries(LL_CATS.map(c => [c.k, 0])) }; map.set(r.colaborador, o); }
+    o.total += r.cantidad; o.cats[r.categoria] += r.cantidad;
+    const f = r.fecha || r.mes + '-00'; if (f > o.ultimo) o.ultimo = f;
+  });
+  let list = [...map.values()];
+  // ranking fijo por total (antes de buscar), para que el # no cambie al filtrar por nombre
+  list.sort((a, b) => b.total - a.total || a.nombre.localeCompare(b.nombre));
+  list.forEach((o, i) => o.rank = (i > 0 && list[i-1].total === o.total) ? list[i-1].rank : i + 1);
+  const q = normTxt(LL.q.trim());
+  if (q) list = list.filter(o => normTxt(o.nombre).includes(q));
+  const key = LL.sort;
+  list.sort((a, b) => {
+    let va, vb;
+    if (key === 'nombre'){ va = a.nombre; vb = b.nombre; return va.localeCompare(vb) * LL.dir; }
+    if (key === 'ultimo'){ va = a.ultimo; vb = b.ultimo; }
+    else if (key === 'total'){ va = a.total; vb = b.total; }
+    else { va = a.cats[key]; vb = b.cats[key]; }
+    return (va < vb ? -1 : va > vb ? 1 : 0) * LL.dir || a.nombre.localeCompare(b.nombre);
+  });
+  const maxT = Math.max(1, ...list.map(o => o.total));
+  const arrow = k => LL.sort === k ? (LL.dir > 0 ? ' ▲' : ' ▼') : '';
+  const th = (k, lbl, cls='') => `<th class="${cls} ${LL.sort===k?'sorted':''}" onclick="llSort('${k}')">${lbl}${arrow(k)}</th>`;
+  let html = `<thead><tr><th style="cursor:default">#</th>${th('nombre','Colaborador')}` +
+    LL_CATS.map(c => th(c.k, `<span style="color:${c.c}">●</span> ${c.short}`, 'num hide-sm')).join('') +
+    `${th('total','Total','num')}<th class="hide-sm" style="cursor:default">Distribución</th>${th('ultimo','Último','hide-sm')}</tr></thead><tbody>`;
+  if (!list.length) html += `<tr><td colspan="9" class="ll-empty">No hay colaboradores que coincidan.</td></tr>`;
+  list.forEach(o => {
+    const u = o.ultimo.endsWith('-00') ? mesLbl(o.ultimo.slice(0,7), true) : fmtShort(o.ultimo);
+    html += `<tr onclick="llDetail('${esc(o.nombre).replace(/'/g,"\\'")}')">
+      <td><span class="rank ${o.rank<=3?'top':''}">${o.rank}</span></td>
+      <td class="cname">${esc(o.nombre)}</td>` +
+      LL_CATS.map(c => `<td class="num hide-sm">${o.cats[c.k] ? `<span class="cnt" style="background:${c.bg};color:${c.c}">${o.cats[c.k]}</span>` : '<span class="cnt zero">–</span>'}</td>`).join('') +
+      `<td class="num"><span class="tot">${o.total}</span></td>
+      <td class="hide-sm"><div class="minibar" style="width:${Math.max(18, o.total/maxT*100)}%">${LL_CATS.map(c => o.cats[c.k] ? `<div style="width:${o.cats[c.k]/o.total*100}%;background:${c.c}"></div>` : '').join('')}</div></td>
+      <td class="hide-sm" style="color:var(--muted);white-space:nowrap">${u}</td></tr>`;
+  });
+  html += '</tbody>';
+  document.getElementById('ll-table').innerHTML = html;
+}
+
+function llDetail(nombre){
+  const rs = LL.data.filter(r => r.colaborador === nombre);
+  const tot = rs.reduce((a, r) => a + r.cantidad, 0);
+  const meses = [...new Set(rs.map(r => r.mes))].sort().reverse();
+  document.getElementById('ll-d-title').textContent = nombre;
+  document.getElementById('ll-d-sub').textContent = `${tot} llamados de atención en ${meses.length} ${meses.length===1?'mes':'meses'} · desde ${mesLbl(meses[meses.length-1])}`;
+  let html = '<div class="det-cats">' + LL_CATS.map(c => { const n = rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0);
+    return `<div class="det-cat" style="background:${c.bg};color:${c.c}"><div class="dc-n">${n}</div><div class="dc-l">${c.short}</div></div>`; }).join('') + '</div>';
+  meses.forEach(m => {
+    const ms = rs.filter(r => r.mes === m).sort((a, b) => String(a.fecha||'').localeCompare(String(b.fecha||'')));
+    const mt = ms.reduce((a,r)=>a+r.cantidad,0);
+    html += `<div class="det-month"><div class="det-month-h">${mesLbl(m)} <span>· ${mt} ${mt===1?'llamado':'llamados'}</span></div>` +
+      ms.map(r => { const c = LL_CATS.find(x => x.k === r.categoria);
+        return `<div class="det-item"><span class="di-date">${r.fecha ? fmtShort(r.fecha) : 'Sin fecha'}</span>
+          <span class="cat-pill" style="background:${c.bg};color:${c.c}">● ${r.categoria}</span>
+          ${r.marca ? `<span class="mark" title="Marcado con ${r.marca} en la planilla original">${r.marca}</span>` : ''}
+          <span class="di-q">${r.cantidad > 1 ? '×' + r.cantidad : ''}</span></div>`; }).join('') + '</div>';
+  });
+  document.getElementById('ll-d-body').innerHTML = html;
+  openModal('m-ll');
+}
+
+// ═══════════════════════════════════════════════════════════════
 // INICIO
 // ═══════════════════════════════════════════════════════════════
 document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === S.mode));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-form','m-det'].forEach(closeModal); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-form','m-det','m-ll'].forEach(closeModal); });
 setInterval(() => { if (S.view === 'sala') render(); }, 60000); // mueve la línea de "ahora" y el estado
 let lastW = window.innerWidth;
 window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) > 80){ lastW = window.innerWidth; render(); } });
