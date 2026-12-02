@@ -189,23 +189,23 @@ button,input,select,textarea{font-family:inherit;}
 }
 
 /* LLAMADOS DE ATENCIÓN */
-.kpis{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:.15s;}
+.kpis{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:9px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:.15s;}
 .kpi:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg);}
 .kpi.kmain{background:linear-gradient(135deg,#1a2340 0%,#2c3a6b 100%);color:#fff;border:none;cursor:default;}
 .kpi.kmain:hover{transform:none;}
 .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc,transparent);}
 .kpi.active{outline:2px solid var(--kc);outline-offset:-2px;box-shadow:0 6px 18px var(--kbg);}
-.kpi .k-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
+.kpi .k-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
 .kpi.kmain .k-lbl{color:rgba(255,255,255,.65);}
-.kpi .k-val{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-top:4px;font-variant-numeric:tabular-nums;}
-.kpi .k-sub{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.kpi .k-val{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-top:1px;display:inline-block;margin-right:6px;font-variant-numeric:tabular-nums;}
+.kpi .k-sub{font-size:11px;color:var(--muted);display:inline;}
 .kpi.kmain .k-sub{color:rgba(255,255,255,.75);}
-.evo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px 10px;box-shadow:var(--shadow);margin-bottom:14px;}
-.evo-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.evo{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 14px 8px;box-shadow:var(--shadow);margin-bottom:10px;}
+.evo-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
 .evo-title{font-size:12px;font-weight:800;}
 .evo-hint{font-size:11px;color:var(--muted);}
-.evo-bars{display:flex;align-items:flex-end;gap:6px;height:120px;overflow-x:auto;scrollbar-width:thin;}
+.evo-bars{display:flex;align-items:flex-end;gap:6px;height:84px;overflow-x:auto;scrollbar-width:thin;}
 .evo-col{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0;height:100%;justify-content:flex-end;}
 .evo-stack{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;transition:.15s;}
 .evo-col:hover .evo-stack{filter:brightness(1.08);transform:scaleY(1.02);}
@@ -218,17 +218,17 @@ button,input,select,textarea{font-family:inherit;}
 .search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:12px;font-size:13px;background:var(--white);color:var(--text);outline:none;}
 .search input:focus{border-color:var(--impulsa);box-shadow:0 0 0 3px rgba(91,155,213,.15);}
 .search::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;}
-.ll-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:auto;max-height:70vh;}
+.ll-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:auto;max-height:62vh;}
 .ll-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
 .ll-table th{position:sticky;top:0;background:var(--white);z-index:2;text-align:left;padding:10px 12px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap;user-select:none;}
 .ll-table th:hover{color:var(--impulsa);}
 .ll-table th.sorted{color:var(--impulsa);}
 .ll-table th.num,.ll-table td.num{text-align:center;}
-.ll-table td{padding:9px 12px;border-bottom:1px solid var(--border);}
+.ll-table td{padding:6px 12px;border-bottom:1px solid var(--border);}
 .ll-table tbody tr{cursor:pointer;transition:background .1s;}
 .ll-table tbody tr:hover td{background:var(--slot-hover);}
 .ll-table tbody tr:last-child td{border-bottom:none;}
-.rank{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;background:var(--bg);color:var(--muted);}
+.rank{width:22px;height:22px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;background:var(--bg);color:var(--muted);}
 .rank.top{background:#fdeaea;color:#c0392b;}
 .cname{font-weight:700;}
 .cnt{display:inline-block;min-width:26px;padding:3px 7px;border-radius:7px;font-weight:800;font-variant-numeric:tabular-nums;font-size:12px;}
@@ -350,12 +350,12 @@ button,input,select,textarea{font-family:inherit;}
 @media (max-width:600px){ .save-state .ss-txt{display:none;} }
 
 /* ALERTAS 3+ */
-.alert-panel{background:linear-gradient(135deg,#fff5f5 0%,#fdeaea 100%);border:1px solid #f5c2c0;border-radius:16px;padding:14px 16px;margin-bottom:14px;}
+.alert-panel{background:linear-gradient(135deg,#fff5f5 0%,#fdeaea 100%);border:1px solid #f5c2c0;border-radius:14px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 [data-theme="dark"] .alert-panel{background:#2d1515;border-color:#5a2525;}
-.ap-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#c0392b;margin-bottom:8px;}
+.ap-head{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#c0392b;}
 .ap-head span{font-weight:600;color:var(--muted);font-size:11.5px;}
 .ap-list{display:flex;gap:8px;flex-wrap:wrap;}
-.ap-chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid #f5c2c0;border-radius:20px;padding:5px 10px 5px 6px;font-size:12px;font-weight:700;cursor:pointer;}
+.ap-chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid #f5c2c0;border-radius:20px;padding:3px 9px 3px 4px;font-size:11.5px;font-weight:700;cursor:pointer;}
 .ap-chip b{background:#e74c3c;color:#fff;border-radius:12px;padding:1px 7px;font-size:11px;}
 .ap-chip:hover{border-color:#e74c3c;}
 .ap-ok{font-size:12.5px;color:var(--avanza-md);font-weight:700;}
@@ -374,18 +374,18 @@ button,input,select,textarea{font-family:inherit;}
 .rk-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;}
 .rk-card h4{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
 .rk-card h4 span{font-size:11.5px;color:var(--muted);font-weight:600;}
-.rk-month{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;}
-.rk-mh{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;background:var(--white);border-bottom:1px solid var(--border);}
+.rk-month{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;}
+.rk-mh{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;background:var(--white);border-bottom:1px solid var(--border);}
 .rk-mh .rk-mt{font-size:14px;font-weight:800;text-transform:capitalize;}
 .rk-mh .rk-ms{font-size:11.5px;color:var(--muted);font-weight:600;}
 .rk-mh .rk-al{margin-left:auto;}
-.rk-row{display:grid;grid-template-columns:34px minmax(150px,1.2fr) 56px minmax(0,2.4fr);gap:12px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
+.rk-row{display:grid;grid-template-columns:30px minmax(150px,1.2fr) 46px minmax(0,2.4fr);gap:10px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
 .rk-row:last-child{border-bottom:none;}
 .rk-row:hover{background:var(--slot-hover);}
 .rk-detail{display:flex;flex-wrap:wrap;gap:4px;}
 .rk-ev{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;}
 .rk-more{padding:8px 16px;font-size:11.5px;font-weight:700;color:var(--impulsa);cursor:pointer;}
-.rk-rep{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
+.rk-rep{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
 .rk-rep:last-child{border-bottom:none;}
 .rk-rep .rr-n{margin-left:auto;font-weight:800;}
 .rk-months{display:flex;gap:3px;flex-wrap:wrap;}
@@ -677,7 +677,7 @@ button,input,select,textarea{font-family:inherit;}
             <select class="sala-select" id="rk-desde" onchange="renderRK()"></select>
             <span style="font-size:12px;color:var(--muted);font-weight:600">a</span>
             <select class="sala-select" id="rk-hasta" onchange="renderRK()"></select>
-            <select class="sala-select" id="rk-top" onchange="renderRK()"><option value="5">Top 5 por mes</option><option value="10" selected>Top 10 por mes</option><option value="999">Todos</option></select>
+            <select class="sala-select" id="rk-top" onchange="renderRK()"><option value="5" selected>Top 5 por mes</option><option value="10">Top 10 por mes</option><option value="999">Todos</option></select>
           </div>
           <div class="rk-top">
             <div class="rk-card"><h4>🔁 Más reiterados <span>meses en alerta (3 o más)</span></h4><div id="rk-rep"></div></div>
@@ -1033,7 +1033,7 @@ function goView(v){
   document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
   ['inicio','sala','mias','historial','llamados'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
   document.getElementById('tb-title').textContent = {inicio:'Inicio', sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios', llamados:'Llamados de atención'}[v];
-  document.querySelector('.tb-sub').textContent = v === 'llamados' ? 'Por colaborador · lunes a sábado' : v === 'inicio' ? 'Supervisores, Jefes y Subgerencia' : 'Turnos de 30 minutos · visibles para todos';
+  document.querySelector('.tb-sub').textContent = v === 'llamados' ? `Estadísticas ${LL_YEAR} · lunes a sábado` : v === 'inicio' ? 'Supervisores, Jefes y Subgerencia' : 'Turnos de 30 minutos · visibles para todos';
   toggleSidebar(false);
   window.scrollTo(0, 0);
   if (v === 'historial') loadHistorial();
@@ -1552,6 +1552,8 @@ const LL_CATS = [
   { k:'Alertas actitudinales', short:'Alertas actit.',   c:'#8e6bd8', bg:'rgba(142,107,216,.14)' },
 ];
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const LL_YEAR = todayStr().slice(0,4);
+function llY(){ return (LL.data || []).filter(r => r.mes.startsWith(LL_YEAR)); }
 const LL = { data: null, q: '', mes: '', cat: '', sort: 'total', dir: -1, loading: false };
 function mesLbl(m, corto){ const [y, mm] = m.split('-'); const n = MESES[+mm-1]; return corto ? n.slice(0,3) + ' ' + y.slice(2) : n + ' ' + y; }
 function normTxt(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
@@ -1574,8 +1576,8 @@ async function loadLL(force){
   const seen = new Set(all.map(r => r.client_id).filter(Boolean));
   outboxGet().filter(r => !seen.has(r.client_id)).forEach(r => all.push({ ...r, id: 'tmp-' + r.client_id, pendiente: true }));
   LL.data = all; LL.loading = false;
-  const meses = [...new Set(all.map(r => r.mes))].sort().reverse();
-  document.getElementById('ll-mes').innerHTML = '<option value="">Todos los meses</option>' + meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
+  const meses = [...new Set(all.filter(r => r.mes.startsWith(LL_YEAR)).map(r => r.mes))].sort().reverse();
+  document.getElementById('ll-mes').innerHTML = `<option value="">Todo ${LL_YEAR}</option>` + meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
   document.getElementById('ll-legend').innerHTML = LL_CATS.map(c => `<span style="display:inline-flex;align-items:center;gap:4px;margin-left:10px"><i style="width:9px;height:9px;border-radius:3px;background:${c.c};display:inline-block"></i>${c.short}</span>`).join('');
   renderLL();
 }
@@ -1591,7 +1593,7 @@ function renderLL(){
   if (LL.tab === 'ranking') renderRK();
   renderAlertPanel();
   document.getElementById('ll-mes').value = LL.mes;
-  const base = LL.data.filter(r => !LL.mes || r.mes === LL.mes);
+  const base = llY().filter(r => !LL.mes || r.mes === LL.mes);
   const rows = base.filter(r => !LL.cat || r.categoria === LL.cat);
 
   // KPIs
@@ -1600,18 +1602,18 @@ function renderLL(){
   const byCat = Object.fromEntries(LL_CATS.map(c => [c.k, base.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0)]));
   const baseTot = Object.values(byCat).reduce((a,b) => a+b, 0) || 1;
   document.getElementById('ll-kpis').innerHTML = `
-    <div class="kpi kmain"><div class="k-lbl">${LL.mes ? mesLbl(LL.mes) : 'Total histórico'}${LL.cat ? ' · ' + LL.cat : ''}</div>
+    <div class="kpi kmain"><div class="k-lbl">${LL.mes ? mesLbl(LL.mes) : 'Total ' + LL_YEAR}${LL.cat ? ' · ' + LL.cat : ''}</div>
       <div class="k-val">${tot}</div><div class="k-sub">llamados · ${colabs} colaboradores</div></div>` +
     LL_CATS.map(c => `<div class="kpi ${LL.cat===c.k?'active':''}" style="--kc:${c.c};--kbg:${c.bg}" onclick="llSetCat('${c.k}')" title="Filtrar por ${c.k}">
       <div class="k-lbl">${c.k}</div><div class="k-val" style="color:${c.c}">${byCat[c.k]}</div><div class="k-sub">${Math.round(byCat[c.k]/baseTot*100)}% del total</div></div>`).join('');
 
   // Evolución mensual
-  const meses = [...new Set(LL.data.map(r => r.mes))].sort();
-  const evo = meses.map(m => { const rs = LL.data.filter(r => r.mes === m && (!LL.cat || r.categoria === LL.cat)); return { m, t: rs.reduce((a,r)=>a+r.cantidad,0), c: LL_CATS.map(c => rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0)) }; });
+  const meses = [...new Set(llY().map(r => r.mes))].sort();
+  const evo = meses.map(m => { const rs = llY().filter(r => r.mes === m && (!LL.cat || r.categoria === LL.cat)); return { m, t: rs.reduce((a,r)=>a+r.cantidad,0), c: LL_CATS.map(c => rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0)) }; });
   const mx = Math.max(1, ...evo.map(e => e.t));
   document.getElementById('ll-evo').innerHTML = evo.map(e => `<div class="evo-col ${LL.mes===e.m?'sel':''} ${LL.mes && LL.mes!==e.m?'dim':''}" onclick="llSetMes('${e.m}')" title="${mesLbl(e.m)}: ${e.t} llamados">
       <div class="evo-n">${e.t}</div>
-      <div class="evo-stack" style="height:${Math.max(3, e.t/mx*88)}px">${e.c.map((n,i) => n ? `<div style="height:${n/e.t*100}%;background:${LL_CATS[i].c}"></div>` : '').join('')}</div>
+      <div class="evo-stack" style="height:${Math.max(3, e.t/mx*50)}px">${e.c.map((n,i) => n ? `<div style="height:${n/e.t*100}%;background:${LL_CATS[i].c}"></div>` : '').join('')}</div>
       <div class="evo-m">${mesLbl(e.m, true)}</div></div>`).join('');
 
   // Tabla por colaborador
@@ -1637,6 +1639,8 @@ function renderLL(){
     else { va = a.cats[key]; vb = b.cats[key]; }
     return (va < vb ? -1 : va > vb ? 1 : 0) * LL.dir || a.nombre.localeCompare(b.nombre);
   });
+  const fullLen = list.length;
+  if (!LL.verTodos && !q) list = list.slice(0, 15);
   const maxT = Math.max(1, ...list.map(o => o.total));
   const arrow = k => LL.sort === k ? (LL.dir > 0 ? ' ▲' : ' ▼') : '';
   const th = (k, lbl, cls='') => `<th class="${cls} ${LL.sort===k?'sorted':''}" onclick="llSort('${k}')">${lbl}${arrow(k)}</th>`;
@@ -1654,16 +1658,18 @@ function renderLL(){
       <td class="hide-sm"><div class="minibar" style="width:${Math.max(18, o.total/maxT*100)}%">${LL_CATS.map(c => o.cats[c.k] ? `<div style="width:${o.cats[c.k]/o.total*100}%;background:${c.c}"></div>` : '').join('')}</div></td>
       <td class="hide-sm" style="color:var(--muted);white-space:nowrap">${u}</td></tr>`;
   });
+  if (list.length < fullLen) html += `<tr onclick="LL.verTodos=1;renderLL()"><td colspan="9" class="rk-more" style="text-align:center">Ver los ${fullLen} colaboradores ↓</td></tr>`;
+  else if (LL.verTodos && fullLen > 15) html += `<tr onclick="LL.verTodos=0;renderLL()"><td colspan="9" class="rk-more" style="text-align:center">Mostrar solo los primeros 15 ↑</td></tr>`;
   html += '</tbody>';
   document.getElementById('ll-table').innerHTML = html;
 }
 
 function llDetail(nombre){
-  const rs = LL.data.filter(r => r.colaborador === nombre);
+  const rs = llY().filter(r => r.colaborador === nombre);
   const tot = rs.reduce((a, r) => a + r.cantidad, 0);
   const meses = [...new Set(rs.map(r => r.mes))].sort().reverse();
   document.getElementById('ll-d-title').textContent = nombre;
-  document.getElementById('ll-d-sub').textContent = `${tot} llamados de atención en ${meses.length} ${meses.length===1?'mes':'meses'} · desde ${mesLbl(meses[meses.length-1])}`;
+  document.getElementById('ll-d-sub').textContent = `${tot} llamados de atención en ${LL_YEAR} · ${meses.length} ${meses.length===1?'mes':'meses'} con llamados`;
   let html = '<div class="det-cats">' + LL_CATS.map(c => { const n = rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0);
     return `<div class="det-cat" style="background:${c.bg};color:${c.c}"><div class="dc-n">${n}</div><div class="dc-l">${c.short}</div></div>`; }).join('') + '</div>';
   meses.forEach(m => {
@@ -1845,7 +1851,7 @@ function renderAlertPanel(){
   const el = document.getElementById('ll-alert'); if (!el || !LL.data) return;
   const ym = LL.mes || todayStr().slice(0,7);
   const al = llAlertas(ym);
-  el.innerHTML = `<div class="alert-panel"><div class="ap-head">🚨 Llegaron a ${LL_ALERTA} o más llamados <span>· ${mesLbl(ym)}${LL.mes ? '' : ' (mes en curso)'}</span></div>` +
+  el.innerHTML = `<div class="alert-panel" ${al.length ? '' : 'style="background:var(--avanza-lt);border-color:transparent"'}><div class="ap-head" ${al.length ? '' : 'style="color:var(--avanza-md)"'}>${al.length ? '🚨' : '✅'} Llegaron a ${LL_ALERTA} o más llamados <span>· ${mesLbl(ym)}${LL.mes ? '' : ' (mes en curso)'}</span></div>` +
     (al.length ? `<div class="ap-list">${al.map(([n, v]) => `<span class="ap-chip" onclick="llDetail('${esc(n).replace(/'/g,"\\'")}')"><b>${v}</b>${esc(n)}</span>`).join('')}</div>`
                : `<div class="ap-ok">✓ Nadie llegó a ${LL_ALERTA} en este mes.</div>`) + '</div>';
 }
@@ -1865,12 +1871,12 @@ function llMonthStats(ym){
 }
 LL.rkOpen = {};
 function renderRK(){
-  const meses = [...new Set(LL.data.map(r => r.mes))].sort();
+  const meses = [...new Set(llY().map(r => r.mes))].sort();
   const d = document.getElementById('rk-desde'), hs = document.getElementById('rk-hasta');
   if (!d.options.length){
     const opts = meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
     d.innerHTML = opts; hs.innerHTML = opts;
-    d.value = meses[Math.max(0, meses.length - 6)]; hs.value = meses[meses.length - 1];
+    d.value = meses[0]; hs.value = meses[meses.length - 1];
   }
   const top = +document.getElementById('rk-top').value;
   const sel = meses.filter(m => m >= d.value && m <= hs.value).reverse();
@@ -1882,7 +1888,7 @@ function renderRK(){
       <b>${esc(n)}</b><div class="rk-months">${ms.slice().sort().map(m => `<i>${mesLbl(m, true)}</i>`).join('')}</div><span class="rr-n">${ms.length} ${ms.length===1?'mes':'meses'}</span></div>`).join('')
     : '<div class="ap-ok">✓ Nadie llegó a 3 en el período elegido.</div>';
   // categoría que más se repite
-  const per = LL.data.filter(r => r.mes >= d.value && r.mes <= hs.value);
+  const per = llY().filter(r => r.mes >= d.value && r.mes <= hs.value);
   const tt = per.reduce((a, r) => a + r.cantidad, 0) || 1;
   document.getElementById('rk-cat').innerHTML = LL_CATS.map(c => ({ c, n: per.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0) })).sort((a, b) => b.n - a.n).map(({ c, n }) => `
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px"><span style="width:150px;font-weight:700">${c.k}</span>
@@ -1921,7 +1927,7 @@ async function llExport(){
   const style = ws => { const r = ws.getRow(1); r.font = { bold:true, color:{ argb:'FFFFFFFF' } }; r.fill = HEAD; r.alignment = { vertical:'middle', horizontal:'center', wrapText:true }; r.height = 30; ws.views = [{ state:'frozen', ySplit:1, xSplit:ws.__xs || 0 }]; ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ws.columnCount } }; };
   const catFill = k => ({ type:'pattern', pattern:'solid', fgColor:{ argb:'FF' + LL_CATS.find(c => c.k === k).c.slice(1).toUpperCase() } });
   const ALERT = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFFDEAEA' } };
-  const filtro = LL.data.filter(r => (!LL.mes || r.mes === LL.mes) && (!LL.cat || r.categoria === LL.cat) && (!LL.q || normTxt(r.colaborador).includes(normTxt(LL.q))));
+  const filtro = llY().filter(r => (!LL.mes || r.mes === LL.mes) && (!LL.cat || r.categoria === LL.cat) && (!LL.q || normTxt(r.colaborador).includes(normTxt(LL.q))));
 
   // 1. Ranking (con los filtros de pantalla)
   const ws1 = wb.addWorksheet('Ranking');
@@ -1968,7 +1974,7 @@ async function llExport(){
   // 4. Ranking mensual
   const ws4 = wb.addWorksheet('Ranking mensual');
   ws4.columns = [{ header:'Mes', width:16 }, { header:'#', width:5 }, { header:'Colaborador', width:32 }, { header:'Total', width:8 }, ...LL_CATS.map(c => ({ header:c.k, width:16 })), { header:'Más reiterado', width:22 }, { header:'Alerta 3+', width:10 }, { header:'Detalle', width:60 }];
-  [...new Set(LL.data.map(r => r.mes))].sort().reverse().forEach(m => llMonthStats(m).forEach(o => {
+  [...new Set(llY().map(r => r.mes))].sort().reverse().forEach(m => llMonthStats(m).forEach(o => {
     const mr = Object.entries(o.cats).sort((a, b) => b[1] - a[1])[0][0];
     const row = ws4.addRow([mesLbl(m), o.rank, o.n, o.t, ...LL_CATS.map(c => o.cats[c.k] || null), mr, o.t >= LL_ALERTA ? 'SÍ' : '', o.ev.map(r => (r.fecha ? +r.fecha.slice(8) + '/' + +r.fecha.slice(5,7) : 's/f') + ' ' + initials[r.categoria] + (r.cantidad > 1 ? '×' + r.cantidad : '')).join(', ')]);
     if (o.t >= LL_ALERTA) row.eachCell(c => c.fill = ALERT);
@@ -1978,7 +1984,7 @@ async function llExport(){
   const buf = await wb.xlsx.writeBuffer();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = `Llamados_de_atencion_${LL.mes || 'historico'}_${todayStr()}.xlsx`;
+  a.download = `Llamados_de_atencion_${LL.mes || LL_YEAR}_${todayStr()}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove();
   toast('Excel descargado ✓', 'ok');
 }
