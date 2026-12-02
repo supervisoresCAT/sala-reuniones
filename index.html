@@ -12,7 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
 :root{
   --impulsa:#5b9bd5; --impulsa-lt:#eaf4fb; --impulsa-md:#47799f;
@@ -188,78 +187,6 @@ button,input,select,textarea{font-family:inherit;}
   .month-head div{font-size:9px;padding:8px 4px;text-align:center;}
 }
 
-/* LLAMADOS DE ATENCIÓN */
-.kpis{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px;}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:9px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:.15s;}
-.kpi:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg);}
-.kpi.kmain{background:linear-gradient(135deg,#1a2340 0%,#2c3a6b 100%);color:#fff;border:none;cursor:default;}
-.kpi.kmain:hover{transform:none;}
-.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc,transparent);}
-.kpi.active{outline:2px solid var(--kc);outline-offset:-2px;box-shadow:0 6px 18px var(--kbg);}
-.kpi .k-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
-.kpi.kmain .k-lbl{color:rgba(255,255,255,.65);}
-.kpi .k-val{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-top:1px;display:inline-block;margin-right:6px;font-variant-numeric:tabular-nums;}
-.kpi .k-sub{font-size:11px;color:var(--muted);display:inline;}
-.kpi.kmain .k-sub{color:rgba(255,255,255,.75);}
-.evo{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 14px 8px;box-shadow:var(--shadow);margin-bottom:10px;}
-.evo-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
-.evo-title{font-size:12px;font-weight:800;}
-.evo-hint{font-size:11px;color:var(--muted);}
-.evo-bars{display:flex;align-items:flex-end;gap:6px;height:84px;overflow-x:auto;scrollbar-width:thin;}
-.evo-col{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0;height:100%;justify-content:flex-end;}
-.evo-stack{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;transition:.15s;}
-.evo-col:hover .evo-stack{filter:brightness(1.08);transform:scaleY(1.02);}
-.evo-col.sel .evo-stack{outline:2px solid var(--text);outline-offset:2px;}
-.evo-col.dim{opacity:.35;}
-.evo-n{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;}
-.evo-m{font-size:9.5px;color:var(--muted);font-weight:700;text-transform:capitalize;white-space:nowrap;}
-.ll-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
-.search{flex:1;min-width:220px;position:relative;}
-.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:12px;font-size:13px;background:var(--white);color:var(--text);outline:none;}
-.search input:focus{border-color:var(--impulsa);box-shadow:0 0 0 3px rgba(91,155,213,.15);}
-.search::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;}
-.ll-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:auto;max-height:62vh;}
-.ll-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
-.ll-table th{position:sticky;top:0;background:var(--white);z-index:2;text-align:left;padding:10px 12px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap;user-select:none;}
-.ll-table th:hover{color:var(--impulsa);}
-.ll-table th.sorted{color:var(--impulsa);}
-.ll-table th.num,.ll-table td.num{text-align:center;}
-.ll-table td{padding:6px 12px;border-bottom:1px solid var(--border);}
-.ll-table tbody tr{cursor:pointer;transition:background .1s;}
-.ll-table tbody tr:hover td{background:var(--slot-hover);}
-.ll-table tbody tr:last-child td{border-bottom:none;}
-.rank{width:22px;height:22px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;background:var(--bg);color:var(--muted);}
-.rank.top{background:#fdeaea;color:#c0392b;}
-.cname{font-weight:700;}
-.cnt{display:inline-block;min-width:26px;padding:3px 7px;border-radius:7px;font-weight:800;font-variant-numeric:tabular-nums;font-size:12px;}
-.cnt.zero{color:var(--border);font-weight:600;}
-.tot{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;}
-.minibar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--bg);min-width:90px;}
-.ll-empty{padding:40px;text-align:center;color:var(--muted);}
-.ll-count{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:auto;}
-.cat-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
-.det-modal{max-width:620px;}
-.det-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
-.det-cat{border-radius:12px;padding:10px;text-align:center;}
-.det-cat .dc-n{font-size:22px;font-weight:800;}
-.det-cat .dc-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85;}
-.det-month{margin-bottom:12px;}
-.det-month-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;margin-bottom:6px;text-transform:capitalize;}
-.det-month-h span{font-size:11px;color:var(--muted);font-weight:600;text-transform:none;}
-.det-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:var(--bg);margin-bottom:4px;font-size:12.5px;}
-.det-item .di-date{font-weight:700;min-width:96px;font-variant-numeric:tabular-nums;text-transform:capitalize;}
-.det-item .di-q{margin-left:auto;font-weight:800;}
-.mark{font-size:10px;font-weight:800;color:#b9770e;background:var(--save-lt);padding:2px 6px;border-radius:6px;}
-@media (max-width:900px){
-  .kpis{grid-template-columns:1fr 1fr;}
-  .evo-head{flex-wrap:wrap;}
-  .evo-head .ll-count{margin-left:0;width:100%;}
-  .evo-n{font-size:9.5px;}
-  .kpi.kmain{grid-column:span 2;}
-  .ll-table .hide-sm{display:none;}
-  .det-cats{grid-template-columns:1fr 1fr;}
-}
-
 /* PORTADA */
 .home-hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 30px;color:#fff;margin-bottom:16px;
   background:radial-gradient(circle at 15% 20%,rgba(108,92,231,.55) 0%,transparent 50%),radial-gradient(circle at 85% 85%,rgba(0,205,148,.45) 0%,transparent 55%),linear-gradient(135deg,#1a2340 0%,#2a3870 100%);
@@ -304,104 +231,12 @@ button,input,select,textarea{font-family:inherit;}
   .home-hero .hh-emoji{font-size:54px;right:14px;top:26px;transform:none;animation:none;}
 }
 
-/* PLANILLA MENSUAL */
-.ll-tabs{display:inline-flex;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:3px;margin-bottom:12px;}
-.ll-tabs button{border:none;background:none;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;}
-.ll-tabs button.active{background:var(--impulsa);color:#fff;}
-.pm-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:auto;max-height:72vh;}
-.pm{border-collapse:separate;border-spacing:0;font-size:12px;}
-.pm th,.pm td{border-bottom:1px solid var(--border);border-right:1px solid var(--border);}
-.pm thead th{position:sticky;top:0;background:var(--white);z-index:3;padding:6px 2px;text-align:center;min-width:40px;}
-.pm thead th .d-n{font-size:13px;font-weight:800;}
-.pm thead th .d-w{font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;}
-.pm thead th.sat{background:#f4f0fd;}
-[data-theme="dark"] .pm thead th.sat{background:#231f36;}
-.pm thead th.today .d-n{background:var(--impulsa);color:#fff;border-radius:7px;padding:0 5px;}
-.pm .c-name{position:sticky;left:0;background:var(--card);z-index:2;text-align:left;padding:6px 12px;font-weight:700;white-space:nowrap;min-width:210px;max-width:240px;overflow:hidden;text-overflow:ellipsis;}
-.pm thead th.c-name{z-index:4;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
-.pm .c-tot{position:sticky;right:0;background:var(--white);font-weight:800;text-align:center;min-width:52px;z-index:2;}
-.pm td.cell{height:34px;min-width:40px;text-align:center;cursor:pointer;transition:background .1s;padding:2px;}
-.pm td.cell:hover{background:var(--slot-hover);}
-.pm td.cell.sat{background:rgba(142,107,216,.05);}
-.pm td.cell.future{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(100,116,139,.04) 5px 10px);}
-.pm td.cell.week-start{border-left:2px solid var(--border);}
-.pm tr:hover .c-name{color:var(--impulsa);}
-.dots{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;}
-.dot{min-width:15px;height:15px;border-radius:5px;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 3px;}
-.pm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
-.pm-month{font-size:17px;font-weight:800;letter-spacing:-.3px;min-width:170px;text-align:center;text-transform:capitalize;}
-.pm-new{font-size:10.5px;font-weight:800;background:var(--avanza-lt);color:var(--avanza-md);padding:3px 8px;border-radius:7px;}
-.cat-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
-.cat-btn{border:2px solid var(--border);background:var(--white);border-radius:12px;padding:12px 10px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;transition:.12s;color:var(--text);}
-.cat-btn:hover{border-color:var(--cc);}
-.cat-btn.sel{border-color:var(--cc);background:var(--cbg);color:var(--cc);}
-.cat-btn i{width:12px;height:12px;border-radius:4px;background:var(--cc);flex-shrink:0;}
-.exist{margin-bottom:12px;}
-.exist .det-item{justify-content:flex-start;}
-.anular{margin-left:auto;border:none;background:none;color:var(--danger);font-size:11.5px;font-weight:700;cursor:pointer;padding:4px 6px;border-radius:7px;}
-.anular:hover{background:var(--danger-lt);}
-@media (max-width:700px){ .pm .c-name{min-width:130px;max-width:140px;font-size:11px;} }
-
 /* ESTADO DE GUARDADO */
 .save-state{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:20px;font-size:11.5px;font-weight:700;background:var(--avanza-lt);color:var(--avanza-md);white-space:nowrap;}
 .save-state.busy{background:var(--impulsa-lt);color:var(--impulsa);}
 .save-state.warn{background:var(--save-lt);color:#b9770e;}
 .save-state.err{background:var(--danger-lt);color:var(--danger);}
 @media (max-width:600px){ .save-state .ss-txt{display:none;} }
-
-/* ALERTAS 3+ */
-.alert-panel{background:linear-gradient(135deg,#fff5f5 0%,#fdeaea 100%);border:1px solid #f5c2c0;border-radius:14px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-[data-theme="dark"] .alert-panel{background:#2d1515;border-color:#5a2525;}
-.ap-head{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#c0392b;}
-.ap-head span{font-weight:600;color:var(--muted);font-size:11.5px;}
-.ap-list{display:flex;gap:8px;flex-wrap:wrap;}
-.ap-chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid #f5c2c0;border-radius:20px;padding:3px 9px 3px 4px;font-size:11.5px;font-weight:700;cursor:pointer;}
-.ap-chip b{background:#e74c3c;color:#fff;border-radius:12px;padding:1px 7px;font-size:11px;}
-.ap-chip:hover{border-color:#e74c3c;}
-.ap-ok{font-size:12.5px;color:var(--avanza-md);font-weight:700;}
-.tot.alert,.c-tot.alert{color:#c0392b;}
-.alert-badge{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;background:#e74c3c;color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle;}
-.pm tr.alert .c-name{color:#c0392b;}
-.pm tr.alert .c-name::before{content:'⚠️ ';}
-.big-alert{text-align:center;padding:26px 24px 8px;}
-.big-alert .ba-ico{font-size:52px;animation:shake .6s ease 2;}
-@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
-.big-alert h3{font-size:18px;font-weight:800;margin:8px 0 4px;color:#c0392b;}
-.big-alert p{font-size:13px;color:var(--muted);line-height:1.5;}
-
-/* RANKING MENSUAL */
-.rk-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px;}
-.rk-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;}
-.rk-card h4{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
-.rk-card h4 span{font-size:11.5px;color:var(--muted);font-weight:600;}
-.rk-month{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;}
-.rk-mh{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;background:var(--white);border-bottom:1px solid var(--border);}
-.rk-mh .rk-mt{font-size:14px;font-weight:800;text-transform:capitalize;}
-.rk-mh .rk-ms{font-size:11.5px;color:var(--muted);font-weight:600;}
-.rk-mh .rk-al{margin-left:auto;}
-.rk-row{display:grid;grid-template-columns:30px minmax(150px,1.2fr) 46px minmax(0,2.4fr);gap:10px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
-.rk-row:last-child{border-bottom:none;}
-.rk-row:hover{background:var(--slot-hover);}
-.rk-detail{display:flex;flex-wrap:wrap;gap:4px;}
-.rk-ev{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;}
-.rk-more{padding:8px 16px;font-size:11.5px;font-weight:700;color:var(--impulsa);cursor:pointer;}
-.rk-rep{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
-.rk-rep:last-child{border-bottom:none;}
-.rk-rep .rr-n{margin-left:auto;font-weight:800;}
-.rk-months{display:flex;gap:3px;flex-wrap:wrap;}
-.rk-months i{font-style:normal;font-size:9.5px;font-weight:800;background:var(--danger-lt);color:var(--danger);padding:1px 5px;border-radius:5px;text-transform:capitalize;}
-@media (max-width:900px){ .rk-top{grid-template-columns:1fr;} .rk-row{grid-template-columns:28px 1fr 44px;} .rk-row .rk-detail{grid-column:1/-1;} }
-
-/* AÑOS ANTERIORES */
-.archive{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border:1px dashed var(--border);border-radius:12px;background:var(--card);font-size:12px;}
-.archive .ar-t{font-weight:800;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
-.ar-year{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9px;background:var(--bg);border:1px solid var(--border);font-weight:700;cursor:pointer;transition:.12s;}
-.ar-year:hover{border-color:var(--impulsa);color:var(--impulsa);}
-.ar-year span{font-weight:600;color:var(--muted);font-size:11px;}
-.ym-months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px;}
-.ym-m{background:var(--bg);border-radius:9px;padding:6px;text-align:center;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:capitalize;cursor:default;}
-.ym-m b{display:block;font-size:15px;color:var(--text);}
-.ym-m.al b{color:#c0392b;}
 
 /* HISTORIAL */
 .hist-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px 0;}
@@ -541,8 +376,6 @@ button,input,select,textarea{font-family:inherit;}
       <div class="nav-item" data-view="sala" onclick="goView('sala')"><span class="ni-icon">🗓️</span>Sala de reuniones</div>
       <div class="nav-item" data-view="mias" onclick="goView('mias')"><span class="ni-icon">⭐</span>Mis reservas</div>
       <div class="nav-item" data-view="historial" onclick="goView('historial')"><span class="ni-icon">🕘</span>Historial</div>
-      <div class="sb-section">Colaboradores</div>
-      <div class="nav-item" data-view="llamados" onclick="goView('llamados')"><span class="ni-icon">⚠️</span>Llamados de atención</div>
       <div class="sb-section">Próximamente</div>
       <div class="nav-item soon"><span class="ni-icon">🧩</span>Más módulos<span class="soon-tag">PRONTO</span></div>
     </nav>
@@ -573,17 +406,17 @@ button,input,select,textarea{font-family:inherit;}
         <div class="home-hero">
           <div class="hh-date" id="hh-date"></div>
           <h1 id="hh-hello">¡Hola!</h1>
-          <p>Este es el espacio compartido de <b>Supervisores, Jefes y Subgerencia</b> del CAT. Desde acá reservás la sala de reuniones y seguís los llamados de atención de los colaboradores. Todo lo que cargás lo ven los demás al instante.</p>
+          <p>Este es el espacio compartido de <b>Supervisores, Jefes y Subgerencia</b> del CAT. Desde acá reservás la sala de reuniones y ves al instante quién la tiene ocupada. Todo lo que cargás lo ven los demás en el momento.</p>
           <div class="hh-chips">
             <span class="hh-chip" onclick="goView('sala');setTimeout(openNew,150)">⚡ Reservar la sala</span>
-            <span class="hh-chip" onclick="goView('llamados');setTimeout(()=>llOpenAdd(),300)">＋ Cargar un llamado</span>
+            <span class="hh-chip" onclick="S.date=todayStr();goView('sala');setMode('semana')">📅 Ver la semana</span>
             <span class="hh-chip" onclick="goView('mias')">⭐ Mis reservas</span>
           </div>
           <div class="hh-emoji">🗂️</div>
         </div>
         <div class="home-live" id="home-live"></div>
 
-        <div class="home-h2">🧭 ¿Cómo se usa? <span>Dos módulos, tres pasos cada uno</span></div>
+        <div class="home-h2">🧭 ¿Cómo se usa? <span>Reservar y después de la reunión, en tres pasos</span></div>
         <div class="mod-grid">
           <div class="mod-card" style="--mc:#5b9bd5;--mc-bg:rgba(91,155,213,.12)">
             <div class="mod-top"><div class="mod-ico">🗓️</div><div><div class="mod-title">Sala de reuniones</div><div class="mod-desc">Turnos de 30 minutos, de lunes a sábado de 07 a 20 hs.</div></div></div>
@@ -594,14 +427,14 @@ button,input,select,textarea{font-family:inherit;}
             </div>
             <button class="btn primary" onclick="goView('sala')">Ir a la sala →</button>
           </div>
-          <div class="mod-card" style="--mc:#e8618c;--mc-bg:rgba(232,97,140,.10)">
-            <div class="mod-top"><div class="mod-ico">⚠️</div><div><div class="mod-title">Llamados de atención</div><div class="mod-desc">Reclamos mal generados, pedidos devueltos, errores de información y alertas actitudinales.</div></div></div>
+          <div class="mod-card" style="--mc:#00a578;--mc-bg:rgba(0,205,148,.10)">
+            <div class="mod-top"><div class="mod-ico">📄</div><div><div class="mod-title">Antes y después de la reunión</div><div class="mod-desc">Tus reservas, el detalle en PDF y quién cambió qué.</div></div></div>
             <div class="steps">
-              <div class="step"><b>1</b><div>Entrá a <b style="all:unset;font-weight:700">Planilla mensual</b> y elegí el mes. Los meses nuevos se arman solos, de lunes a sábado.</div></div>
-              <div class="step"><b>2</b><div>Tocá el casillero del colaborador en el día que corresponde.</div></div>
-              <div class="step"><b>3</b><div>Elegí la categoría y guardá. En <b style="all:unset;font-weight:700">Resumen</b> ves el ranking, la evolución y el detalle de cada uno.</div></div>
+              <div class="step"><b>1</b><div>En <b style="all:unset;font-weight:700">Mis reservas</b> ves todas tus reuniones que vienen.</div></div>
+              <div class="step"><b>2</b><div>Abrí la reserva y tocá <b style="all:unset;font-weight:700">📄 PDF</b> para bajar el detalle con renglones para anotar.</div></div>
+              <div class="step"><b>3</b><div>Si terminan antes, tocá <b style="all:unset;font-weight:700">Terminamos antes</b>. En <b style="all:unset;font-weight:700">Historial</b> queda registrado cada cambio.</div></div>
             </div>
-            <button class="btn primary" onclick="goView('llamados')">Ir a llamados →</button>
+            <button class="btn primary" onclick="goView('mias')">Ver mis reservas →</button>
           </div>
         </div>
 
@@ -609,8 +442,8 @@ button,input,select,textarea{font-family:inherit;}
         <div class="tips">
           <div class="tip"><div class="t-ico">🔴</div>La línea roja en la grilla marca la hora actual. Lo rayado ya pasó y no se puede reservar.</div>
           <div class="tip"><div class="t-ico">⏹️</div>¿Terminaron antes? Abrí la reserva y tocá <b>Terminamos antes</b>: la sala queda libre para otro.</div>
-          <div class="tip"><div class="t-ico">🔍</div>En Llamados podés buscar por nombre sin importar tildes, y tocar un mes del gráfico para filtrar.</div>
-          <div class="tip"><div class="t-ico">🧾</div>Nada se borra del todo: las reservas canceladas y los llamados anulados quedan registrados.</div>
+          <div class="tip"><div class="t-ico">🖱️</div>En compu podés arrastrar sobre la grilla del día para tomar varios turnos de una.</div>
+          <div class="tip"><div class="t-ico">🧾</div>Nada se borra del todo: las reservas canceladas y los cambios quedan registrados en el Historial.</div>
           <div class="tip"><div class="t-ico">🌓</div>Arriba a la derecha tenés el modo oscuro, y tocando tu nombre cambiás de usuario.</div>
           <div class="tip"><div class="t-ico">📱</div>Funciona en el celu: agregala a la pantalla de inicio desde el menú del navegador.</div>
         </div>
@@ -659,58 +492,6 @@ button,input,select,textarea{font-family:inherit;}
       <!-- MIS RESERVAS -->
       <section id="view-mias" style="display:none">
         <div class="hist-card" id="mias-list"></div>
-      </section>
-
-      <!-- LLAMADOS DE ATENCIÓN -->
-      <section id="view-llamados" style="display:none">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <div class="ll-tabs"><button data-tab="resumen" class="active" onclick="llTab('resumen')">📊 Resumen</button><button data-tab="planilla" onclick="llTab('planilla')">🗓️ Planilla mensual</button><button data-tab="ranking" onclick="llTab('ranking')">🏆 Ranking mensual</button></div>
-          <div class="tb-spacer"></div>
-          <button class="btn" style="margin-bottom:12px" onclick="llExport()">⬇️ Exportar Excel</button>
-          <button class="btn primary" style="margin-bottom:12px" onclick="llOpenAdd()">＋ Cargar llamado</button>
-        </div>
-        <div id="ll-planilla" style="display:none">
-          <div class="pm-bar">
-            <button class="btn icon" onclick="pmShift(-1)">‹</button>
-            <div class="pm-month" id="pm-month"></div>
-            <button class="btn icon" onclick="pmShift(1)">›</button>
-            <button class="btn" onclick="pmToday()">Mes actual</button>
-            <span id="pm-badge"></span>
-            <div class="search" style="max-width:300px"><input id="pm-q" placeholder="Buscar colaborador…" oninput="renderPM()"></div>
-            <label style="font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="pm-solo" onchange="renderPM()"> Solo con llamados</label>
-            <div class="tb-spacer"></div>
-            <button class="btn" onclick="pmAddColab()">＋ Colaborador</button>
-          </div>
-          <div class="pm-wrap"><table class="pm" id="pm-table"></table></div>
-        </div>
-        <div id="ll-ranking" style="display:none">
-          <div class="pm-bar">
-            <select class="sala-select" id="rk-desde" onchange="renderRK()"></select>
-            <span style="font-size:12px;color:var(--muted);font-weight:600">a</span>
-            <select class="sala-select" id="rk-hasta" onchange="renderRK()"></select>
-            <select class="sala-select" id="rk-top" onchange="renderRK()"><option value="5" selected>Top 5 por mes</option><option value="10">Top 10 por mes</option><option value="999">Todos</option></select>
-          </div>
-          <div class="rk-top">
-            <div class="rk-card"><h4>🔁 Más reiterados <span>meses en alerta (3 o más)</span></h4><div id="rk-rep"></div></div>
-            <div class="rk-card"><h4>📌 Categoría que más se repite <span>en el período</span></h4><div id="rk-cat"></div></div>
-          </div>
-          <div id="rk-months"></div>
-        </div>
-        <div id="ll-resumen">
-        <div id="ll-alert"></div>
-        <div class="kpis" id="ll-kpis"></div>
-        <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div><div class="ll-count" id="ll-legend"></div></div><div class="evo-bars" id="ll-evo"></div></div>
-        <div class="ll-toolbar">
-          <div class="search"><input id="ll-q" placeholder="Buscar colaborador…" oninput="LL.q=this.value;renderLL()"></div>
-          <select class="sala-select" id="ll-mes" onchange="LL.mes=this.value;renderLL()"></select>
-          <select class="sala-select" id="ll-ord" onchange="LL.sort=this.value;LL.dir=this.value==='nombre'?1:-1;renderLL()">
-            <option value="total">Ordenar: más llamados</option><option value="nombre">Ordenar: A → Z</option><option value="ultimo">Ordenar: más reciente</option>
-          </select>
-          <button class="btn" onclick="llReset()">Limpiar filtros</button>
-        </div>
-        <div class="ll-table-wrap"><table class="ll-table" id="ll-table"></table></div>
-        <div id="ll-archive"></div>
-        </div>
       </section>
 
       <!-- HISTORIAL -->
@@ -778,43 +559,6 @@ button,input,select,textarea{font-family:inherit;}
       <button class="btn" onclick="downloadPDF()">📄 PDF</button>
       <button class="btn primary" id="d-edit" onclick="editCurrent()">Editar</button>
     </div>
-  </div>
-</div>
-
-<div class="overlay" id="m-ll" onclick="if(event.target===this)closeModal('m-ll')">
-  <div class="modal det-modal">
-    <div class="m-head"><div><h3 id="ll-d-title"></h3><div class="m-sub" id="ll-d-sub"></div></div><button class="m-close" onclick="closeModal('m-ll')">✕</button></div>
-    <div class="m-body" id="ll-d-body" style="padding-bottom:18px"></div>
-  </div>
-</div>
-
-<div class="overlay" id="m-lladd" onclick="if(event.target===this)closeModal('m-lladd')">
-  <div class="modal">
-    <div class="m-head"><div><h3 id="la-title">Cargar llamado de atención</h3><div class="m-sub" id="la-sub">De lunes a sábado</div></div><button class="m-close" onclick="closeModal('m-lladd')">✕</button></div>
-    <div class="m-body">
-      <div class="exist" id="la-exist"></div>
-      <div class="warn" id="la-warn"></div>
-      <div class="field" id="la-colab-f"><label>Colaborador</label><input id="la-colab" list="la-colabs" placeholder="Escribí para buscar…" autocomplete="off"><datalist id="la-colabs"></datalist></div>
-      <div class="field" id="la-fecha-f"><label>Fecha</label><input type="date" id="la-fecha"></div>
-      <div class="field"><label>Categoría</label></div>
-      <div class="cat-btns" id="la-cats"></div>
-      <div class="row2">
-        <div class="field"><label>Cantidad</label><select id="la-cant"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-        <div class="field"><label>Marca</label><select id="la-marca"><option value="">Sin marca</option><option>*</option><option>**</option><option>***</option></select></div>
-      </div>
-      <div class="field"><label>Observación (opcional)</label><input id="la-nota" maxlength="200" placeholder="Ej: N° de reclamo, detalle breve…"></div>
-    </div>
-    <div class="m-foot">
-      <button class="btn" onclick="closeModal('m-lladd')">Cerrar</button>
-      <button class="btn primary" id="la-save" onclick="llSave()">Guardar llamado</button>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="m-alert" onclick="if(event.target===this)closeModal('m-alert')">
-  <div class="modal" style="max-width:400px">
-    <div class="big-alert"><div class="ba-ico">⚠️</div><h3 id="ba-title"></h3><p id="ba-text"></p></div>
-    <div class="m-foot" style="justify-content:center"><button class="btn" id="ba-ver">Ver detalle</button><button class="btn primary" onclick="closeModal('m-alert')">Entendido</button></div>
   </div>
 </div>
 
@@ -886,7 +630,7 @@ function toggleTheme(){ const cur = document.documentElement.getAttribute('data-
 (function(){ if (localStorage.getItem('sala_theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); })();
 
 // ═══════════════════════════════════════════════════════════════
-// GUARDADO SEGURO: reintentos, cola pendiente y estado visible
+// GUARDADO SEGURO: reintentos y estado visible
 // ═══════════════════════════════════════════════════════════════
 const SAVE = { busy: 0 };
 function setSave(kind, txt){
@@ -896,9 +640,7 @@ function setSave(kind, txt){
   document.getElementById('ss-txt').textContent = txt;
 }
 function refreshSaveState(){
-  const pend = outboxGet().length;
   if (SAVE.busy) setSave('busy', 'Guardando…');
-  else if (pend) setSave('warn', `${pend} pendiente${pend>1?'s':''} · reintentando`);
   else setSave('ok', 'Todo guardado');
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -916,27 +658,7 @@ async function withRetry(fn, tries = 4){
   } finally { SAVE.busy--; refreshSaveState(); }
   return r;
 }
-// Cola local de llamados: primero se guarda en el dispositivo, después se sube.
-// Cada llamado lleva un client_id único, así un reintento nunca lo duplica.
-function outboxGet(){ try { return JSON.parse(localStorage.getItem('sj_outbox') || '[]'); } catch { return []; } }
-function outboxSet(a){ try { localStorage.setItem('sj_outbox', JSON.stringify(a)); } catch {} refreshSaveState(); }
-let flushing = false;
-async function flushOutbox(){
-  if (flushing) return; flushing = true;
-  try {
-    for (const row of outboxGet()){
-      const r = await withRetry(() => sb.from('sj_llamados').insert(row), 2);
-      if (!r.error || r.error.code === '23505'){ outboxSet(outboxGet().filter(x => x.client_id !== row.client_id)); continue; }
-      if (retryable(r.error)) break; // sin conexión: queda en cola
-      outboxSet(outboxGet().filter(x => x.client_id !== row.client_id));
-      toast(`No se pudo guardar el llamado de ${row.colaborador}: ${r.error.message}`, 'err');
-      if (LL.data) LL.data = LL.data.filter(x => x.client_id !== row.client_id);
-    }
-  } finally { flushing = false; refreshSaveState(); }
-}
-setInterval(flushOutbox, 15000);
-window.addEventListener('online', flushOutbox);
-window.addEventListener('beforeunload', e => { if (outboxGet().length || SAVE.busy){ e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (SAVE.busy){ e.preventDefault(); e.returnValue = ''; } });
 
 // ═══════════════════════════════════════════════════════════════
 // ACCESO + ¿QUIÉN SOS?
@@ -953,7 +675,6 @@ async function afterGate(){
   if (!S.user || !S.personas.some(p => p.nombre === S.user)) showWho(); else updateBadge();
   goView('inicio');
   subscribeRealtime();
-  flushOutbox();
 }
 
 function showWho(){
@@ -1026,7 +747,6 @@ let channel = null, pollTimer = null;
 function subscribeRealtime(){
   channel = sb.channel('sala_reservas_live')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'sala_reservas' }, () => loadReservas())
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'sj_llamados' }, () => { if (LL.data) loadLL(true); })
     .subscribe(status => setLive(status === 'SUBSCRIBED'));
   // respaldo por si se corta el tiempo real
   pollTimer = setInterval(loadReservas, 45000);
@@ -1043,14 +763,12 @@ function setLive(on){
 function goView(v){
   S.view = v;
   document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
-  ['inicio','sala','mias','historial','llamados'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
-  document.getElementById('tb-title').textContent = {inicio:'Inicio', sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios', llamados:'Llamados de atención'}[v];
-  document.querySelector('.tb-sub').textContent = v === 'llamados' ? `Estadísticas ${LL_YEAR} · lunes a sábado` : v === 'inicio' ? 'Supervisores, Jefes y Subgerencia' : 'Turnos de 30 minutos · visibles para todos';
+  ['inicio','sala','mias','historial'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
+  document.getElementById('tb-title').textContent = {inicio:'Inicio', sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios'}[v];
+  document.querySelector('.tb-sub').textContent = v === 'inicio' ? 'Supervisores, Jefes y Subgerencia' : 'Turnos de 30 minutos · visibles para todos';
   toggleSidebar(false);
   window.scrollTo(0, 0);
   if (v === 'historial') loadHistorial();
-  else if (v === 'llamados') loadLL();
-  else if (v === 'inicio'){ loadReservas(); loadLL(); }
   else loadReservas();
 }
 function setMode(m){ S.mode = m; localStorage.setItem('sala_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === m)); loadReservas(); }
@@ -1555,484 +1273,6 @@ function renderHistorial(){
 }
 
 // ═══════════════════════════════════════════════════════════════
-// LLAMADOS DE ATENCIÓN
-// ═══════════════════════════════════════════════════════════════
-const LL_CATS = [
-  { k:'Reclamo mal generado',  short:'Reclamo mal gen.', c:'#e8618c', bg:'rgba(232,97,140,.12)' },
-  { k:'Pedido devuelto',       short:'Pedido devuelto',  c:'#f39c12', bg:'rgba(243,156,18,.14)' },
-  { k:'Error de información',  short:'Error de info.',   c:'#5b9bd5', bg:'rgba(91,155,213,.14)' },
-  { k:'Alertas actitudinales', short:'Alertas actit.',   c:'#8e6bd8', bg:'rgba(142,107,216,.14)' },
-];
-const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const LL_YEAR = todayStr().slice(0,4);
-function llY(y){ return (LL.data || []).filter(r => r.mes.startsWith(y || LL_YEAR)); }
-const LL = { data: null, q: '', mes: '', cat: '', sort: 'total', dir: -1, loading: false };
-function mesLbl(m, corto){ const [y, mm] = m.split('-'); const n = MESES[+mm-1]; return corto ? n.slice(0,3) + ' ' + y.slice(2) : n + ' ' + y; }
-function normTxt(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
-
-async function loadLL(force){
-  if (LL.data && !force){ renderLL(); return; }
-  if (force && LL.data && !LL.loading) LL.silent = true;
-  if (LL.loading) return; LL.loading = true;
-  if (!LL.silent) document.getElementById('ll-table').innerHTML = '<tbody><tr><td class="ll-empty">Cargando…</td></tr></tbody>';
-  LL.silent = false;
-  const all = []; let from = 0;
-  while (true){
-    const { data, error } = await sb.from('sj_llamados').select('id,fecha,mes,colaborador,categoria,cantidad,marca,nota,cargado_por,created_at,origen,client_id').eq('anulado', false).order('id').range(from, from + 999);
-    if (error){ LL.loading = false; toast('No se pudieron cargar los llamados', 'err'); return; }
-    all.push(...data); if (data.length < 1000) break; from += 1000;
-  }
-  const cq = await sb.from('sj_colaboradores').select('nombre,activo').order('nombre');
-  LL.colabs = cq.error ? [...new Set(all.map(r => r.colaborador))].sort().map(n => ({ nombre: n, activo: true })) : cq.data;
-  document.getElementById('la-colabs').innerHTML = LL.colabs.filter(c => c.activo).map(c => `<option value="${esc(c.nombre)}">`).join('');
-  const seen = new Set(all.map(r => r.client_id).filter(Boolean));
-  outboxGet().filter(r => !seen.has(r.client_id)).forEach(r => all.push({ ...r, id: 'tmp-' + r.client_id, pendiente: true }));
-  LL.data = all; LL.loading = false;
-  const meses = [...new Set(all.filter(r => r.mes.startsWith(LL_YEAR)).map(r => r.mes))].sort().reverse();
-  document.getElementById('ll-mes').innerHTML = `<option value="">Todo ${LL_YEAR}</option>` + meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
-  document.getElementById('ll-legend').innerHTML = LL_CATS.map(c => `<span style="display:inline-flex;align-items:center;gap:4px;margin-left:10px"><i style="width:9px;height:9px;border-radius:3px;background:${c.c};display:inline-block"></i>${c.short}</span>`).join('');
-  renderLL();
-}
-function llReset(){ LL.q=''; LL.mes=''; LL.cat=''; LL.sort='total'; LL.dir=-1; document.getElementById('ll-q').value=''; document.getElementById('ll-ord').value='total'; renderLL(); }
-function llSetCat(k){ LL.cat = LL.cat === k ? '' : k; renderLL(); }
-function llSetMes(m){ LL.mes = LL.mes === m ? '' : m; renderLL(); }
-function llSort(k){ if (LL.sort === k) LL.dir *= -1; else { LL.sort = k; LL.dir = k === 'nombre' ? 1 : -1; } renderLL(); }
-
-function renderLL(){
-  if (!LL.data) return;
-  if (S.view === 'inicio') return renderHome();
-  if (LL.tab === 'planilla') renderPM();
-  if (LL.tab === 'ranking') renderRK();
-  renderAlertPanel();
-  renderArchive();
-  document.getElementById('ll-mes').value = LL.mes;
-  const base = llY().filter(r => !LL.mes || r.mes === LL.mes);
-  const rows = base.filter(r => !LL.cat || r.categoria === LL.cat);
-
-  // KPIs
-  const tot = rows.reduce((a, r) => a + r.cantidad, 0);
-  const colabs = new Set(rows.map(r => r.colaborador)).size;
-  const byCat = Object.fromEntries(LL_CATS.map(c => [c.k, base.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0)]));
-  const baseTot = Object.values(byCat).reduce((a,b) => a+b, 0) || 1;
-  document.getElementById('ll-kpis').innerHTML = `
-    <div class="kpi kmain"><div class="k-lbl">${LL.mes ? mesLbl(LL.mes) : 'Total ' + LL_YEAR}${LL.cat ? ' · ' + LL.cat : ''}</div>
-      <div class="k-val">${tot}</div><div class="k-sub">llamados · ${colabs} colaboradores</div></div>` +
-    LL_CATS.map(c => `<div class="kpi ${LL.cat===c.k?'active':''}" style="--kc:${c.c};--kbg:${c.bg}" onclick="llSetCat('${c.k}')" title="Filtrar por ${c.k}">
-      <div class="k-lbl">${c.k}</div><div class="k-val" style="color:${c.c}">${byCat[c.k]}</div><div class="k-sub">${Math.round(byCat[c.k]/baseTot*100)}% del total</div></div>`).join('');
-
-  // Evolución mensual
-  const meses = [...new Set(llY().map(r => r.mes))].sort();
-  const evo = meses.map(m => { const rs = llY().filter(r => r.mes === m && (!LL.cat || r.categoria === LL.cat)); return { m, t: rs.reduce((a,r)=>a+r.cantidad,0), c: LL_CATS.map(c => rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0)) }; });
-  const mx = Math.max(1, ...evo.map(e => e.t));
-  document.getElementById('ll-evo').innerHTML = evo.map(e => `<div class="evo-col ${LL.mes===e.m?'sel':''} ${LL.mes && LL.mes!==e.m?'dim':''}" onclick="llSetMes('${e.m}')" title="${mesLbl(e.m)}: ${e.t} llamados">
-      <div class="evo-n">${e.t}</div>
-      <div class="evo-stack" style="height:${Math.max(3, e.t/mx*50)}px">${e.c.map((n,i) => n ? `<div style="height:${n/e.t*100}%;background:${LL_CATS[i].c}"></div>` : '').join('')}</div>
-      <div class="evo-m">${mesLbl(e.m, true)}</div></div>`).join('');
-
-  // Tabla por colaborador
-  const map = new Map();
-  rows.forEach(r => {
-    let o = map.get(r.colaborador);
-    if (!o){ o = { nombre: r.colaborador, total: 0, ultimo: '', cats: Object.fromEntries(LL_CATS.map(c => [c.k, 0])) }; map.set(r.colaborador, o); }
-    o.total += r.cantidad; o.cats[r.categoria] += r.cantidad;
-    const f = r.fecha || r.mes + '-00'; if (f > o.ultimo) o.ultimo = f;
-  });
-  let list = [...map.values()];
-  // ranking fijo por total (antes de buscar), para que el # no cambie al filtrar por nombre
-  list.sort((a, b) => b.total - a.total || a.nombre.localeCompare(b.nombre));
-  list.forEach((o, i) => o.rank = (i > 0 && list[i-1].total === o.total) ? list[i-1].rank : i + 1);
-  const q = normTxt(LL.q.trim());
-  if (q) list = list.filter(o => normTxt(o.nombre).includes(q));
-  const key = LL.sort;
-  list.sort((a, b) => {
-    let va, vb;
-    if (key === 'nombre'){ va = a.nombre; vb = b.nombre; return va.localeCompare(vb) * LL.dir; }
-    if (key === 'ultimo'){ va = a.ultimo; vb = b.ultimo; }
-    else if (key === 'total'){ va = a.total; vb = b.total; }
-    else { va = a.cats[key]; vb = b.cats[key]; }
-    return (va < vb ? -1 : va > vb ? 1 : 0) * LL.dir || a.nombre.localeCompare(b.nombre);
-  });
-  const fullLen = list.length;
-  if (!LL.verTodos && !q) list = list.slice(0, 15);
-  const maxT = Math.max(1, ...list.map(o => o.total));
-  const arrow = k => LL.sort === k ? (LL.dir > 0 ? ' ▲' : ' ▼') : '';
-  const th = (k, lbl, cls='') => `<th class="${cls} ${LL.sort===k?'sorted':''}" onclick="llSort('${k}')">${lbl}${arrow(k)}</th>`;
-  let html = `<thead><tr><th style="cursor:default">#</th>${th('nombre','Colaborador')}` +
-    LL_CATS.map(c => th(c.k, `<span style="color:${c.c}">●</span> ${c.short}`, 'num hide-sm')).join('') +
-    `${th('total','Total','num')}<th class="hide-sm" style="cursor:default">Distribución</th>${th('ultimo','Último','hide-sm')}</tr></thead><tbody>`;
-  if (!list.length) html += `<tr><td colspan="9" class="ll-empty">No hay colaboradores que coincidan.</td></tr>`;
-  list.forEach(o => {
-    const u = o.ultimo.endsWith('-00') ? mesLbl(o.ultimo.slice(0,7), true) : fmtShort(o.ultimo);
-    html += `<tr onclick="llDetail('${esc(o.nombre).replace(/'/g,"\\'")}')">
-      <td><span class="rank ${o.rank<=3?'top':''}">${o.rank}</span></td>
-      <td class="cname">${esc(o.nombre)}${LL.mes && o.total >= LL_ALERTA && !LL.cat ? '<span class="alert-badge">3+</span>' : ''}</td>` +
-      LL_CATS.map(c => `<td class="num hide-sm">${o.cats[c.k] ? `<span class="cnt" style="background:${c.bg};color:${c.c}">${o.cats[c.k]}</span>` : '<span class="cnt zero">–</span>'}</td>`).join('') +
-      `<td class="num"><span class="tot">${o.total}</span></td>
-      <td class="hide-sm"><div class="minibar" style="width:${Math.max(18, o.total/maxT*100)}%">${LL_CATS.map(c => o.cats[c.k] ? `<div style="width:${o.cats[c.k]/o.total*100}%;background:${c.c}"></div>` : '').join('')}</div></td>
-      <td class="hide-sm" style="color:var(--muted);white-space:nowrap">${u}</td></tr>`;
-  });
-  if (list.length < fullLen) html += `<tr onclick="LL.verTodos=1;renderLL()"><td colspan="9" class="rk-more" style="text-align:center">Ver los ${fullLen} colaboradores ↓</td></tr>`;
-  else if (LL.verTodos && fullLen > 15) html += `<tr onclick="LL.verTodos=0;renderLL()"><td colspan="9" class="rk-more" style="text-align:center">Mostrar solo los primeros 15 ↑</td></tr>`;
-  html += '</tbody>';
-  document.getElementById('ll-table').innerHTML = html;
-}
-
-function llDetail(nombre, year){
-  const Y = year || LL_YEAR;
-  const rs = llY(Y).filter(r => r.colaborador === nombre);
-  const tot = rs.reduce((a, r) => a + r.cantidad, 0);
-  const meses = [...new Set(rs.map(r => r.mes))].sort().reverse();
-  document.getElementById('ll-d-title').textContent = nombre;
-  document.getElementById('ll-d-sub').textContent = `${tot} llamados de atención en ${Y} · ${meses.length} ${meses.length===1?'mes':'meses'} con llamados`;
-  let html = '<div class="det-cats">' + LL_CATS.map(c => { const n = rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0);
-    return `<div class="det-cat" style="background:${c.bg};color:${c.c}"><div class="dc-n">${n}</div><div class="dc-l">${c.short}</div></div>`; }).join('') + '</div>';
-  meses.forEach(m => {
-    const ms = rs.filter(r => r.mes === m).sort((a, b) => String(a.fecha||'').localeCompare(String(b.fecha||'')));
-    const mt = ms.reduce((a,r)=>a+r.cantidad,0);
-    html += `<div class="det-month"><div class="det-month-h">${mesLbl(m)} <span>· ${mt} ${mt===1?'llamado':'llamados'}</span></div>` +
-      ms.map(r => { const c = LL_CATS.find(x => x.k === r.categoria);
-        return `<div class="det-item"><span class="di-date">${r.fecha ? fmtShort(r.fecha) : 'Sin fecha'}</span>
-          <span class="cat-pill" style="background:${c.bg};color:${c.c}">● ${r.categoria}</span>
-          ${r.marca ? `<span class="mark" title="Marcado con ${r.marca}">${r.marca}</span>` : ''}
-          ${r.nota ? `<span style="color:var(--muted);font-size:11.5px">${esc(r.nota)}</span>` : ''}
-          <span class="di-q">${r.cantidad > 1 ? '×' + r.cantidad : ''}</span></div>`; }).join('') + '</div>';
-  });
-  document.getElementById('ll-d-body').innerHTML = html;
-  openModal('m-ll');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// PLANILLA MENSUAL + CARGA DE LLAMADOS
-// ═══════════════════════════════════════════════════════════════
-LL.tab = 'resumen'; LL.pm = todayStr().slice(0,7);
-function llTab(t){
-  LL.tab = t;
-  document.querySelectorAll('.ll-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  document.getElementById('ll-planilla').style.display = t === 'planilla' ? '' : 'none';
-  document.getElementById('ll-resumen').style.display = t === 'resumen' ? '' : 'none';
-  document.getElementById('ll-ranking').style.display = t === 'ranking' ? '' : 'none';
-  if (LL.data) renderLL();
-}
-function pmShift(n){ const [y, m] = LL.pm.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); LL.pm = d.toISOString().slice(0,7); renderPM(); }
-function pmToday(){ LL.pm = todayStr().slice(0,7); renderPM(); }
-function monthDays(ym){ // lunes a sábado
-  const out = []; let d = ym + '-01';
-  while (d.slice(0,7) === ym){ if (dow(d) !== 0) out.push(d); d = addDays(d, 1); }
-  return out;
-}
-function renderPM(){
-  if (!LL.data) return;
-  const ym = LL.pm, days = monthDays(ym), t = todayStr();
-  document.getElementById('pm-month').textContent = mesLbl(ym);
-  const has = LL.data.some(r => r.mes === ym);
-  document.getElementById('pm-badge').innerHTML = has ? '' : `<span class="pm-new">✨ Mes nuevo · ${days.length} días hábiles (lun a sáb)</span>`;
-  const q = normTxt(document.getElementById('pm-q').value.trim());
-  const solo = document.getElementById('pm-solo').checked;
-  const recs = LL.data.filter(r => r.mes === ym);
-  const cell = new Map();
-  recs.forEach(r => { const k = r.colaborador + '|' + (r.fecha || 'sf'); (cell.get(k) || cell.set(k, []).get(k)).push(r); });
-  const totBy = {}; recs.forEach(r => totBy[r.colaborador] = (totBy[r.colaborador] || 0) + r.cantidad);
-  let names = LL.colabs.filter(c => c.activo || totBy[c.nombre]).map(c => c.nombre);
-  recs.forEach(r => { if (!names.includes(r.colaborador)) names.push(r.colaborador); });
-  names.sort((a, b) => a.localeCompare(b));
-  if (q) names = names.filter(n => normTxt(n).includes(q));
-  if (solo) names = names.filter(n => totBy[n]);
-  const dayTot = d => recs.filter(r => r.fecha === d).reduce((a, r) => a + r.cantidad, 0);
-  let html = `<thead><tr><th class="c-name">Colaborador (${names.length})</th>` + days.map(d => {
-    const w = dow(d), n = dayTot(d);
-    return `<th class="${w===6?'sat':''} ${d===t?'today':''}" title="${fmtLong(d)}${n ? ' · ' + n + ' llamados' : ''}"><div class="d-w">${DOW_SHORT[w].slice(0,2)}</div><div class="d-n">${+d.slice(8)}</div></th>`;
-  }).join('') + `<th class="c-tot">Total</th></tr></thead><tbody>`;
-  if (!names.length) html += `<tr><td class="ll-empty" colspan="${days.length+2}">No hay colaboradores que coincidan.</td></tr>`;
-  names.forEach(n => {
-    const nn = esc(n).replace(/'/g, "\\'");
-    const al = (totBy[n] || 0) >= LL_ALERTA;
-    html += `<tr class="${al?'alert':''}"><td class="c-name" title="${esc(n)}${al ? ' · llegó a ' + totBy[n] + ' llamados en el mes' : ''}">${esc(n)}</td>` + days.map(d => {
-      const rs = cell.get(n + '|' + d) || [];
-      const w = dow(d);
-      const dots = LL_CATS.map(c => { const k = rs.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0); return k ? `<span class="dot" style="background:${c.c}" title="${c.k}: ${k}">${k > 1 ? k : ''}</span>` : ''; }).join('');
-      return `<td class="cell ${w===6?'sat':''} ${w===1?'week-start':''} ${d>t?'future':''}" onclick="llOpenAdd('${nn}','${d}')">${dots ? `<div class="dots">${dots}</div>` : ''}</td>`;
-    }).join('') + `<td class="c-tot ${al?'alert':''}">${totBy[n] || ''}</td></tr>`;
-  });
-  html += '</tbody>';
-  document.getElementById('pm-table').innerHTML = html;
-}
-
-LL.sel = null;
-function llOpenAdd(colab, fecha){
-  if (!S.user) return showWho();
-  if (!LL.data){ loadLL().then(() => llOpenAdd(colab, fecha)); return; }
-  const fixed = !!(colab && fecha);
-  let f = fecha || todayStr(); if (dow(f) === 0) f = addDays(f, -1);
-  document.getElementById('la-colab').value = colab || '';
-  document.getElementById('la-fecha').value = f;
-  document.getElementById('la-colab-f').style.display = fixed ? 'none' : '';
-  document.getElementById('la-fecha-f').style.display = fixed ? 'none' : '';
-  document.getElementById('la-title').textContent = fixed ? colab : 'Cargar llamado de atención';
-  document.getElementById('la-sub').textContent = fixed ? fmtLong(fecha).replace(/^./, c => c.toUpperCase()) : 'De lunes a sábado';
-  document.getElementById('la-cant').value = '1'; document.getElementById('la-marca').value = ''; document.getElementById('la-nota').value = '';
-  LL.sel = null; renderCatBtns(); renderExist(); llValidate();
-  openModal('m-lladd');
-  if (!fixed) setTimeout(() => document.getElementById('la-colab').focus(), 60);
-}
-function renderCatBtns(){
-  document.getElementById('la-cats').innerHTML = LL_CATS.map(c => `<button type="button" class="cat-btn ${LL.sel===c.k?'sel':''}" style="--cc:${c.c};--cbg:${c.bg}" onclick="LL.sel='${c.k}';renderCatBtns();llValidate()"><i></i>${c.k}</button>`).join('');
-}
-function renderExist(){
-  const n = document.getElementById('la-colab').value.trim(), f = document.getElementById('la-fecha').value;
-  const rs = (LL.data || []).filter(r => r.colaborador === n && r.fecha === f);
-  document.getElementById('la-exist').innerHTML = rs.length ? `<div class="field"><label>Ya cargado ese día</label></div>` + rs.map(r => { const c = LL_CATS.find(x => x.k === r.categoria);
-    return `<div class="det-item"><span class="cat-pill" style="background:${c.bg};color:${c.c}">● ${r.categoria}</span>${r.cantidad>1?`<b>×${r.cantidad}</b>`:''}${r.marca?`<span class="mark">${r.marca}</span>`:''}
-      <span style="color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.pendiente ? '⏳ subiendo… · ' : ''}${esc(r.nota || (r.cargado_por ? 'por ' + firstName(r.cargado_por) : 'planilla original'))}</span>
-      <button class="anular" onclick="llAnular(${r.id})">Anular</button></div>`; }).join('') : '';
-}
-function llValidate(){
-  const n = document.getElementById('la-colab').value.trim(), f = document.getElementById('la-fecha').value;
-  let msg = '';
-  if (!n) msg = 'Elegí un colaborador.';
-  else if (!f) msg = 'Elegí una fecha.';
-  else if (dow(f) === 0) msg = 'Los domingos no se cargan llamados (solo lunes a sábado).';
-  else if (f > todayStr()) msg = 'La fecha todavía no llegó.';
-  else if (!LL.sel) msg = '';
-  const w = document.getElementById('la-warn'); w.textContent = msg; w.classList.toggle('show', !!msg);
-  document.getElementById('la-save').disabled = !!msg || !LL.sel;
-  return !msg && !!LL.sel;
-}
-['la-colab','la-fecha'].forEach(id => document.getElementById(id).addEventListener('input', () => { renderExist(); llValidate(); }));
-
-async function llSave(){
-  if (!llValidate()) return;
-  let n = document.getElementById('la-colab').value.trim().replace(/\s+/g, ' ');
-  const f = document.getElementById('la-fecha').value;
-  const known = LL.colabs.find(c => normTxt(c.nombre) === normTxt(n));
-  if (known) n = known.nombre;
-  else {
-    const { error } = await sb.from('sj_colaboradores').insert({ nombre: n, creado_por: S.user });
-    if (error && error.code !== '23505') return toast('No se pudo agregar al colaborador: ' + error.message, 'err');
-    LL.colabs.push({ nombre: n, activo: true });
-  }
-  const row = { fecha: f, mes: f.slice(0,7), colaborador: n, categoria: LL.sel, cantidad: +document.getElementById('la-cant').value,
-    marca: document.getElementById('la-marca').value || null, nota: document.getElementById('la-nota').value.trim() || null, origen: 'app', cargado_por: S.user,
-    client_id: crypto.randomUUID() };
-  const antes = llTotalMes(n, row.mes);
-  // 1) queda guardado en el dispositivo  2) se sube  3) si no hay conexión, se reintenta solo
-  outboxSet([...outboxGet(), row]);
-  LL.data.push({ ...row, id: 'tmp-' + row.client_id, pendiente: true });
-  const cat = LL.sel;
-  await flushOutbox();
-  const pend = outboxGet().some(x => x.client_id === row.client_id);
-  toast(pend ? `Guardado en este dispositivo · se sube apenas vuelva la conexión` : `Cargado ✓ ${n} · ${cat}`, pend ? '' : 'ok');
-  await loadLL(true);
-  llCheckAlert(n, row.mes, antes);
-  LL.sel = null; renderCatBtns(); renderExist(); llValidate();
-  document.getElementById('la-nota').value = '';
-}
-async function llAnular(id){
-  if (String(id).startsWith('tmp-')){ const cid = id.slice(4); outboxSet(outboxGet().filter(x => x.client_id !== cid)); LL.data = LL.data.filter(x => x.id !== id); renderLL(); renderExist(); return toast('Quitado antes de subirse', 'ok'); }
-  const { data, error } = await withRetry(() => sb.from('sj_llamados').update({ anulado: true, anulado_por: S.user, anulado_at: new Date().toISOString() }).eq('id', id).eq('anulado', false).select('id'));
-  if (error) return toast('No se pudo anular: ' + error.message, 'err');
-  if (!data || !data.length) toast('Ese llamado ya lo había anulado otra persona.', '');
-  toast('Llamado anulado (queda registrado)', 'ok');
-  await loadLL(true); renderExist();
-}
-async function pmAddColab(){
-  const n = prompt('Nombre del colaborador (Apellido, Nombre):');
-  if (!n || !n.trim()) return;
-  const nombre = n.trim().replace(/\s+/g, ' ');
-  if (LL.colabs.some(c => normTxt(c.nombre) === normTxt(nombre))) return toast('Ya está en la lista', 'err');
-  const { error } = await sb.from('sj_colaboradores').insert({ nombre, creado_por: S.user });
-  if (error) return toast('No se pudo agregar: ' + error.message, 'err');
-  LL.colabs.push({ nombre, activo: true }); renderPM(); toast('Colaborador agregado ✓', 'ok');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// ALERTA: 3 O MÁS LLAMADOS EN EL MES
-// ═══════════════════════════════════════════════════════════════
-const LL_ALERTA = 3;
-function llTotalMes(n, ym){ return (LL.data || []).filter(r => r.colaborador === n && r.mes === ym).reduce((a, r) => a + r.cantidad, 0); }
-function llAlertas(ym){
-  const m = {}; (LL.data || []).filter(r => r.mes === ym).forEach(r => m[r.colaborador] = (m[r.colaborador] || 0) + r.cantidad);
-  return Object.entries(m).filter(([, v]) => v >= LL_ALERTA).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-}
-function llCheckAlert(n, ym, antes){
-  const ahora = llTotalMes(n, ym);
-  if (ahora < LL_ALERTA) return;
-  document.getElementById('ba-title').textContent = ahora === LL_ALERTA && antes < LL_ALERTA ? `${n} llegó a ${LL_ALERTA} llamados` : `${n} ya suma ${ahora} llamados`;
-  document.getElementById('ba-text').innerHTML = `En <b>${mesLbl(ym)}</b>. ` + LL_CATS.map(c => { const k = (LL.data||[]).filter(r => r.colaborador === n && r.mes === ym && r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0); return k ? `${c.k}: <b>${k}</b>` : ''; }).filter(Boolean).join(' · ');
-  document.getElementById('ba-ver').onclick = () => { closeModal('m-alert'); closeModal('m-lladd'); llDetail(n); };
-  openModal('m-alert');
-}
-function renderAlertPanel(){
-  const el = document.getElementById('ll-alert'); if (!el || !LL.data) return;
-  const ym = LL.mes || todayStr().slice(0,7);
-  const al = llAlertas(ym);
-  el.innerHTML = `<div class="alert-panel" ${al.length ? '' : 'style="background:var(--avanza-lt);border-color:transparent"'}><div class="ap-head" ${al.length ? '' : 'style="color:var(--avanza-md)"'}>${al.length ? '🚨' : '✅'} Llegaron a ${LL_ALERTA} o más llamados <span>· ${mesLbl(ym)}${LL.mes ? '' : ' (mes en curso)'}</span></div>` +
-    (al.length ? `<div class="ap-list">${al.map(([n, v]) => `<span class="ap-chip" onclick="llDetail('${esc(n).replace(/'/g,"\\'")}')"><b>${v}</b>${esc(n)}</span>`).join('')}</div>`
-               : `<div class="ap-ok">✓ Nadie llegó a ${LL_ALERTA} en este mes.</div>`) + '</div>';
-}
-
-// ═══════════════════════════════════════════════════════════════
-// RANKING MENSUAL (los más reiterados de cada mes, con detalle)
-// ═══════════════════════════════════════════════════════════════
-function llMonthStats(ym){
-  const m = new Map();
-  LL.data.filter(r => r.mes === ym).forEach(r => {
-    let o = m.get(r.colaborador); if (!o){ o = { n: r.colaborador, t: 0, cats: {}, ev: [] }; m.set(r.colaborador, o); }
-    o.t += r.cantidad; o.cats[r.categoria] = (o.cats[r.categoria] || 0) + r.cantidad; o.ev.push(r);
-  });
-  const arr = [...m.values()].sort((a, b) => b.t - a.t || a.n.localeCompare(b.n));
-  arr.forEach((o, i) => { o.rank = i && arr[i-1].t === o.t ? arr[i-1].rank : i + 1; o.ev.sort((a, b) => String(a.fecha||'').localeCompare(String(b.fecha||''))); });
-  return arr;
-}
-LL.rkOpen = {};
-function renderRK(){
-  const meses = [...new Set(llY().map(r => r.mes))].sort();
-  const d = document.getElementById('rk-desde'), hs = document.getElementById('rk-hasta');
-  if (!d.options.length){
-    const opts = meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
-    d.innerHTML = opts; hs.innerHTML = opts;
-    d.value = meses[0]; hs.value = meses[meses.length - 1];
-  }
-  const top = +document.getElementById('rk-top').value;
-  const sel = meses.filter(m => m >= d.value && m <= hs.value).reverse();
-  // reincidentes: meses en alerta por colaborador
-  const rep = {};
-  sel.forEach(m => llAlertas(m).forEach(([n]) => (rep[n] = rep[n] || []).push(m)));
-  const repArr = Object.entries(rep).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-  document.getElementById('rk-rep').innerHTML = repArr.length ? repArr.slice(0, 8).map(([n, ms]) => `<div class="rk-rep" onclick="llDetail('${esc(n).replace(/'/g,"\\'")}')">
-      <b>${esc(n)}</b><div class="rk-months">${ms.slice().sort().map(m => `<i>${mesLbl(m, true)}</i>`).join('')}</div><span class="rr-n">${ms.length} ${ms.length===1?'mes':'meses'}</span></div>`).join('')
-    : '<div class="ap-ok">✓ Nadie llegó a 3 en el período elegido.</div>';
-  // categoría que más se repite
-  const per = llY().filter(r => r.mes >= d.value && r.mes <= hs.value);
-  const tt = per.reduce((a, r) => a + r.cantidad, 0) || 1;
-  document.getElementById('rk-cat').innerHTML = LL_CATS.map(c => ({ c, n: per.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0) })).sort((a, b) => b.n - a.n).map(({ c, n }) => `
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px"><span style="width:150px;font-weight:700">${c.k}</span>
-      <div style="flex:1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden"><div style="height:100%;width:${n/tt*100}%;background:${c.c}"></div></div>
-      <b style="width:70px;text-align:right">${n} · ${Math.round(n/tt*100)}%</b></div>`).join('');
-  // tarjetas por mes
-  document.getElementById('rk-months').innerHTML = sel.map(m => {
-    const st = llMonthStats(m), tot = st.reduce((a, o) => a + o.t, 0), al = st.filter(o => o.t >= LL_ALERTA).length;
-    const lim = LL.rkOpen[m] ? 999 : top;
-    const rows = st.filter(o => o.rank <= lim);
-    return `<div class="rk-month"><div class="rk-mh"><div><div class="rk-mt">${mesLbl(m)}</div><div class="rk-ms">${tot} llamados · ${st.length} colaboradores</div></div>
-        <div class="rk-al">${al ? `<span class="cat-pill" style="background:var(--danger-lt);color:var(--danger)">⚠️ ${al} con 3 o más</span>` : '<span class="cat-pill" style="background:var(--avanza-lt);color:var(--avanza-md)">✓ Sin alertas</span>'}</div></div>` +
-      rows.map(o => {
-        const masRep = Object.entries(o.cats).sort((a, b) => b[1] - a[1])[0];
-        return `<div class="rk-row" onclick="llDetail('${esc(o.n).replace(/'/g,"\\'")}')">
-          <span class="rank ${o.rank<=3?'top':''}">${o.rank}</span>
-          <div><div class="cname">${esc(o.n)}${o.t >= LL_ALERTA ? '<span class="alert-badge">3+</span>' : ''}</div>
-            <div style="font-size:11px;color:var(--muted)">Más reiterado: <b style="color:${LL_CATS.find(c=>c.k===masRep[0]).c}">${masRep[0]}</b>${masRep[1]>1?' ×'+masRep[1]:''}</div></div>
-          <span class="tot ${o.t>=LL_ALERTA?'alert':''}" style="text-align:center">${o.t}</span>
-          <div class="rk-detail">${o.ev.map(r => { const c = LL_CATS.find(x => x.k === r.categoria); return `<span class="rk-ev" style="background:${c.bg};color:${c.c}" title="${r.categoria}${r.nota?' · '+esc(r.nota):''}">${r.fecha ? +r.fecha.slice(8) + '/' + +r.fecha.slice(5,7) : 's/f'} · ${c.short}${r.cantidad>1?' ×'+r.cantidad:''}</span>`; }).join('')}</div>
-        </div>`;
-      }).join('') +
-      (st.filter(o => o.rank > top).length && !LL.rkOpen[m] ? `<div class="rk-more" onclick="LL.rkOpen['${m}']=1;renderRK()">Ver los ${st.filter(o => o.rank > top).length} restantes ↓</div>` : '') +
-      (!st.length ? '<div class="ll-empty">Sin llamados cargados en este mes.</div>' : '') + '</div>';
-  }).join('');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// AÑOS ANTERIORES (se archivan solos a medida que pasan los años)
-// ═══════════════════════════════════════════════════════════════
-function renderArchive(){
-  const el = document.getElementById('ll-archive'); if (!el || !LL.data) return;
-  const years = [...new Set(LL.data.map(r => r.mes.slice(0,4)))].filter(y => y < LL_YEAR).sort().reverse();
-  el.innerHTML = years.length ? `<div class="archive"><span class="ar-t">🗄️ Años anteriores</span>` + years.map(y => {
-    const rs = llY(y), t = rs.reduce((a, r) => a + r.cantidad, 0);
-    return `<span class="ar-year" onclick="llYear('${y}')">${y} <span>${t} llamados ›</span></span>`; }).join('') + '</div>' : '';
-}
-function llYear(y){
-  const rs = llY(y), tot = rs.reduce((a, r) => a + r.cantidad, 0);
-  const meses = [...new Set(rs.map(r => r.mes))].sort();
-  const colabs = {}; rs.forEach(r => colabs[r.colaborador] = (colabs[r.colaborador] || 0) + r.cantidad);
-  const top = Object.entries(colabs).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  document.getElementById('ll-d-title').textContent = `Año ${y}`;
-  document.getElementById('ll-d-sub').textContent = `${tot} llamados · ${top.length} colaboradores · ${meses.length} ${meses.length===1?'mes':'meses'} con datos`;
-  let html = '<div class="det-cats">' + LL_CATS.map(c => { const n = rs.filter(r => r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0);
-    return `<div class="det-cat" style="background:${c.bg};color:${c.c}"><div class="dc-n">${n}</div><div class="dc-l">${c.short}</div></div>`; }).join('') + '</div>';
-  html += '<div class="ym-months">' + meses.map(m => { const t = rs.filter(r => r.mes === m).reduce((a,r)=>a+r.cantidad,0), al = llAlertas(m).length;
-    return `<div class="ym-m ${al?'al':''}" title="${al} con 3 o más">${mesLbl(m, true)}<b>${t}</b>${al ? '⚠️ ' + al : ''}</div>`; }).join('') + '</div>';
-  html += `<div class="det-month-h" style="text-transform:none">🏆 Los más reiterados del año</div>` + top.slice(0, 10).map(([n, v], i) =>
-    `<div class="det-item" style="cursor:pointer" onclick="llDetail('${esc(n).replace(/'/g,"\\'")}','${y}')"><span class="rank ${i<3?'top':''}">${i+1}</span><b>${esc(n)}</b><span class="di-q">${v}</span></div>`).join('');
-  html += `<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="llExport('${y}')">⬇️ Excel de ${y}</button></div>`;
-  document.getElementById('ll-d-body').innerHTML = html;
-  openModal('m-ll');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// EXPORTAR A EXCEL
-// ═══════════════════════════════════════════════════════════════
-async function llExport(year){
-  const Y = year || LL_YEAR, F = !year; // F: respeta filtros de pantalla solo para el año en curso
-  if (!LL.data) return;
-  if (!window.ExcelJS) return toast('No se pudo cargar el generador de Excel. Revisá la conexión.', 'err');
-  const wb = new ExcelJS.Workbook(); wb.creator = S.user || 'Sala de Reuniones'; wb.created = new Date();
-  const HEAD = { type:'pattern', pattern:'solid', fgColor:{ argb:'FF1A2340' } };
-  const style = ws => { const r = ws.getRow(1); r.font = { bold:true, color:{ argb:'FFFFFFFF' } }; r.fill = HEAD; r.alignment = { vertical:'middle', horizontal:'center', wrapText:true }; r.height = 30; ws.views = [{ state:'frozen', ySplit:1, xSplit:ws.__xs || 0 }]; ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ws.columnCount } }; };
-  const catFill = k => ({ type:'pattern', pattern:'solid', fgColor:{ argb:'FF' + LL_CATS.find(c => c.k === k).c.slice(1).toUpperCase() } });
-  const ALERT = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFFDEAEA' } };
-  const filtro = llY(Y).filter(r => !F || ((!LL.mes || r.mes === LL.mes) && (!LL.cat || r.categoria === LL.cat) && (!LL.q || normTxt(r.colaborador).includes(normTxt(LL.q)))));
-
-  // 1. Ranking (con los filtros de pantalla)
-  const ws1 = wb.addWorksheet('Ranking');
-  ws1.columns = [{ header:'#', width:5 }, { header:'Colaborador', width:32 }, ...LL_CATS.map(c => ({ header:c.k, width:16 })), { header:'Total', width:9 }, { header:'Último', width:12 }];
-  const map = new Map();
-  filtro.forEach(r => { let o = map.get(r.colaborador); if (!o){ o = { n:r.colaborador, t:0, c:{}, u:'' }; map.set(r.colaborador, o); } o.t += r.cantidad; o.c[r.categoria] = (o.c[r.categoria]||0) + r.cantidad; if ((r.fecha||'') > o.u) o.u = r.fecha || ''; });
-  [...map.values()].sort((a, b) => b.t - a.t || a.n.localeCompare(b.n)).forEach((o, i) => {
-    const row = ws1.addRow([i+1, o.n, ...LL_CATS.map(c => o.c[c.k] || null), o.t, o.u ? new Date(o.u + 'T12:00:00') : null]);
-    row.getCell(LL_CATS.length + 4).numFmt = 'dd/mm/yyyy';
-    if (F && LL.mes && o.t >= LL_ALERTA) row.eachCell(c => c.fill = ALERT);
-  });
-  style(ws1);
-
-  // 2. Detalle (cada llamado)
-  const ws2 = wb.addWorksheet('Detalle');
-  ws2.columns = [{ header:'Fecha', width:12 }, { header:'Mes', width:14 }, { header:'Colaborador', width:32 }, { header:'Categoría', width:22 }, { header:'Cantidad', width:10 }, { header:'Marca', width:8 }, { header:'Observación', width:36 }, { header:'Cargado por', width:20 }];
-  filtro.slice().sort((a, b) => String(a.fecha||a.mes).localeCompare(String(b.fecha||b.mes)) || a.colaborador.localeCompare(b.colaborador)).forEach(r => {
-    const row = ws2.addRow([r.fecha ? new Date(r.fecha + 'T12:00:00') : 'Sin fecha', mesLbl(r.mes), r.colaborador, r.categoria, r.cantidad, r.marca || '', r.nota || '', r.cargado_por || 'Planilla original']);
-    row.getCell(1).numFmt = 'dd/mm/yyyy';
-    row.getCell(4).fill = catFill(r.categoria); row.getCell(4).font = { color:{ argb:'FFFFFFFF' }, bold:true };
-  });
-  style(ws2);
-
-  // 3. Planilla del mes (como la original: lunes a sábado)
-  const ym = F ? (LL.mes || LL.pm || todayStr().slice(0,7)) : [...new Set(llY(Y).map(r => r.mes))].sort().pop(), days = monthDays(ym);
-  const ws3 = wb.addWorksheet('Planilla ' + mesLbl(ym, true));
-  ws3.__xs = 1;
-  ws3.columns = [{ header:'Colaborador', width:30 }, ...days.map(d => ({ header: DOW_SHORT[dow(d)] + ' ' + +d.slice(8), width:7 })), ...LL_CATS.map(c => ({ header:c.short, width:12 })), { header:'Total', width:8 }];
-  const recs = LL.data.filter(r => r.mes === ym);
-  const names = [...new Set([...LL.colabs.filter(c => c.activo).map(c => c.nombre), ...recs.map(r => r.colaborador)])].sort((a, b) => a.localeCompare(b));
-  const initials = { 'Reclamo mal generado':'R', 'Pedido devuelto':'P', 'Error de información':'E', 'Alertas actitudinales':'A' };
-  names.forEach(n => {
-    const rs = recs.filter(r => r.colaborador === n), tot = rs.reduce((a, r) => a + r.cantidad, 0);
-    const row = ws3.addRow([n, ...days.map(d => { const x = rs.filter(r => r.fecha === d); return x.length ? x.map(r => initials[r.categoria] + (r.cantidad > 1 ? r.cantidad : '')).join(' ') : null; }),
-      ...LL_CATS.map(c => rs.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0) || null), tot || null]);
-    days.forEach((d, i) => { const x = rs.filter(r => r.fecha === d); const cell = row.getCell(i + 2); cell.alignment = { horizontal:'center' };
-      if (x.length) { cell.fill = catFill(x[0].categoria); cell.font = { color:{ argb:'FFFFFFFF' }, bold:true }; }
-      else if (dow(d) === 6) cell.fill = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFF4F0FD' } }; });
-    if (tot >= LL_ALERTA){ row.getCell(1).fill = ALERT; row.getCell(1).font = { bold:true, color:{ argb:'FFC0392B' } }; row.getCell(row.cellCount).font = { bold:true, color:{ argb:'FFC0392B' } }; }
-  });
-  style(ws3);
-  ws3.addRow([]); ws3.addRow(['Referencias: R = Reclamo mal generado · P = Pedido devuelto · E = Error de información · A = Alertas actitudinales · en rojo: 3 o más en el mes']).font = { italic:true, color:{ argb:'FF64748B' } };
-
-  // 4. Ranking mensual
-  const ws4 = wb.addWorksheet('Ranking mensual');
-  ws4.columns = [{ header:'Mes', width:16 }, { header:'#', width:5 }, { header:'Colaborador', width:32 }, { header:'Total', width:8 }, ...LL_CATS.map(c => ({ header:c.k, width:16 })), { header:'Más reiterado', width:22 }, { header:'Alerta 3+', width:10 }, { header:'Detalle', width:60 }];
-  [...new Set(llY(Y).map(r => r.mes))].sort().reverse().forEach(m => llMonthStats(m).forEach(o => {
-    const mr = Object.entries(o.cats).sort((a, b) => b[1] - a[1])[0][0];
-    const row = ws4.addRow([mesLbl(m), o.rank, o.n, o.t, ...LL_CATS.map(c => o.cats[c.k] || null), mr, o.t >= LL_ALERTA ? 'SÍ' : '', o.ev.map(r => (r.fecha ? +r.fecha.slice(8) + '/' + +r.fecha.slice(5,7) : 's/f') + ' ' + initials[r.categoria] + (r.cantidad > 1 ? '×' + r.cantidad : '')).join(', ')]);
-    if (o.t >= LL_ALERTA) row.eachCell(c => c.fill = ALERT);
-  }));
-  style(ws4);
-
-  const buf = await wb.xlsx.writeBuffer();
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = `Llamados_de_atencion_${F ? (LL.mes || Y) : Y}_${todayStr()}.xlsx`;
-  document.body.appendChild(a); a.click(); a.remove();
-  toast('Excel descargado ✓', 'ok');
-}
-
-// ═══════════════════════════════════════════════════════════════
 // PORTADA
 // ═══════════════════════════════════════════════════════════════
 function renderHome(){
@@ -2045,10 +1285,8 @@ function renderHome(){
   const hoy = resOfDay(t);
   const mine = S.reservas.filter(r => r.reservado_por === S.user).map(r => ({ ...r, a: parseISO(r.inicio), b: parseISO(r.fin) }))
     .filter(r => r.a.date > t || (r.a.date === t && r.b.min > nowMin())).sort((x, y) => x.inicio.localeCompare(y.inicio));
-  const ym = t.slice(0,7); const prevYm = (() => { const [y,m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m-2, 1)).toISOString().slice(0,7); })();
-  const llM = LL.data ? LL.data.filter(r => r.mes === ym).reduce((a,r)=>a+r.cantidad,0) : null;
-  const llP = LL.data ? LL.data.filter(r => r.mes === prevYm).reduce((a,r)=>a+r.cantidad,0) : null;
-  const llHoy = LL.data ? LL.data.filter(r => r.fecha === t).reduce((a,r)=>a+r.cantidad,0) : null;
+  const sem = S.reservas.filter(r => { const d = parseISO(r.inicio).date; return d >= t && d < addDays(t, 7); });
+  const semMin = sem.reduce((a, r) => a + (new Date(r.fin) - new Date(r.inicio)) / 60000, 0);
   const icoBg = { free:'var(--avanza-lt)', busy:'var(--danger-lt)', closed:'var(--impulsa-lt)' }[st.kind];
   document.getElementById('home-live').innerHTML = `
     <div class="live-card" onclick="goView('sala')"><div class="lc-ico" style="background:${icoBg}">${st.kind==='free'?'🟢':st.kind==='busy'?'🔴':'🌙'}</div>
@@ -2057,9 +1295,8 @@ function renderHome(){
       <div class="lc-lbl">Reuniones hoy</div><div class="lc-val">${hoy.length}</div><div class="lc-sub">${hoy.length ? hoy.slice(0,2).map(r => hm(r.s) + ' ' + esc(r.titulo)).join(' · ') : 'Sala libre todo el día'}</div></div>
     <div class="live-card" onclick="goView('mias')"><div class="lc-ico" style="background:var(--save-lt)">⭐</div>
       <div class="lc-lbl">Tus próximas reservas</div><div class="lc-val">${mine.length}</div><div class="lc-sub">${mine[0] ? fmtShort(mine[0].a.date) + ' ' + hm(mine[0].a.min) + ' · ' + esc(mine[0].titulo) : 'No tenés reservas próximas'}</div></div>
-    <div class="live-card" onclick="goView('llamados')"><div class="lc-ico" style="background:rgba(232,97,140,.12)">⚠️</div>
-      <div class="lc-lbl">Llamados · ${MESES[+ym.slice(5)-1]}</div><div class="lc-val">${llM ?? '…'}</div>
-      <div class="lc-sub">${llM == null ? 'Cargando…' : (llAlertas(ym).length ? `<span class="up">⚠️ ${llAlertas(ym).length} en alerta</span> · ` : '') + (llHoy ? llHoy + ' hoy · ' : '') + (llP ? (llM > llP ? `<span class="up">▲</span> vs ${llP} el mes pasado` : llM < llP ? `<span class="down">▼</span> vs ${llP} el mes pasado` : `igual que el mes pasado`) : '')}</div></div>`;
+    <div class="live-card" onclick="S.date=todayStr();goView('sala');setMode('semana')"><div class="lc-ico" style="background:var(--avanza-lt)">🗓️</div>
+      <div class="lc-lbl">Próximos 7 días</div><div class="lc-val">${sem.length} ${sem.length===1?'reunión':'reuniones'}</div><div class="lc-sub">${sem.length ? durTxt(semMin) + ' de sala reservada' : 'Agenda libre por ahora'}</div></div>`;
 }
 
 // ═══════════════════════════════════════════════════════════════
