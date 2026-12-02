@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Sala de Reuniones — Jerárquicos Salud</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sala JS">
+<meta name="theme-color" content="#1a2340">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%233d6fa0%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EJS%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --impulsa:#5b9bd5; --impulsa-lt:#eaf4fb; --impulsa-md:#47799f;
+  --elite:#4a537d; --conecta:#b688ea; --avanza:#00cd94; --avanza-lt:#e0fdf4; --avanza-md:#00a578;
+  --save:#f39c12; --save-lt:#fef3cd;
+  --danger:#e74c3c; --danger-lt:#fdeaea;
+  --white:#fff; --bg:#e9edf5; --border:#dbe1eb; --text:#1e293b; --muted:#64748b; --card:#fff;
+  --slot-free:#f7fafd; --slot-hover:#eaf4fb; --slot-past:#eef1f6;
+  --sidebar-w:220px; --header-h:56px; --radius:12px; --radius-lg:18px;
+  --shadow:0 2px 10px rgba(30,41,59,.09); --shadow-lg:0 10px 30px rgba(30,41,59,.13);
+  --row-h:44px;
+}
+[data-theme="dark"]{
+  --white:#1e2433; --bg:#141824; --border:#2a3347; --text:#e2e8f0; --muted:#8896b3; --card:#252d3f;
+  --impulsa-lt:#1b2a3d; --avanza-lt:#0d1f1a; --danger-lt:#2d1515; --save-lt:#2d2010;
+  --slot-free:#222a3b; --slot-hover:#2b3a52; --slot-past:#1c2232;
+  --shadow:0 2px 8px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+button,input,select,textarea{font-family:inherit;}
+.app-wrapper{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);
+  background:radial-gradient(circle at 20% 15%,rgba(108,92,231,.5) 0%,transparent 50%),radial-gradient(circle at 90% 90%,rgba(0,205,148,.4) 0%,transparent 55%),linear-gradient(165deg,#1a2340 0%,#232f57 100%);
+  background-size:220% 220%,220% 220%,100% 100%;animation:meshShift 24s ease-in-out infinite;
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;transition:transform .3s ease;}
+@keyframes meshShift{0%,100%{background-position:0% 0%,100% 100%,0 0;}50%{background-position:100% 60%,0% 30%,0 0;}}
+.sb-brand{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,.1);}
+.sb-logo{background:#fff;color:#3d6fa0;width:36px;height:36px;border-radius:9px;font-weight:900;font-style:italic;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.sb-title{color:#fff;font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1.2;}
+.sb-sub{color:rgba(255,255,255,.5);font-size:10px;margin-top:2px;}
+.sb-nav{padding:12px 10px;flex:1;overflow-y:auto;}
+.sb-section{font-size:9px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;padding:10px 10px 4px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;color:rgba(255,255,255,.7);font-size:12.5px;font-weight:600;margin-bottom:2px;transition:.15s;user-select:none;}
+.nav-item:hover{background:rgba(255,255,255,.08);color:#fff;}
+.nav-item.active{background:rgba(255,255,255,.15);color:#fff;box-shadow:inset 3px 0 0 var(--avanza);}
+.nav-item .ni-icon{font-size:15px;width:22px;text-align:center;}
+.nav-item.soon{opacity:.45;cursor:default;}
+.nav-item.soon:hover{background:none;color:rgba(255,255,255,.7);}
+.soon-tag{margin-left:auto;font-size:8.5px;background:rgba(255,255,255,.15);padding:2px 6px;border-radius:6px;letter-spacing:.04em;}
+.sb-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);font-size:10px;line-height:1.5;}
+.sb-foot .live{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.75);font-weight:600;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--avanza);box-shadow:0 0 0 0 rgba(0,205,148,.6);animation:pulse 2s infinite;}
+.live-dot.off{background:#f39c12;animation:none;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,205,148,.55);}70%{box-shadow:0 0 0 7px rgba(0,205,148,0);}100%{box-shadow:0 0 0 0 rgba(0,205,148,0);}}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{height:var(--header-h);background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:0 20px;position:sticky;top:0;z-index:50;}
+.hamb{display:none;background:none;border:none;font-size:20px;cursor:pointer;color:var(--text);}
+.tb-title{font-size:15px;font-weight:800;letter-spacing:-.2px;}
+.tb-sub{font-size:11px;color:var(--muted);font-weight:500;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--white);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap;}
+.btn:hover{border-color:var(--impulsa);color:var(--impulsa);}
+.btn.primary{background:var(--impulsa);border-color:var(--impulsa);color:#fff;}
+.btn.primary:hover{background:var(--impulsa-md);border-color:var(--impulsa-md);color:#fff;}
+.btn.danger{background:var(--danger-lt);border-color:transparent;color:var(--danger);}
+.btn.danger:hover{background:var(--danger);color:#fff;}
+.btn.ghost{background:transparent;}
+.btn.icon{padding:8px 10px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.user-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--impulsa-lt);color:var(--impulsa);font-size:12px;font-weight:700;cursor:pointer;border:none;}
+.content{padding:20px;max-width:1400px;width:100%;margin:0 auto;}
+
+/* HERO STATUS */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:16px;}
+.status-card{border-radius:var(--radius-lg);padding:18px 20px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);min-height:112px;display:flex;flex-direction:column;justify-content:center;}
+.status-card.free{background:linear-gradient(135deg,#00b884 0%,#00cd94 55%,#3fe0b0 100%);}
+.status-card.busy{background:linear-gradient(135deg,#c0392b 0%,#e74c3c 60%,#f06b5d 100%);}
+.status-card.closed{background:linear-gradient(135deg,#4a537d 0%,#5d6896 100%);}
+.status-card::after{content:'';position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1);}
+.sc-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;opacity:.85;}
+.sc-main{font-size:24px;font-weight:800;letter-spacing:-.5px;margin:4px 0 2px;}
+.sc-detail{font-size:12.5px;opacity:.92;font-weight:500;}
+.sc-action{position:absolute;right:18px;bottom:16px;z-index:1;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);color:#fff;}
+.sc-action:hover{background:#fff;color:var(--text);border-color:#fff;}
+.next-card{background:var(--card);border-radius:var(--radius-lg);padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.nc-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.nc-list{display:flex;flex-direction:column;gap:6px;max-height:110px;overflow-y:auto;}
+.nc-item{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:6px 8px;border-radius:9px;background:var(--bg);cursor:pointer;}
+.nc-item:hover{background:var(--impulsa-lt);}
+.nc-time{font-weight:800;font-variant-numeric:tabular-nums;min-width:86px;}
+.nc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.nc-empty{font-size:12.5px;color:var(--muted);padding:8px 2px;}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.date-label{font-size:16px;font-weight:800;letter-spacing:-.3px;margin:0 6px;min-width:220px;}
+.date-label::first-letter{text-transform:uppercase;}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:3px;}
+.seg button{border:none;background:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;}
+.seg button.active{background:var(--card);color:var(--impulsa);box-shadow:0 1px 4px rgba(30,41,59,.1);}
+.tb-spacer{flex:1;}
+.sala-select{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--white);color:var(--text);font-size:12px;font-weight:600;}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--muted);align-items:center;flex-wrap:wrap;}
+.legend span{display:inline-flex;align-items:center;gap:5px;}
+.lg-sw{width:12px;height:12px;border-radius:4px;border:1px solid var(--border);}
+
+/* GRID */
+.cal-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);overflow:clip;}
+.cal-head{display:grid;border-bottom:1px solid var(--border);background:var(--white);border-radius:var(--radius-lg) var(--radius-lg) 0 0;position:sticky;top:var(--header-h);z-index:20;}
+.cal-head .ch-gutter{border-right:1px solid var(--border);}
+.ch-day{padding:9px 6px;text-align:center;border-right:1px solid var(--border);cursor:pointer;}
+.ch-day:last-child{border-right:none;}
+.ch-day .chd-dow{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;}
+.ch-day .chd-num{font-size:17px;font-weight:800;margin-top:1px;}
+.ch-day .chd-count{font-size:10px;color:var(--muted);font-weight:600;}
+.ch-day.today .chd-num{color:#fff;background:var(--impulsa);border-radius:9px;display:inline-block;padding:0 8px;}
+.cal-body{display:grid;position:relative;}
+.gutter{border-right:1px solid var(--border);}
+.g-row{height:var(--row-h);font-size:10.5px;color:var(--muted);font-weight:600;text-align:right;padding-right:8px;position:relative;font-variant-numeric:tabular-nums;}
+.g-row span{position:relative;top:-7px;}
+.g-row.half span{opacity:.55;font-weight:500;}
+.day-col{position:relative;border-right:1px solid var(--border);touch-action:pan-y;}
+.day-col:last-child{border-right:none;}
+.slot{height:var(--row-h);border-bottom:1px dashed var(--border);background:var(--slot-free);cursor:pointer;transition:background .1s;position:relative;}
+.slot.hour-end{border-bottom-style:solid;}
+.slot:hover{background:var(--slot-hover);}
+.slot:hover::after{content:'+ Reservar';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--impulsa);}
+.slot.past{background:var(--slot-past);cursor:not-allowed;background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(100,116,139,.06) 6px 12px);}
+.slot.past:hover::after{content:none;}
+.slot.sel{background:rgba(91,155,213,.28)!important;}
+.slot.sel::after{content:none!important;}
+.closed-day .slot{cursor:not-allowed;}
+.resv{position:absolute;left:4px;right:4px;border-radius:9px;padding:5px 8px;color:#fff;font-size:11.5px;overflow:hidden;cursor:pointer;box-shadow:0 2px 6px rgba(30,41,59,.18);transition:transform .12s, box-shadow .12s;z-index:5;border-left:4px solid rgba(0,0,0,.18);}
+.resv:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(30,41,59,.25);z-index:6;}
+.resv .r-time{font-weight:800;font-size:10.5px;opacity:.92;font-variant-numeric:tabular-nums;}
+.resv .r-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.resv .r-who{opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;}
+.resv.mine{outline:2px solid #fff;outline-offset:-3px;}
+.resv.past{opacity:.55;}
+.now-line{position:absolute;left:0;right:0;height:2px;background:var(--danger);z-index:8;pointer-events:none;}
+.now-line::before{content:'';position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--danger);}
+.week .resv{font-size:10.5px;padding:4px 6px;}
+
+/* MES */
+.month-head{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--border);background:var(--white);}
+.month-head div{padding:10px 8px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;text-align:left;border-right:1px solid var(--border);}
+.month-head div:last-child{border-right:none;}
+.month-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));}
+.m-cell{min-height:132px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:7px 7px 8px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:background .12s;position:relative;background:var(--card);}
+.m-cell:nth-child(6n){border-right:none;}
+.m-cell:hover{background:var(--slot-hover);}
+.m-cell.out{background:var(--bg);}
+.m-cell.out .mc-num{opacity:.45;}
+.m-cell.past{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(100,116,139,.05) 6px 12px);}
+.mc-top{display:flex;align-items:center;gap:6px;margin-bottom:2px;}
+.mc-num{font-size:13px;font-weight:800;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:8px;}
+.m-cell.today .mc-num{background:var(--impulsa);color:#fff;}
+.mc-free{font-size:10px;font-weight:700;color:var(--avanza-md);background:var(--avanza-lt);padding:2px 7px;border-radius:6px;}
+.mc-busy{font-size:10px;font-weight:700;color:var(--muted);}
+.mc-add{margin-left:auto;width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:var(--white);color:var(--impulsa);font-weight:800;font-size:14px;cursor:pointer;opacity:0;transition:.12s;display:flex;align-items:center;justify-content:center;}
+.m-cell:hover .mc-add{opacity:1;}
+.mc-chip{display:flex;flex-direction:column;padding:4px 7px;border-radius:7px;font-size:11px;line-height:1.3;background:var(--bg);border-left:4px solid var(--impulsa);cursor:pointer;transition:transform .1s, box-shadow .1s;min-width:0;}
+.mc-chip:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(30,41,59,.15);}
+.mc-chip .mcc-t{font-weight:800;font-variant-numeric:tabular-nums;font-size:10.5px;}
+.mc-chip .mcc-x{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mc-chip .mcc-w{color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mc-chip.past{opacity:.55;}
+.mc-more{font-size:10.5px;font-weight:700;color:var(--impulsa);padding:2px 4px;}
+.mh-s{display:none;}
+.mc-dots{display:none;gap:3px;flex-wrap:wrap;}
+.mc-dots i{width:7px;height:7px;border-radius:50%;}
+@media (max-width:700px){
+  .m-cell{min-height:64px;padding:5px;}
+  .mc-chip,.mc-more,.mc-free,.mc-busy,.mc-add{display:none;}
+  .mc-dots{display:flex;}
+  .mh-l{display:none;} .mh-s{display:inline;}
+  .mc-num{font-size:12px;width:22px;height:22px;}
+  .month-head div{font-size:9px;padding:8px 4px;text-align:center;}
+}
+
+/* HISTORIAL */
+.hist-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px 0;}
+.hist-row{display:grid;grid-template-columns:140px 100px 1fr;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);font-size:12.5px;align-items:center;}
+.hist-row:last-child{border-bottom:none;}
+.hist-when{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px;}
+.tag{display:inline-block;padding:3px 8px;border-radius:7px;font-size:10.5px;font-weight:700;text-transform:capitalize;}
+.tag.creada{background:var(--avanza-lt);color:var(--avanza-md);}
+.tag.cancelada{background:var(--danger-lt);color:var(--danger);}
+.tag.modificada{background:var(--save-lt);color:#b9770e;}
+.tag.restaurada{background:var(--impulsa-lt);color:var(--impulsa);}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,20,35,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px;}
+.overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:20px;box-shadow:var(--shadow-lg);width:100%;max-width:440px;max-height:92vh;overflow-y:auto;animation:pop .18s ease;}
+@keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:none;opacity:1;}}
+.m-head{padding:18px 20px 10px;display:flex;align-items:flex-start;gap:10px;}
+.m-head h3{font-size:16px;font-weight:800;letter-spacing:-.2px;}
+.m-head .m-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.m-close{margin-left:auto;background:var(--bg);border:none;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;color:var(--muted);}
+.m-body{padding:6px 20px 8px;}
+.m-foot{padding:12px 20px 18px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em;}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:13px;background:var(--white);color:var(--text);outline:none;transition:.15s;}
+.field textarea{resize:vertical;min-height:60px;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--impulsa);box-shadow:0 0 0 3px rgba(91,155,213,.15);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dur-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:-4px;margin-bottom:12px;}
+.chip{padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:var(--bg);font-size:11.5px;font-weight:700;cursor:pointer;color:var(--text);}
+.chip:hover,.chip.active{border-color:var(--impulsa);color:var(--impulsa);background:var(--impulsa-lt);}
+.warn{font-size:12px;font-weight:600;padding:9px 12px;border-radius:10px;background:var(--danger-lt);color:var(--danger);margin-bottom:10px;display:none;}
+.warn.show{display:block;}
+.info-line{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.info-line:last-child{border-bottom:none;}
+.info-line .il-k{width:96px;color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:1px;}
+.info-line .il-v{flex:1;font-weight:600;}
+.confirm-box{background:var(--danger-lt);border-radius:12px;padding:12px;margin-top:10px;display:none;}
+.confirm-box.show{display:block;}
+.confirm-box p{font-size:12.5px;color:var(--danger);font-weight:600;margin-bottom:8px;}
+
+/* LOGIN */
+#gate,#who{position:fixed;inset:0;z-index:5000;background:rgba(26,35,64,.96);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;}
+#who{display:none;}
+.gate-box{background:var(--white);border-radius:22px;padding:30px 26px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.gate-box .lb-logo{background:var(--impulsa);color:#fff;width:46px;height:46px;border-radius:12px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.gate-box h2{font-size:17px;font-weight:800;color:var(--impulsa);margin-bottom:4px;}
+.gate-box .lb-sub{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.45;}
+.gate-box input{width:100%;padding:11px 12px;margin:5px 0;border:1px solid var(--border);border-radius:10px;font-size:13px;outline:none;background:var(--white);color:var(--text);}
+.gate-box input:focus{border-color:var(--impulsa);box-shadow:0 0 0 3px rgba(91,155,213,.15);}
+.gate-box .btn.primary{width:100%;padding:11px;margin-top:8px;font-size:13px;}
+.gate-err{color:var(--danger);font-size:11.5px;min-height:16px;margin-top:8px;}
+.who-group{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;text-align:left;margin:10px 0 6px;}
+.who-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+.who-btn{padding:9px 6px;border:2px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;transition:.15s;}
+.who-btn:hover{border-color:var(--impulsa);}
+.who-btn.cur{border-color:var(--impulsa);background:var(--impulsa-lt);color:var(--impulsa);}
+.who-new{margin-top:14px;border-top:1px solid var(--border);padding-top:12px;}
+.who-new-form{display:none;margin-top:8px;text-align:left;}
+.who-new-form.show{display:block;}
+
+/* TOAST */
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:6000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;}
+.toast{background:#1e293b;color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-lg);animation:pop .2s ease;}
+.toast.ok{background:var(--avanza-md);}
+.toast.err{background:var(--danger);}
+
+.loading{padding:40px;text-align:center;color:var(--muted);font-size:13px;}
+.sb-backdrop{display:none;}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:none;}
+  .sb-backdrop.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90;}
+  .main{margin-left:0;}
+  .hamb{display:block;}
+  .hero{grid-template-columns:1fr;}
+  .content{padding:12px;}
+  .date-label{min-width:0;font-size:14px;order:-1;width:100%;margin:0 0 2px;}
+  .legend{display:none;}
+  .tb-sub{display:none;}
+  .hist-row{grid-template-columns:1fr;gap:4px;}
+}
+@media (max-width:600px){
+  :root{--row-h:40px;}
+  .sc-main{font-size:20px;}
+  .sc-action{position:static;margin-top:10px;align-self:flex-start;}
+  .user-badge .ub-name{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ACCESO -->
+<div id="gate">
+  <div class="gate-box">
+    <div class="lb-logo">JS</div>
+    <h2>Sala de Reuniones</h2>
+    <div class="lb-sub">Jerárquicos Salud · Supervisores y Jefes</div>
+    <input id="g-u" placeholder="Usuario" autocomplete="username">
+    <input id="g-p" type="password" placeholder="Contraseña" autocomplete="current-password">
+    <button class="btn primary" onclick="gateLogin()">Ingresar</button>
+    <div class="gate-err" id="g-err"></div>
+  </div>
+</div>
+
+<!-- ¿QUIÉN SOS? -->
+<div id="who">
+  <div class="gate-box" style="max-width:420px;">
+    <div style="font-size:2.2rem;margin-bottom:8px;">👤</div>
+    <h2>¿Quién sos?</h2>
+    <div class="lb-sub">Tu nombre queda registrado en las reservas que hagas o cambies.</div>
+    <div id="who-list"></div>
+    <div class="who-new">
+      <button class="btn ghost" onclick="document.getElementById('who-new-form').classList.toggle('show')">＋ No estoy en la lista</button>
+      <div class="who-new-form" id="who-new-form">
+        <div class="field"><label>Nombre y apellido</label><input id="wn-nombre" placeholder="Ej: Juan Pérez"></div>
+        <div class="field"><label>Rol</label>
+          <select id="wn-rol"><option>Jefe</option><option>Supervisor</option><option>Otro</option></select></div>
+        <button class="btn primary" style="width:100%" onclick="addPersona()">Agregarme y entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo">JS</div>
+      <div class="sb-title">Supervisores &amp; Jefes</div>
+      <div class="sb-sub">CAT · Jerárquicos Salud</div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Organización</div>
+      <div class="nav-item active" data-view="sala" onclick="goView('sala')"><span class="ni-icon">🗓️</span>Sala de reuniones</div>
+      <div class="nav-item" data-view="mias" onclick="goView('mias')"><span class="ni-icon">⭐</span>Mis reservas</div>
+      <div class="nav-item" data-view="historial" onclick="goView('historial')"><span class="ni-icon">🕘</span>Historial</div>
+      <div class="sb-section">Próximamente</div>
+      <div class="nav-item soon"><span class="ni-icon">🧩</span>Más módulos<span class="soon-tag">PRONTO</span></div>
+    </nav>
+    <div class="sb-foot">
+      <span class="live"><span class="live-dot" id="live-dot"></span><span id="live-txt">En vivo</span></span><br>
+      Los cambios de todos se ven al instante.
+    </div>
+  </aside>
+  <div class="sb-backdrop" id="sb-backdrop" onclick="toggleSidebar(false)"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="hamb" onclick="toggleSidebar(true)">☰</button>
+      <div>
+        <div class="tb-title" id="tb-title">Sala de reuniones</div>
+        <div class="tb-sub">Turnos de 30 minutos · visibles para todos</div>
+      </div>
+      <div class="tb-right">
+        <button class="btn icon ghost" title="Modo oscuro" onclick="toggleTheme()">🌓</button>
+        <button class="user-badge" id="user-badge" onclick="showWho()" title="Cambiar de usuario">👤 <span class="ub-name" id="ub-name">—</span></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- VISTA SALA -->
+      <section id="view-sala">
+        <div class="hero">
+          <div class="status-card free" id="status-card">
+            <div class="sc-label" id="sc-label">Ahora</div>
+            <div class="sc-main" id="sc-main">Cargando…</div>
+            <div class="sc-detail" id="sc-detail"></div>
+            <button class="btn sc-action" id="sc-action" style="display:none" onclick="quickBook()">⚡ Reservar ahora</button>
+          </div>
+          <div class="next-card">
+            <div class="nc-title" id="nc-title">Próximas reservas de hoy</div>
+            <div class="nc-list" id="nc-list"></div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn icon" onclick="shiftDate(-1)" title="Anterior">‹</button>
+          <button class="btn" onclick="goToday()">Hoy</button>
+          <button class="btn icon" onclick="shiftDate(1)" title="Siguiente">›</button>
+          <input type="date" id="date-pick" class="sala-select" onchange="setDate(this.value)" style="width:auto">
+          <div class="date-label" id="date-label"></div>
+          <div class="tb-spacer"></div>
+          <select class="sala-select" id="sala-select" onchange="setSala(this.value)"></select>
+          <div class="seg">
+            <button data-mode="mes" onclick="setMode('mes')">Mes</button>
+            <button data-mode="semana" onclick="setMode('semana')">Semana</button>
+            <button data-mode="dia" class="active" onclick="setMode('dia')">Día</button>
+          </div>
+          <button class="btn primary" onclick="openNew()">＋ Nueva reserva</button>
+        </div>
+        <div class="legend" style="margin-bottom:10px;">
+          <span><i class="lg-sw" style="background:var(--slot-free)"></i>Libre — tocá para reservar</span>
+          <span><i class="lg-sw" style="background:var(--slot-past)"></i>Ya pasó</span>
+          <span><i class="lg-sw" style="background:var(--impulsa);border-color:transparent"></i>Reservado (color por persona)</span>
+          <span><i class="lg-sw" style="background:var(--danger);height:3px;border:none"></i>Hora actual</span>
+          <span>💡 En compu podés arrastrar para elegir varios turnos</span>
+        </div>
+        <div class="cal-card" id="cal"></div>
+      </section>
+
+      <!-- MIS RESERVAS -->
+      <section id="view-mias" style="display:none">
+        <div class="hist-card" id="mias-list"></div>
+      </section>
+
+      <!-- HISTORIAL -->
+      <section id="view-historial" style="display:none">
+        <div class="toolbar">
+          <select class="sala-select" id="hist-filter" onchange="renderHistorial()"><option value="">Todas las personas</option></select>
+          <div class="tb-spacer"></div>
+          <button class="btn" onclick="loadHistorial()">↻ Actualizar</button>
+        </div>
+        <div class="hist-card" id="hist-list"><div class="loading">Cargando…</div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL RESERVA (nueva / editar) -->
+<div class="overlay" id="m-form" onclick="if(event.target===this)closeModal('m-form')">
+  <div class="modal">
+    <div class="m-head">
+      <div><h3 id="f-title">Nueva reserva</h3><div class="m-sub" id="f-sub"></div></div>
+      <button class="m-close" onclick="closeModal('m-form')">✕</button>
+    </div>
+    <div class="m-body">
+      <div class="warn" id="f-warn"></div>
+      <div class="field"><label>Motivo / reunión</label><input id="f-motivo" maxlength="80" placeholder="Ej: Reunión de supervisores, 1:1 con Sol…"></div>
+      <div class="row2">
+        <div class="field"><label>Fecha</label><input type="date" id="f-fecha"></div>
+        <div class="field"><label>Sala</label><select id="f-sala"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Desde</label><select id="f-desde"></select></div>
+        <div class="field"><label>Hasta</label><select id="f-hasta"></select></div>
+      </div>
+      <div class="dur-chips" id="f-chips"></div>
+      <div class="field"><label>Reservado por</label><select id="f-quien"></select></div>
+      <div class="field"><label>Notas (opcional)</label><textarea id="f-notas" maxlength="300" placeholder="Participantes, necesita proyector, etc."></textarea></div>
+    </div>
+    <div class="m-foot">
+      <button class="btn" onclick="closeModal('m-form')">Cancelar</button>
+      <button class="btn primary" id="f-save" onclick="saveReserva()">Guardar reserva</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALLE -->
+<div class="overlay" id="m-det" onclick="if(event.target===this)closeModal('m-det')">
+  <div class="modal">
+    <div class="m-head">
+      <div><h3 id="d-title"></h3><div class="m-sub" id="d-sub"></div></div>
+      <button class="m-close" onclick="closeModal('m-det')">✕</button>
+    </div>
+    <div class="m-body" id="d-body"></div>
+    <div class="m-body">
+      <div class="confirm-box" id="d-confirm">
+        <p>¿Seguro que querés cancelar esta reserva? El turno queda libre para otros (queda registrado en el historial).</p>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn" onclick="document.getElementById('d-confirm').classList.remove('show')">No</button>
+          <button class="btn danger" onclick="cancelReserva()">Sí, cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div class="m-foot" id="d-foot">
+      <button class="btn danger" id="d-cancel" onclick="document.getElementById('d-confirm').classList.add('show')">Cancelar reserva</button>
+      <button class="btn" id="d-release" onclick="releaseNow()" style="display:none">⏹ Terminamos antes</button>
+      <button class="btn primary" id="d-edit" onclick="editCurrent()">Editar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════════
+const SB_URL = 'https://vadqwxrbonrbohvbeqdo.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhZHF3eHJib25yYm9odmJlcWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDc5ODUsImV4cCI6MjA5NzM4Mzk4NX0.Z9RATLBJ2UKY-TydxtTP1JWlvRgkSsIK9kEAOjrmyy0';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
+const GATE_USER = 'supervisores', GATE_PASS = 'js2026';
+const DAY_START = 7*60;   // 07:00
+const DAY_END   = 20*60;  // 20:00
+const SLOT = 30;
+const WORK_DAYS = [1,2,3,4,5,6]; // lunes a sábado
+const TZ = '-03:00';             // Argentina (sin horario de verano)
+const PALETTE = ['#5b9bd5','#00b884','#b688ea','#4a537d','#f39c12','#e8618c','#0e7c86','#5b3a9e','#d35400','#2e86de','#16a085','#8e44ad','#c0392b','#27ae60','#7f8c8d'];
+const DOW = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const DOW_SHORT = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+// ═══════════════════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════════════════
+const S = {
+  user: localStorage.getItem('sala_user') || '',
+  view: 'sala', mode: localStorage.getItem('sala_mode') || 'mes',
+  date: todayStr(), salaId: null,
+  salas: [], personas: [], reservas: [], historial: [],
+  current: null, editingId: null, drag: null,
+};
+
+// ═══════════════════════════════════════════════════════════════
+// FECHAS (todo en hora de Argentina)
+// ═══════════════════════════════════════════════════════════════
+function artNow(){ return new Date(Date.now() - 3*3600*1000); } // usar getters UTC
+function todayStr(){ return artNow().toISOString().slice(0,10); }
+function nowMin(){ const d = artNow(); return d.getUTCHours()*60 + d.getUTCMinutes(); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function hm(min){ return pad(Math.floor(min/60)) + ':' + pad(min%60); }
+function toISO(dateStr, min){ return `${dateStr}T${hm(min)}:00${TZ}`; }
+function parseISO(iso){ const d = new Date(new Date(iso).getTime() - 3*3600*1000); return { date: d.toISOString().slice(0,10), min: d.getUTCHours()*60 + d.getUTCMinutes() }; }
+function addDays(dateStr, n){ const d = new Date(dateStr+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+function dow(dateStr){ return new Date(dateStr+'T12:00:00Z').getUTCDay(); }
+function weekStart(dateStr){ const w = dow(dateStr); return addDays(dateStr, w===0 ? -6 : 1-w); }
+function fmtLong(dateStr){ const d = new Date(dateStr+'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} de ${d.toLocaleString('es-AR',{month:'long',timeZone:'UTC'})}`; }
+function fmtShort(dateStr){ const d = new Date(dateStr+'T12:00:00Z'); return `${DOW_SHORT[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth()+1}`; }
+function isPastSlot(dateStr, min){ const t = todayStr(); if (dateStr < t) return true; if (dateStr > t) return false; return min + SLOT <= nowMin(); }
+function durTxt(m){ const h = Math.floor(m/60), r = m%60; return (h? h+' h':'') + (h&&r?' ':'') + (r? r+' min':''); }
+
+// ═══════════════════════════════════════════════════════════════
+// UTILIDADES UI
+// ═══════════════════════════════════════════════════════════════
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg, type=''){ const t = document.createElement('div'); t.className = 'toast '+type; t.textContent = msg; document.getElementById('toasts').appendChild(t); setTimeout(()=>t.remove(), 3200); }
+function colorFor(name){ let h = 0; for (const c of String(name)) h = (h*31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
+function firstName(n){ return String(n||'').split(' ')[0]; }
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); clearSel(); }
+function toggleSidebar(open){ document.getElementById('sidebar').classList.toggle('open', open); document.getElementById('sb-backdrop').classList.toggle('show', open); }
+function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', cur); localStorage.setItem('sala_theme', cur); }
+(function(){ if (localStorage.getItem('sala_theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); })();
+
+// ═══════════════════════════════════════════════════════════════
+// ACCESO + ¿QUIÉN SOS?
+// ═══════════════════════════════════════════════════════════════
+function gateLogin(){
+  const u = document.getElementById('g-u').value.trim(), p = document.getElementById('g-p').value;
+  if (u === GATE_USER && p === GATE_PASS){ sessionStorage.setItem('sala_gate','1'); document.getElementById('gate').style.display='none'; afterGate(); }
+  else document.getElementById('g-err').textContent = 'Usuario o contraseña incorrectos';
+}
+document.getElementById('g-p').addEventListener('keydown', e => { if (e.key === 'Enter') gateLogin(); });
+
+async function afterGate(){
+  await loadBase();
+  if (!S.user || !S.personas.some(p => p.nombre === S.user)) showWho(); else updateBadge();
+  await loadReservas();
+  subscribeRealtime();
+}
+
+function showWho(){
+  const box = document.getElementById('who-list');
+  const groups = [['Jefe','Jefes'],['Supervisor','Supervisores'],['Otro','Otros']];
+  box.innerHTML = groups.map(([rol, lbl]) => {
+    const ps = S.personas.filter(p => p.rol === rol && p.activo);
+    if (!ps.length) return '';
+    return `<div class="who-group">${lbl}</div><div class="who-grid">` + ps.map(p =>
+      `<button class="who-btn ${p.nombre===S.user?'cur':''}" title="${esc(p.nombre)}" onclick="setUser('${esc(p.nombre).replace(/'/g,"\\'")}')">${esc(firstName(p.nombre))}</button>`).join('') + '</div>';
+  }).join('');
+  document.getElementById('who').style.display = 'flex';
+}
+function setUser(n){ S.user = n; localStorage.setItem('sala_user', n); document.getElementById('who').style.display='none'; updateBadge(); render(); }
+function updateBadge(){ document.getElementById('ub-name').textContent = firstName(S.user) || '—'; }
+
+async function addPersona(){
+  const nombre = document.getElementById('wn-nombre').value.trim().replace(/\s+/g,' ');
+  const rol = document.getElementById('wn-rol').value;
+  if (nombre.length < 3 || !nombre.includes(' ')) return toast('Poné nombre y apellido', 'err');
+  const existing = S.personas.find(p => p.nombre.toLowerCase() === nombre.toLowerCase());
+  if (existing) return setUser(existing.nombre);
+  const { error } = await sb.from('sala_personas').insert({ nombre, rol });
+  if (error) return toast('No se pudo agregar: ' + error.message, 'err');
+  await loadBase(); setUser(nombre); toast('¡Listo! Ya estás en la lista', 'ok');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DATOS
+// ═══════════════════════════════════════════════════════════════
+async function loadBase(){
+  const [s, p] = await Promise.all([
+    sb.from('sala_salas').select('*').eq('activa', true).order('orden'),
+    sb.from('sala_personas').select('*').order('nombre'),
+  ]);
+  if (s.error || p.error){ toast('Error de conexión con la base. Reintentá.', 'err'); return; }
+  S.salas = s.data; S.personas = p.data;
+  const saved = +localStorage.getItem('sala_sala');
+  S.salaId = S.salas.some(x => x.id === saved) ? saved : (S.salas[0]?.id ?? null);
+  const sel = document.getElementById('sala-select');
+  sel.innerHTML = S.salas.map(x => `<option value="${x.id}" ${x.id===S.salaId?'selected':''}>🚪 ${esc(x.nombre)}</option>`).join('');
+  sel.style.display = S.salas.length > 1 ? '' : 'none';
+  document.getElementById('f-sala').innerHTML = S.salas.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+  document.getElementById('f-sala').closest('.field').style.display = S.salas.length > 1 ? '' : 'none';
+}
+
+function rangeForView(){
+  if (S.view === 'mias') return [todayStr(), addDays(todayStr(), 120)];
+  if (S.mode === 'semana'){ const ws = weekStart(S.date); return [ws, addDays(ws, 7)]; }
+  if (S.mode === 'mes'){ const ms = weekStart(S.date.slice(0,8)+'01'); return [ms, addDays(ms, 42)]; }
+  // día: siempre incluye hoy para el panel "Ahora"
+  const a = [S.date, todayStr()].sort();
+  return [a[0], addDays(a[1], 1)];
+}
+
+let loadSeq = 0;
+async function loadReservas(){
+  const seq = ++loadSeq;
+  const [a, b] = rangeForView();
+  const lo = [a, todayStr()].sort()[0], hi = [b, addDays(todayStr(),1)].sort()[1];
+  const { data, error } = await sb.from('sala_reservas').select('*')
+    .eq('cancelada', false).gte('inicio', toISO(lo, 0)).lt('inicio', toISO(hi, 0)).order('inicio');
+  if (seq !== loadSeq) return;
+  if (error){ setLive(false); toast('No se pudieron traer las reservas', 'err'); return; }
+  S.reservas = data;
+  render();
+}
+
+let channel = null, pollTimer = null;
+function subscribeRealtime(){
+  channel = sb.channel('sala_reservas_live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'sala_reservas' }, () => loadReservas())
+    .subscribe(status => setLive(status === 'SUBSCRIBED'));
+  // respaldo por si se corta el tiempo real
+  pollTimer = setInterval(loadReservas, 45000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadReservas(); });
+}
+function setLive(on){
+  document.getElementById('live-dot').classList.toggle('off', !on);
+  document.getElementById('live-txt').textContent = on ? 'En vivo' : 'Reconectando…';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NAVEGACIÓN
+// ═══════════════════════════════════════════════════════════════
+function goView(v){
+  S.view = v;
+  document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
+  ['sala','mias','historial'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
+  document.getElementById('tb-title').textContent = {sala:'Sala de reuniones', mias:'Mis reservas', historial:'Historial de cambios'}[v];
+  toggleSidebar(false);
+  if (v === 'historial') loadHistorial(); else loadReservas();
+}
+function setMode(m){ S.mode = m; localStorage.setItem('sala_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === m)); loadReservas(); }
+function setDate(d){ if (!d) return; S.date = d; loadReservas(); }
+function shiftDate(n){
+  if (S.mode === 'mes'){ const d = new Date(S.date.slice(0,8)+'01T12:00:00Z'); d.setUTCMonth(d.getUTCMonth()+n); S.date = d.toISOString().slice(0,10); }
+  else if (S.mode === 'semana') S.date = addDays(S.date, 7*n);
+  else { let d = addDays(S.date, n); while (!WORK_DAYS.includes(dow(d))) d = addDays(d, n); S.date = d; }
+  loadReservas();
+}
+function goToday(){ S.date = todayStr(); loadReservas(); }
+function setSala(id){ S.salaId = +id; localStorage.setItem('sala_sala', id); render(); }
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════
+function resOfDay(dateStr, salaId = S.salaId){
+  return S.reservas.filter(r => r.sala_id === salaId && parseISO(r.inicio).date === dateStr)
+    .map(r => ({ ...r, s: parseISO(r.inicio).min, e: parseISO(r.fin).min })).sort((a,b) => a.s - b.s);
+}
+
+function render(){
+  if (S.view === 'mias') return renderMias();
+  if (S.view !== 'sala') return;
+  renderStatus();
+  document.getElementById('date-pick').value = S.date;
+  document.querySelector('#view-sala .legend').style.display = S.mode === 'mes' ? 'none' : '';
+  if (S.mode === 'mes') return renderMonth();
+  const days = S.mode === 'semana' ? WORK_DAYS.map((_, i) => addDays(weekStart(S.date), i)) : [S.date];
+  document.getElementById('date-label').textContent = S.mode === 'semana'
+    ? `Semana del ${fmtShort(days[0])} al ${fmtShort(days[days.length-1])}`
+    : fmtLong(S.date) + (S.date === todayStr() ? ' · hoy' : '');
+
+  const cols = `64px repeat(${days.length}, minmax(${S.mode==='semana'?'110px':'0'}, 1fr))`;
+  let head = `<div class="cal-head" style="grid-template-columns:${cols}"><div class="ch-gutter"></div>`;
+  days.forEach(d => {
+    const n = resOfDay(d).length, w = dow(d);
+    head += `<div class="ch-day ${d===todayStr()?'today':''}" onclick="S.mode='dia';setMode('dia');setDate('${d}')">
+      <div class="chd-dow">${DOW_SHORT[w]}</div><div class="chd-num">${+d.slice(8)}</div>
+      <div class="chd-count">${n ? n + (n===1?' reserva':' reservas') : 'libre'}</div></div>`;
+  });
+  head += '</div>';
+
+  let gut = '<div class="gutter">';
+  for (let m = DAY_START; m < DAY_END; m += SLOT) gut += `<div class="g-row ${m%60?'half':''}"><span ${m===DAY_START?'style="top:2px"':''}>${hm(m)}</span></div>`;
+  gut += '</div>';
+
+  let body = `<div class="cal-body ${S.mode==='semana'?'week':''}" style="grid-template-columns:${cols}">` + gut;
+  const rowH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--row-h')) || 44;
+  days.forEach(d => {
+    const open = WORK_DAYS.includes(dow(d));
+    body += `<div class="day-col ${open?'':'closed-day'}" data-date="${d}">`;
+    for (let m = DAY_START; m < DAY_END; m += SLOT){
+      body += `<div class="slot ${(m+SLOT)%60===0?'hour-end':''} ${isPastSlot(d,m)?'past':''}" data-date="${d}" data-min="${m}"></div>`;
+    }
+    resOfDay(d).forEach(r => {
+      const top = (Math.max(r.s, DAY_START) - DAY_START) / SLOT * rowH + 2;
+      const h = (Math.min(r.e, DAY_END) - Math.max(r.s, DAY_START)) / SLOT * rowH - 4;
+      if (h <= 0) return;
+      const short = h < rowH * 1.5;
+      const past = d < todayStr() || (d === todayStr() && r.e <= nowMin());
+      body += `<div class="resv ${r.reservado_por===S.user?'mine':''} ${past?'past':''}" style="top:${top}px;height:${h}px;background:${colorFor(r.reservado_por)}" onclick="openDetail('${r.id}')" title="${esc(r.titulo)} · ${esc(r.reservado_por)}">
+        ${short ? `<div class="r-title">${hm(r.s)} ${esc(r.titulo || 'Reservado')} · ${esc(firstName(r.reservado_por))}</div>`
+                : `<div class="r-time">${hm(r.s)} – ${hm(r.e)}</div><div class="r-title">${esc(r.titulo || 'Reservado')}</div><div class="r-who">${esc(r.reservado_por)}</div>`}
+      </div>`;
+    });
+    if (d === todayStr()){ const nm = nowMin(); if (nm >= DAY_START && nm <= DAY_END) body += `<div class="now-line" style="top:${(nm-DAY_START)/SLOT*rowH}px"></div>`; }
+    body += '</div>';
+  });
+  body += '</div>';
+  document.getElementById('cal').innerHTML = head + body;
+  bindSlots();
+}
+
+function renderMonth(){
+  const first = S.date.slice(0,8) + '01', month = first.slice(0,7), t = todayStr();
+  const d0 = new Date(first+'T12:00:00Z');
+  document.getElementById('date-label').textContent = d0.toLocaleString('es-AR',{month:'long',year:'numeric',timeZone:'UTC'});
+  let html = '<div class="month-head">' + ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'].map(x => `<div><span class="mh-l">${x}</span><span class="mh-s">${x.slice(0,3)}</span></div>`).join('') + '</div><div class="month-grid">';
+  const start = weekStart(first);
+  let lastWeekStart = start;
+  for (let w = 0; w < 6; w++){ const ws = addDays(start, 7*w); if (ws.slice(0,7) > month) break; lastWeekStart = ws; }
+  for (let d = start; d < addDays(lastWeekStart, 7); d = addDays(d, 1)){
+    if (dow(d) === 0) continue;
+    const rs = resOfDay(d), out = d.slice(0,7) !== month, past = d < t;
+    const busyMin = rs.reduce((a, r) => a + (r.e - r.s), 0);
+    const MAX = 3;
+    html += `<div class="m-cell ${out?'out':''} ${past?'past':''} ${d===t?'today':''}" onclick="openDayFromMonth('${d}', event)">
+      <div class="mc-top"><div class="mc-num">${+d.slice(8)}</div>
+        ${past ? '' : rs.length ? `<span class="mc-busy">${durTxt(busyMin)} ocupada</span>` : '<span class="mc-free">Libre</span>'}
+        ${past ? '' : `<button class="mc-add" title="Reservar este día" onclick="event.stopPropagation();openNewOnDay('${d}')">＋</button>`}</div>
+      ${rs.slice(0, MAX).map(r => {
+        const rp = d < t || (d === t && r.e <= nowMin());
+        return `<div class="mc-chip ${rp?'past':''}" style="border-left-color:${colorFor(r.reservado_por)}" onclick="event.stopPropagation();openDetail('${r.id}')" title="${esc(r.titulo)} · ${esc(r.reservado_por)}">
+          <span class="mcc-t">${hm(r.s)} – ${hm(r.e)}</span><span class="mcc-x">${esc(r.titulo || 'Reservado')}</span><span class="mcc-w">${esc(r.reservado_por)}</span></div>`;
+      }).join('')}
+      ${rs.length > MAX ? `<div class="mc-more">+${rs.length - MAX} más · ver día</div>` : ''}
+      <div class="mc-dots">${rs.map(r => `<i style="background:${colorFor(r.reservado_por)}"></i>`).join('')}</div>
+    </div>`;
+  }
+  html += '</div>';
+  document.getElementById('cal').innerHTML = html;
+}
+function openDayFromMonth(d){ S.date = d; setMode('dia'); }
+function openNewOnDay(d){
+  const t = todayStr();
+  let s = d === t ? Math.max(DAY_START, Math.floor(nowMin()/SLOT)*SLOT) : 9*60;
+  const rs = resOfDay(d);
+  while (s < DAY_END && rs.some(r => r.s <= s && r.e > s)) s += SLOT;
+  if (s >= DAY_END) return toast('Ese día ya no tiene turnos libres', 'err');
+  openNew(d, s, Math.min(s + 60, firstBusyAfter(d, s)));
+}
+
+function currentStatus(){
+  const t = todayStr(), nm = nowMin(), rs = resOfDay(t);
+  const sala = S.salas.find(x => x.id === S.salaId);
+  if (!WORK_DAYS.includes(dow(t)) || nm >= DAY_END) return { kind:'closed', main:'Fuera de horario', detail:`La grilla va de ${hm(DAY_START)} a ${hm(DAY_END)}, de lunes a sábado.` };
+  if (nm < DAY_START){ const f = rs[0]; return { kind:'closed', main:`Abre a las ${hm(DAY_START)}`, detail: f ? `Primera reserva: ${hm(f.s)} · ${f.titulo||'Reservado'} (${firstName(f.reservado_por)})` : 'Todavía no hay reservas para hoy.' }; }
+  const cur = rs.find(r => r.s <= nm && r.e > nm);
+  if (cur){
+    let end = cur.e; // encadenar reservas consecutivas
+    for (const r of rs) if (r.s === end) end = r.e;
+    return { kind:'busy', main:`Ocupada hasta las ${hm(cur.e)}`, detail:`${cur.titulo || 'Reservado'} · ${cur.reservado_por}` + (end > cur.e ? ` · sigue ocupada hasta ${hm(end)}` : ` · se libera a las ${hm(end)}`), res: cur };
+  }
+  const next = rs.find(r => r.s > nm);
+  const freeUntil = next ? next.s : DAY_END;
+  return { kind:'free', main: next ? `Libre hasta las ${hm(freeUntil)}` : 'Libre el resto del día', detail: next ? `Después: ${next.titulo || 'Reservado'} (${firstName(next.reservado_por)})` : `${sala ? sala.nombre : 'La sala'} no tiene más reservas hoy.`, freeUntil };
+}
+
+function renderStatus(){
+  const st = currentStatus();
+  const c = document.getElementById('status-card');
+  c.className = 'status-card ' + st.kind;
+  const sala = S.salas.find(x => x.id === S.salaId);
+  document.getElementById('sc-label').textContent = (sala ? sala.nombre : 'Sala') + ' · ahora ' + hm(nowMin());
+  document.getElementById('sc-main').textContent = st.main;
+  document.getElementById('sc-detail').textContent = st.detail;
+  document.getElementById('sc-action').style.display = st.kind === 'free' ? '' : 'none';
+  c.onclick = st.res ? (e) => { if (!e.target.closest('button')) openDetail(st.res.id); } : null;
+  c.style.cursor = st.res ? 'pointer' : '';
+
+  const nm = nowMin(), list = resOfDay(todayStr()).filter(r => r.e > nm);
+  document.getElementById('nc-list').innerHTML = list.length ? list.map(r =>
+    `<div class="nc-item" onclick="openDetail('${r.id}')"><span class="nc-dot" style="background:${colorFor(r.reservado_por)}"></span>
+      <span class="nc-time">${hm(r.s)}–${hm(r.e)}</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.titulo||'Reservado')}</span>
+      <span style="color:var(--muted);font-size:11.5px">${esc(firstName(r.reservado_por))}</span></div>`).join('')
+    : '<div class="nc-empty">No hay más reservas hoy. 🎉</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SELECCIÓN DE TURNOS (tocar o arrastrar)
+// ═══════════════════════════════════════════════════════════════
+function bindSlots(){
+  document.querySelectorAll('.day-col').forEach(col => {
+    col.addEventListener('pointerdown', e => {
+      const slot = e.target.closest('.slot');
+      if (!slot || slot.classList.contains('past') || col.classList.contains('closed-day')) return;
+      if (e.pointerType === 'mouse'){ e.preventDefault(); S.drag = { date: slot.dataset.date, a: +slot.dataset.min, b: +slot.dataset.min }; paintSel(); }
+      else S.drag = { date: slot.dataset.date, a: +slot.dataset.min, b: +slot.dataset.min, touch: true, x: e.clientX, y: e.clientY };
+    });
+    col.addEventListener('pointermove', e => {
+      if (!S.drag || S.drag.touch) return;
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot');
+      if (el && el.dataset.date === S.drag.date && !el.classList.contains('past')){ S.drag.b = +el.dataset.min; paintSel(); }
+    });
+  });
+  document.querySelectorAll('.resv').forEach(r => r.addEventListener('pointerdown', e => e.stopPropagation()));
+}
+document.addEventListener('pointerup', e => {
+  if (!S.drag) return;
+  const d = S.drag; S.drag = null;
+  if (d.touch && (Math.abs(e.clientX - d.x) > 10 || Math.abs(e.clientY - d.y) > 10)) return; // fue scroll
+  const s = Math.min(d.a, d.b), en = Math.max(d.a, d.b) + SLOT;
+  // si la selección pisa una reserva, cortar hasta la primera ocupada
+  const busy = resOfDay(d.date).find(r => r.s < en && r.e > s);
+  if (busy && busy.s <= s){ clearSel(); return openDetail(busy.id); }
+  const end = busy ? busy.s : (d.touch ? Math.min(s + 60, firstBusyAfter(d.date, s)) : en);
+  openNew(d.date, s, end);
+});
+function firstBusyAfter(date, s){ const r = resOfDay(date).find(x => x.s >= s); return r ? Math.min(r.s, DAY_END) : DAY_END; }
+function paintSel(){
+  clearSel();
+  const s = Math.min(S.drag.a, S.drag.b), e = Math.max(S.drag.a, S.drag.b);
+  document.querySelectorAll(`.slot[data-date="${S.drag.date}"]`).forEach(el => { const m = +el.dataset.min; if (m >= s && m <= e) el.classList.add('sel'); });
+}
+function clearSel(){ document.querySelectorAll('.slot.sel').forEach(el => el.classList.remove('sel')); }
+
+// ═══════════════════════════════════════════════════════════════
+// FORMULARIO
+// ═══════════════════════════════════════════════════════════════
+function fillTimeSelects(desde, hasta){
+  const fd = document.getElementById('f-desde'), fh = document.getElementById('f-hasta');
+  let o1 = '', o2 = '';
+  for (let m = DAY_START; m < DAY_END; m += SLOT) o1 += `<option value="${m}">${hm(m)}</option>`;
+  for (let m = DAY_START + SLOT; m <= DAY_END; m += SLOT) o2 += `<option value="${m}">${hm(m)}</option>`;
+  fd.innerHTML = o1; fh.innerHTML = o2; fd.value = desde; fh.value = hasta;
+}
+function renderChips(){
+  const s = +document.getElementById('f-desde').value, e = +document.getElementById('f-hasta').value;
+  document.getElementById('f-chips').innerHTML = [30,60,90,120,180].map(m =>
+    `<button type="button" class="chip ${e-s===m?'active':''}" onclick="setDur(${m})">${durTxt(m)}</button>`).join('');
+}
+function setDur(m){ const s = +document.getElementById('f-desde').value; document.getElementById('f-hasta').value = Math.min(s + m, DAY_END); validateForm(); }
+
+function openNew(date, s, e){
+  if (!S.user) return showWho();
+  S.editingId = null;
+  const t = todayStr();
+  if (!date){
+    date = S.date < t ? t : S.date;
+    if (!WORK_DAYS.includes(dow(date))) date = addDays(date, 1);
+    s = date === t ? Math.max(DAY_START, Math.ceil(nowMin()/SLOT)*SLOT - SLOT) : 9*60;
+    if (date === t && isPastSlot(date, s)) s += SLOT;
+    s = Math.min(s, DAY_END - SLOT); e = Math.min(s + 60, firstBusyAfter(date, s) > s ? firstBusyAfter(date, s) : s + 60);
+  }
+  document.getElementById('f-title').textContent = 'Nueva reserva';
+  document.getElementById('f-save').textContent = 'Guardar reserva';
+  document.getElementById('f-motivo').value = '';
+  document.getElementById('f-notas').value = '';
+  document.getElementById('f-fecha').value = date;
+  document.getElementById('f-fecha').min = t;
+  document.getElementById('f-sala').value = S.salaId;
+  fillQuien(S.user);
+  fillTimeSelects(s, e);
+  validateForm(); openModal('m-form');
+  setTimeout(() => document.getElementById('f-motivo').focus(), 60);
+}
+function quickBook(){
+  const st = currentStatus(), t = todayStr();
+  const s = Math.floor(nowMin()/SLOT)*SLOT;
+  openNew(t, s, Math.min(s + 60, st.freeUntil ?? DAY_END));
+}
+function fillQuien(sel){
+  const opts = S.personas.filter(p => p.activo || p.nombre === sel);
+  document.getElementById('f-quien').innerHTML = ['Jefe','Supervisor','Otro'].map(rol => {
+    const ps = opts.filter(p => p.rol === rol); if (!ps.length) return '';
+    return `<optgroup label="${rol==='Jefe'?'Jefes':rol==='Supervisor'?'Supervisores':'Otros'}">` + ps.map(p => `<option ${p.nombre===sel?'selected':''}>${esc(p.nombre)}</option>`).join('') + '</optgroup>';
+  }).join('');
+}
+
+function validateForm(){
+  renderChips();
+  const w = document.getElementById('f-warn'), btn = document.getElementById('f-save');
+  const date = document.getElementById('f-fecha').value, sala = +document.getElementById('f-sala').value;
+  const s = +document.getElementById('f-desde').value, e = +document.getElementById('f-hasta').value;
+  let msg = '';
+  if (!date) msg = 'Elegí una fecha.';
+  else if (!WORK_DAYS.includes(dow(date))) msg = 'Los domingos la sala no se reserva.';
+  else if (e <= s) msg = '"Hasta" tiene que ser después de "Desde".';
+  else if (isPastSlot(date, s) && !S.editingId) msg = 'Ese horario ya pasó.';
+  else {
+    const clash = resOfDay(date, sala).find(r => r.id !== S.editingId && r.s < e && r.e > s);
+    if (clash) msg = `Choca con "${clash.titulo || 'Reservado'}" de ${clash.reservado_por} (${hm(clash.s)}–${hm(clash.e)}).`;
+  }
+  document.getElementById('f-sub').textContent = date && e > s ? `${fmtLong(date)} · ${hm(s)} a ${hm(e)} · ${durTxt(e-s)}` : '';
+  w.textContent = msg; w.classList.toggle('show', !!msg); btn.disabled = !!msg;
+  return !msg;
+}
+['f-fecha','f-sala','f-desde','f-hasta'].forEach(id => document.getElementById(id).addEventListener('change', async () => {
+  if (id === 'f-desde'){ const s = +document.getElementById('f-desde').value, h = document.getElementById('f-hasta'); if (+h.value <= s) h.value = Math.min(s + 60, DAY_END); }
+  if (id === 'f-fecha') await ensureLoaded(document.getElementById('f-fecha').value);
+  validateForm();
+}));
+async function ensureLoaded(date){
+  if (!date || S.reservas.some(r => parseISO(r.inicio).date === date)) return;
+  const { data } = await sb.from('sala_reservas').select('*').eq('cancelada', false).gte('inicio', toISO(date,0)).lt('inicio', toISO(addDays(date,1),0));
+  if (data) data.forEach(r => { if (!S.reservas.some(x => x.id === r.id)) S.reservas.push(r); });
+}
+
+let saving = false;
+async function saveReserva(){
+  if (saving || !validateForm()) return;
+  const date = document.getElementById('f-fecha').value;
+  const s = +document.getElementById('f-desde').value, e = +document.getElementById('f-hasta').value;
+  const row = {
+    sala_id: +document.getElementById('f-sala').value,
+    inicio: toISO(date, s), fin: toISO(date, e),
+    titulo: document.getElementById('f-motivo').value.trim() || 'Reunión',
+    reservado_por: document.getElementById('f-quien').value,
+    notas: document.getElementById('f-notas').value.trim() || null,
+    editado_por: S.user,
+  };
+  saving = true; const btn = document.getElementById('f-save'); btn.disabled = true; btn.textContent = 'Guardando…';
+  const q = S.editingId ? sb.from('sala_reservas').update(row).eq('id', S.editingId) : sb.from('sala_reservas').insert(row);
+  const { error } = await q;
+  saving = false; btn.textContent = S.editingId ? 'Guardar cambios' : 'Guardar reserva';
+  if (error){
+    btn.disabled = false;
+    if (error.code === '23P01'){ toast('Alguien reservó ese horario recién. Actualicé la grilla.', 'err'); await loadReservas(); validateForm(); }
+    else toast('No se pudo guardar: ' + error.message, 'err');
+    return;
+  }
+  closeModal('m-form');
+  toast(S.editingId ? 'Reserva actualizada ✓' : `Reservado ✓ ${fmtShort(date)} ${hm(s)}–${hm(e)}`, 'ok');
+  S.editingId = null;
+  if (S.view === 'sala' && date !== S.date && S.mode === 'dia') S.date = date;
+  loadReservas();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DETALLE / EDITAR / CANCELAR
+// ═══════════════════════════════════════════════════════════════
+function openDetail(id){
+  const r = S.reservas.find(x => x.id === id); if (!r) return;
+  S.current = r;
+  const a = parseISO(r.inicio), b = parseISO(r.fin);
+  const sala = S.salas.find(x => x.id === r.sala_id);
+  const past = a.date < todayStr() || (a.date === todayStr() && b.min <= nowMin());
+  const ongoing = a.date === todayStr() && a.min <= nowMin() && b.min > nowMin();
+  document.getElementById('d-title').textContent = r.titulo || 'Reservado';
+  document.getElementById('d-sub').textContent = `${fmtLong(a.date)} · ${hm(a.min)} a ${hm(b.min)}`;
+  document.getElementById('d-body').innerHTML = `
+    <div class="info-line"><div class="il-k">Reservó</div><div class="il-v"><span class="nc-dot" style="display:inline-block;background:${colorFor(r.reservado_por)};margin-right:6px"></span>${esc(r.reservado_por)}</div></div>
+    <div class="info-line"><div class="il-k">Duración</div><div class="il-v">${durTxt(b.min - a.min)}</div></div>
+    ${S.salas.length > 1 ? `<div class="info-line"><div class="il-k">Sala</div><div class="il-v">${esc(sala?.nombre)}</div></div>` : ''}
+    ${r.notas ? `<div class="info-line"><div class="il-k">Notas</div><div class="il-v" style="white-space:pre-wrap;font-weight:500">${esc(r.notas)}</div></div>` : ''}
+    <div class="info-line"><div class="il-k">Última vez</div><div class="il-v" style="font-weight:500;color:var(--muted);font-size:12px">${esc(r.editado_por || r.reservado_por)} · ${new Date(r.updated_at).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})}</div></div>`;
+  document.getElementById('d-confirm').classList.remove('show');
+  document.getElementById('d-cancel').style.display = past ? 'none' : '';
+  document.getElementById('d-edit').style.display = past ? 'none' : '';
+  document.getElementById('d-release').style.display = ongoing ? '' : 'none';
+  openModal('m-det');
+}
+function editCurrent(){
+  const r = S.current; if (!r) return;
+  const a = parseISO(r.inicio), b = parseISO(r.fin);
+  closeModal('m-det');
+  S.editingId = r.id;
+  document.getElementById('f-title').textContent = 'Editar reserva';
+  document.getElementById('f-save').textContent = 'Guardar cambios';
+  document.getElementById('f-motivo').value = r.titulo || '';
+  document.getElementById('f-notas').value = r.notas || '';
+  document.getElementById('f-fecha').value = a.date;
+  document.getElementById('f-fecha').min = todayStr();
+  document.getElementById('f-sala').value = r.sala_id;
+  fillQuien(r.reservado_por);
+  fillTimeSelects(a.min, b.min);
+  validateForm(); openModal('m-form');
+}
+async function cancelReserva(){
+  const r = S.current; if (!r) return;
+  const { error } = await sb.from('sala_reservas').update({ cancelada: true, cancelada_por: S.user, cancelada_at: new Date().toISOString(), editado_por: S.user }).eq('id', r.id);
+  if (error) return toast('No se pudo cancelar: ' + error.message, 'err');
+  closeModal('m-det'); toast('Reserva cancelada. El turno quedó libre.', 'ok'); loadReservas();
+}
+async function releaseNow(){
+  // "Terminamos antes": recorta la reserva al turno actual y libera el resto
+  const r = S.current; if (!r) return;
+  const a = parseISO(r.inicio);
+  const end = Math.ceil((nowMin()+1)/SLOT)*SLOT;
+  if (end <= a.min) return cancelReserva();
+  const { error } = await sb.from('sala_reservas').update({ fin: toISO(a.date, end), editado_por: S.user }).eq('id', r.id);
+  if (error) return toast('No se pudo liberar: ' + error.message, 'err');
+  closeModal('m-det'); toast(`Listo, la sala queda libre desde las ${hm(end)}`, 'ok'); loadReservas();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MIS RESERVAS
+// ═══════════════════════════════════════════════════════════════
+function renderMias(){
+  const nm = nowMin(), t = todayStr();
+  const mine = S.reservas.filter(r => r.reservado_por === S.user).map(r => ({ ...r, a: parseISO(r.inicio), b: parseISO(r.fin) }))
+    .filter(r => r.a.date > t || (r.a.date === t && r.b.min > nm)).sort((x,y) => x.inicio.localeCompare(y.inicio));
+  document.getElementById('mias-list').innerHTML = mine.length ? mine.map(r =>
+    `<div class="hist-row" style="cursor:pointer" onclick="openDetail('${r.id}')">
+      <div class="hist-when" style="font-weight:700;color:var(--text);text-transform:capitalize">${fmtShort(r.a.date)}</div>
+      <div style="font-weight:800;font-variant-numeric:tabular-nums">${hm(r.a.min)}–${hm(r.b.min)}</div>
+      <div>${esc(r.titulo)}${S.salas.length>1?` <span style="color:var(--muted)">· ${esc(S.salas.find(s=>s.id===r.sala_id)?.nombre)}</span>`:''}</div></div>`).join('')
+    : '<div class="loading">No tenés reservas próximas. Andá a <b>Sala de reuniones</b> para hacer una.</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HISTORIAL
+// ═══════════════════════════════════════════════════════════════
+async function loadHistorial(){
+  const { data, error } = await sb.from('sala_historial').select('*').order('created_at', { ascending: false }).limit(300);
+  if (error) return toast('No se pudo cargar el historial', 'err');
+  S.historial = data;
+  const who = [...new Set(data.map(h => h.quien).filter(Boolean))].sort();
+  const f = document.getElementById('hist-filter'), cur = f.value;
+  f.innerHTML = '<option value="">Todas las personas</option>' + who.map(w => `<option ${w===cur?'selected':''}>${esc(w)}</option>`).join('');
+  renderHistorial();
+}
+function renderHistorial(){
+  const f = document.getElementById('hist-filter').value;
+  const rows = S.historial.filter(h => !f || h.quien === f);
+  document.getElementById('hist-list').innerHTML = rows.length ? rows.map(h => {
+    const r = h.despues || h.antes || {};
+    const a = r.inicio ? parseISO(r.inicio) : null, b = r.fin ? parseISO(r.fin) : null;
+    let extra = '';
+    if (h.accion === 'modificada' && h.antes && h.despues){
+      const ch = [];
+      if (h.antes.inicio !== h.despues.inicio || h.antes.fin !== h.despues.fin){ const oa = parseISO(h.antes.inicio), ob = parseISO(h.antes.fin); ch.push(`antes ${fmtShort(oa.date)} ${hm(oa.min)}–${hm(ob.min)}`); }
+      if (h.antes.titulo !== h.despues.titulo) ch.push(`motivo antes: "${esc(h.antes.titulo)}"`);
+      if (h.antes.reservado_por !== h.despues.reservado_por) ch.push(`antes a nombre de ${esc(h.antes.reservado_por)}`);
+      if (ch.length) extra = `<div style="font-size:11.5px;color:var(--muted);margin-top:2px">${ch.join(' · ')}</div>`;
+    }
+    return `<div class="hist-row">
+      <div class="hist-when">${new Date(h.created_at).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})}</div>
+      <div><span class="tag ${h.accion}">${h.accion}</span></div>
+      <div><b>${esc(h.quien || '—')}</b> · ${esc(r.titulo || '')} ${a ? `<span style="color:var(--muted)">(${fmtShort(a.date)} ${hm(a.min)}–${hm(b.min)}${r.reservado_por && r.reservado_por !== h.quien ? ', de ' + esc(r.reservado_por) : ''})</span>` : ''}${extra}</div>
+    </div>`;
+  }).join('') : '<div class="loading">Todavía no hay movimientos.</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INICIO
+// ═══════════════════════════════════════════════════════════════
+document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === S.mode));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-form','m-det'].forEach(closeModal); });
+setInterval(() => { if (S.view === 'sala') render(); }, 60000); // mueve la línea de "ahora" y el estado
+let lastW = window.innerWidth;
+window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) > 80){ lastW = window.innerWidth; render(); } });
+if (sessionStorage.getItem('sala_gate') === '1'){ document.getElementById('gate').style.display = 'none'; afterGate(); }
+</script>
+</body>
+</html>
