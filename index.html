@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
 :root{
   --impulsa:#5b9bd5; --impulsa-lt:#eaf4fb; --impulsa-md:#47799f;
@@ -341,6 +342,56 @@ button,input,select,textarea{font-family:inherit;}
 .anular:hover{background:var(--danger-lt);}
 @media (max-width:700px){ .pm .c-name{min-width:130px;max-width:140px;font-size:11px;} }
 
+/* ESTADO DE GUARDADO */
+.save-state{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:20px;font-size:11.5px;font-weight:700;background:var(--avanza-lt);color:var(--avanza-md);white-space:nowrap;}
+.save-state.busy{background:var(--impulsa-lt);color:var(--impulsa);}
+.save-state.warn{background:var(--save-lt);color:#b9770e;}
+.save-state.err{background:var(--danger-lt);color:var(--danger);}
+@media (max-width:600px){ .save-state .ss-txt{display:none;} }
+
+/* ALERTAS 3+ */
+.alert-panel{background:linear-gradient(135deg,#fff5f5 0%,#fdeaea 100%);border:1px solid #f5c2c0;border-radius:16px;padding:14px 16px;margin-bottom:14px;}
+[data-theme="dark"] .alert-panel{background:#2d1515;border-color:#5a2525;}
+.ap-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#c0392b;margin-bottom:8px;}
+.ap-head span{font-weight:600;color:var(--muted);font-size:11.5px;}
+.ap-list{display:flex;gap:8px;flex-wrap:wrap;}
+.ap-chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid #f5c2c0;border-radius:20px;padding:5px 10px 5px 6px;font-size:12px;font-weight:700;cursor:pointer;}
+.ap-chip b{background:#e74c3c;color:#fff;border-radius:12px;padding:1px 7px;font-size:11px;}
+.ap-chip:hover{border-color:#e74c3c;}
+.ap-ok{font-size:12.5px;color:var(--avanza-md);font-weight:700;}
+.tot.alert,.c-tot.alert{color:#c0392b;}
+.alert-badge{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;background:#e74c3c;color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle;}
+.pm tr.alert .c-name{color:#c0392b;}
+.pm tr.alert .c-name::before{content:'⚠️ ';}
+.big-alert{text-align:center;padding:26px 24px 8px;}
+.big-alert .ba-ico{font-size:52px;animation:shake .6s ease 2;}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.big-alert h3{font-size:18px;font-weight:800;margin:8px 0 4px;color:#c0392b;}
+.big-alert p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+/* RANKING MENSUAL */
+.rk-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px;}
+.rk-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;}
+.rk-card h4{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.rk-card h4 span{font-size:11.5px;color:var(--muted);font-weight:600;}
+.rk-month{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;}
+.rk-mh{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;background:var(--white);border-bottom:1px solid var(--border);}
+.rk-mh .rk-mt{font-size:14px;font-weight:800;text-transform:capitalize;}
+.rk-mh .rk-ms{font-size:11.5px;color:var(--muted);font-weight:600;}
+.rk-mh .rk-al{margin-left:auto;}
+.rk-row{display:grid;grid-template-columns:34px minmax(150px,1.2fr) 56px minmax(0,2.4fr);gap:12px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
+.rk-row:last-child{border-bottom:none;}
+.rk-row:hover{background:var(--slot-hover);}
+.rk-detail{display:flex;flex-wrap:wrap;gap:4px;}
+.rk-ev{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;}
+.rk-more{padding:8px 16px;font-size:11.5px;font-weight:700;color:var(--impulsa);cursor:pointer;}
+.rk-rep{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;cursor:pointer;}
+.rk-rep:last-child{border-bottom:none;}
+.rk-rep .rr-n{margin-left:auto;font-weight:800;}
+.rk-months{display:flex;gap:3px;flex-wrap:wrap;}
+.rk-months i{font-style:normal;font-size:9.5px;font-weight:800;background:var(--danger-lt);color:var(--danger);padding:1px 5px;border-radius:5px;text-transform:capitalize;}
+@media (max-width:900px){ .rk-top{grid-template-columns:1fr;} .rk-row{grid-template-columns:28px 1fr 44px;} .rk-row .rk-detail{grid-column:1/-1;} }
+
 /* HISTORIAL */
 .hist-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px 0;}
 .hist-row{display:grid;grid-template-columns:140px 100px 1fr;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);font-size:12.5px;align-items:center;}
@@ -499,6 +550,7 @@ button,input,select,textarea{font-family:inherit;}
         <div class="tb-sub">Turnos de 30 minutos · visibles para todos</div>
       </div>
       <div class="tb-right">
+        <span class="save-state" id="save-state" title="Estado de guardado"><span id="ss-ico">✓</span><span class="ss-txt" id="ss-txt">Todo guardado</span></span>
         <button class="btn icon ghost" title="Modo oscuro" onclick="toggleTheme()">🌓</button>
         <button class="user-badge" id="user-badge" onclick="showWho()" title="Cambiar de usuario">👤 <span class="ub-name" id="ub-name">—</span></button>
       </div>
@@ -601,8 +653,9 @@ button,input,select,textarea{font-family:inherit;}
       <!-- LLAMADOS DE ATENCIÓN -->
       <section id="view-llamados" style="display:none">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <div class="ll-tabs"><button data-tab="resumen" class="active" onclick="llTab('resumen')">📊 Resumen</button><button data-tab="planilla" onclick="llTab('planilla')">🗓️ Planilla mensual</button></div>
+          <div class="ll-tabs"><button data-tab="resumen" class="active" onclick="llTab('resumen')">📊 Resumen</button><button data-tab="planilla" onclick="llTab('planilla')">🗓️ Planilla mensual</button><button data-tab="ranking" onclick="llTab('ranking')">🏆 Ranking mensual</button></div>
           <div class="tb-spacer"></div>
+          <button class="btn" style="margin-bottom:12px" onclick="llExport()">⬇️ Exportar Excel</button>
           <button class="btn primary" style="margin-bottom:12px" onclick="llOpenAdd()">＋ Cargar llamado</button>
         </div>
         <div id="ll-planilla" style="display:none">
@@ -619,7 +672,21 @@ button,input,select,textarea{font-family:inherit;}
           </div>
           <div class="pm-wrap"><table class="pm" id="pm-table"></table></div>
         </div>
+        <div id="ll-ranking" style="display:none">
+          <div class="pm-bar">
+            <select class="sala-select" id="rk-desde" onchange="renderRK()"></select>
+            <span style="font-size:12px;color:var(--muted);font-weight:600">a</span>
+            <select class="sala-select" id="rk-hasta" onchange="renderRK()"></select>
+            <select class="sala-select" id="rk-top" onchange="renderRK()"><option value="5">Top 5 por mes</option><option value="10" selected>Top 10 por mes</option><option value="999">Todos</option></select>
+          </div>
+          <div class="rk-top">
+            <div class="rk-card"><h4>🔁 Más reiterados <span>meses en alerta (3 o más)</span></h4><div id="rk-rep"></div></div>
+            <div class="rk-card"><h4>📌 Categoría que más se repite <span>en el período</span></h4><div id="rk-cat"></div></div>
+          </div>
+          <div id="rk-months"></div>
+        </div>
         <div id="ll-resumen">
+        <div id="ll-alert"></div>
         <div class="kpis" id="ll-kpis"></div>
         <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div><div class="ll-count" id="ll-legend"></div></div><div class="evo-bars" id="ll-evo"></div></div>
         <div class="ll-toolbar">
@@ -732,6 +799,13 @@ button,input,select,textarea{font-family:inherit;}
   </div>
 </div>
 
+<div class="overlay" id="m-alert" onclick="if(event.target===this)closeModal('m-alert')">
+  <div class="modal" style="max-width:400px">
+    <div class="big-alert"><div class="ba-ico">⚠️</div><h3 id="ba-title"></h3><p id="ba-text"></p></div>
+    <div class="m-foot" style="justify-content:center"><button class="btn" id="ba-ver">Ver detalle</button><button class="btn primary" onclick="closeModal('m-alert')">Entendido</button></div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -800,6 +874,59 @@ function toggleTheme(){ const cur = document.documentElement.getAttribute('data-
 (function(){ if (localStorage.getItem('sala_theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); })();
 
 // ═══════════════════════════════════════════════════════════════
+// GUARDADO SEGURO: reintentos, cola pendiente y estado visible
+// ═══════════════════════════════════════════════════════════════
+const SAVE = { busy: 0 };
+function setSave(kind, txt){
+  const el = document.getElementById('save-state'); if (!el) return;
+  el.className = 'save-state ' + (kind === 'ok' ? '' : kind);
+  document.getElementById('ss-ico').textContent = { ok:'✓', busy:'⏳', warn:'📶', err:'⚠️' }[kind];
+  document.getElementById('ss-txt').textContent = txt;
+}
+function refreshSaveState(){
+  const pend = outboxGet().length;
+  if (SAVE.busy) setSave('busy', 'Guardando…');
+  else if (pend) setSave('warn', `${pend} pendiente${pend>1?'s':''} · reintentando`);
+  else setSave('ok', 'Todo guardado');
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function retryable(e){ return !!e && (!e.code || /^(5|08|57)/.test(String(e.code)) || /fetch|network|timeout|load failed/i.test(e.message || '')); }
+async function withRetry(fn, tries = 4){
+  SAVE.busy++; refreshSaveState();
+  let r;
+  try {
+    for (let i = 0; i < tries; i++){
+      try { r = await fn(); } catch (ex) { r = { error: { message: String(ex) } }; }
+      if (!r.error || !retryable(r.error)) break;
+      setSave('warn', 'Sin conexión · reintentando…');
+      await sleep(700 * 2 ** i);
+    }
+  } finally { SAVE.busy--; refreshSaveState(); }
+  return r;
+}
+// Cola local de llamados: primero se guarda en el dispositivo, después se sube.
+// Cada llamado lleva un client_id único, así un reintento nunca lo duplica.
+function outboxGet(){ try { return JSON.parse(localStorage.getItem('sj_outbox') || '[]'); } catch { return []; } }
+function outboxSet(a){ try { localStorage.setItem('sj_outbox', JSON.stringify(a)); } catch {} refreshSaveState(); }
+let flushing = false;
+async function flushOutbox(){
+  if (flushing) return; flushing = true;
+  try {
+    for (const row of outboxGet()){
+      const r = await withRetry(() => sb.from('sj_llamados').insert(row), 2);
+      if (!r.error || r.error.code === '23505'){ outboxSet(outboxGet().filter(x => x.client_id !== row.client_id)); continue; }
+      if (retryable(r.error)) break; // sin conexión: queda en cola
+      outboxSet(outboxGet().filter(x => x.client_id !== row.client_id));
+      toast(`No se pudo guardar el llamado de ${row.colaborador}: ${r.error.message}`, 'err');
+      if (LL.data) LL.data = LL.data.filter(x => x.client_id !== row.client_id);
+    }
+  } finally { flushing = false; refreshSaveState(); }
+}
+setInterval(flushOutbox, 15000);
+window.addEventListener('online', flushOutbox);
+window.addEventListener('beforeunload', e => { if (outboxGet().length || SAVE.busy){ e.preventDefault(); e.returnValue = ''; } });
+
+// ═══════════════════════════════════════════════════════════════
 // ACCESO + ¿QUIÉN SOS?
 // ═══════════════════════════════════════════════════════════════
 function gateLogin(){
@@ -814,6 +941,7 @@ async function afterGate(){
   if (!S.user || !S.personas.some(p => p.nombre === S.user)) showWho(); else updateBadge();
   goView('inicio');
   subscribeRealtime();
+  flushOutbox();
 }
 
 function showWho(){
@@ -1118,7 +1246,7 @@ function setDur(m){ const s = +document.getElementById('f-desde').value; documen
 
 function openNew(date, s, e){
   if (!S.user) return showWho();
-  S.editingId = null;
+  S.editingId = null; S.newId = null;
   const t = todayStr();
   if (!date){
     date = S.date < t ? t : S.date;
@@ -1195,15 +1323,32 @@ async function saveReserva(){
     editado_por: S.user,
   };
   saving = true; const btn = document.getElementById('f-save'); btn.disabled = true; btn.textContent = 'Guardando…';
-  const q = S.editingId ? sb.from('sala_reservas').update(row).eq('id', S.editingId) : sb.from('sala_reservas').insert(row);
-  const { error } = await q;
+  let error;
+  if (S.editingId){
+    // bloqueo optimista: solo se guarda si nadie la modificó desde que la abriste
+    const r = await withRetry(() => sb.from('sala_reservas').update(row).eq('id', S.editingId).eq('cancelada', false).eq('updated_at', S.editingStamp).select('id'));
+    error = r.error;
+    if (!error && (!r.data || !r.data.length)){
+      saving = false; btn.textContent = 'Guardar cambios'; btn.disabled = false;
+      closeModal('m-form'); await loadReservas();
+      toast('Otra persona modificó o canceló esta reserva mientras la editabas. Te muestro cómo quedó: revisala y volvé a editar si hace falta.', 'err');
+      if (S.reservas.some(x => x.id === S.editingId)) openDetail(S.editingId);
+      S.editingId = null; return;
+    }
+  } else {
+    row.id = S.newId || (S.newId = crypto.randomUUID()); // mismo id en cada reintento: nunca se duplica
+    const r = await withRetry(() => sb.from('sala_reservas').insert(row));
+    error = r.error && r.error.code === '23505' ? null : r.error;
+  }
   saving = false; btn.textContent = S.editingId ? 'Guardar cambios' : 'Guardar reserva';
   if (error){
     btn.disabled = false;
     if (error.code === '23P01'){ toast('Alguien reservó ese horario recién. Actualicé la grilla.', 'err'); await loadReservas(); validateForm(); }
+    else if (retryable(error)) toast('Sin conexión: no se pudo guardar. Tus datos siguen en el formulario, probá de nuevo en un momento.', 'err');
     else toast('No se pudo guardar: ' + error.message, 'err');
     return;
   }
+  S.newId = null;
   closeModal('m-form');
   toast(S.editingId ? 'Reserva actualizada ✓' : `Reservado ✓ ${fmtShort(date)} ${hm(s)}–${hm(e)}`, 'ok');
   S.editingId = null;
@@ -1239,7 +1384,7 @@ function editCurrent(){
   const r = S.current; if (!r) return;
   const a = parseISO(r.inicio), b = parseISO(r.fin);
   closeModal('m-det');
-  S.editingId = r.id;
+  S.editingId = r.id; S.editingStamp = r.updated_at;
   document.getElementById('f-title').textContent = 'Editar reserva';
   document.getElementById('f-save').textContent = 'Guardar cambios';
   document.getElementById('f-motivo').value = r.titulo || '';
@@ -1253,8 +1398,9 @@ function editCurrent(){
 }
 async function cancelReserva(){
   const r = S.current; if (!r) return;
-  const { error } = await sb.from('sala_reservas').update({ cancelada: true, cancelada_por: S.user, cancelada_at: new Date().toISOString(), editado_por: S.user }).eq('id', r.id);
+  const { data, error } = await withRetry(() => sb.from('sala_reservas').update({ cancelada: true, cancelada_por: S.user, cancelada_at: new Date().toISOString(), editado_por: S.user }).eq('id', r.id).eq('cancelada', false).eq('updated_at', r.updated_at).select('id'));
   if (error) return toast('No se pudo cancelar: ' + error.message, 'err');
+  if (!data || !data.length){ closeModal('m-det'); await loadReservas(); return toast('Esta reserva cambió recién (otra persona la editó o canceló). Ya ves la versión actual.', 'err'); }
   closeModal('m-det'); toast('Reserva cancelada. El turno quedó libre.', 'ok'); loadReservas();
 }
 async function releaseNow(){
@@ -1263,8 +1409,9 @@ async function releaseNow(){
   const a = parseISO(r.inicio);
   const end = Math.ceil((nowMin()+1)/SLOT)*SLOT;
   if (end <= a.min) return cancelReserva();
-  const { error } = await sb.from('sala_reservas').update({ fin: toISO(a.date, end), editado_por: S.user }).eq('id', r.id);
+  const { data, error } = await withRetry(() => sb.from('sala_reservas').update({ fin: toISO(a.date, end), editado_por: S.user }).eq('id', r.id).eq('cancelada', false).eq('updated_at', r.updated_at).select('id'));
   if (error) return toast('No se pudo liberar: ' + error.message, 'err');
+  if (!data || !data.length){ closeModal('m-det'); await loadReservas(); return toast('Esta reserva cambió recién. Ya ves la versión actual.', 'err'); }
   closeModal('m-det'); toast(`Listo, la sala queda libre desde las ${hm(end)}`, 'ok'); loadReservas();
 }
 
@@ -1417,13 +1564,15 @@ async function loadLL(force){
   LL.silent = false;
   const all = []; let from = 0;
   while (true){
-    const { data, error } = await sb.from('sj_llamados').select('id,fecha,mes,colaborador,categoria,cantidad,marca,nota,cargado_por,created_at,origen').eq('anulado', false).order('id').range(from, from + 999);
+    const { data, error } = await sb.from('sj_llamados').select('id,fecha,mes,colaborador,categoria,cantidad,marca,nota,cargado_por,created_at,origen,client_id').eq('anulado', false).order('id').range(from, from + 999);
     if (error){ LL.loading = false; toast('No se pudieron cargar los llamados', 'err'); return; }
     all.push(...data); if (data.length < 1000) break; from += 1000;
   }
   const cq = await sb.from('sj_colaboradores').select('nombre,activo').order('nombre');
   LL.colabs = cq.error ? [...new Set(all.map(r => r.colaborador))].sort().map(n => ({ nombre: n, activo: true })) : cq.data;
   document.getElementById('la-colabs').innerHTML = LL.colabs.filter(c => c.activo).map(c => `<option value="${esc(c.nombre)}">`).join('');
+  const seen = new Set(all.map(r => r.client_id).filter(Boolean));
+  outboxGet().filter(r => !seen.has(r.client_id)).forEach(r => all.push({ ...r, id: 'tmp-' + r.client_id, pendiente: true }));
   LL.data = all; LL.loading = false;
   const meses = [...new Set(all.map(r => r.mes))].sort().reverse();
   document.getElementById('ll-mes').innerHTML = '<option value="">Todos los meses</option>' + meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
@@ -1439,6 +1588,8 @@ function renderLL(){
   if (!LL.data) return;
   if (S.view === 'inicio') return renderHome();
   if (LL.tab === 'planilla') renderPM();
+  if (LL.tab === 'ranking') renderRK();
+  renderAlertPanel();
   document.getElementById('ll-mes').value = LL.mes;
   const base = LL.data.filter(r => !LL.mes || r.mes === LL.mes);
   const rows = base.filter(r => !LL.cat || r.categoria === LL.cat);
@@ -1497,7 +1648,7 @@ function renderLL(){
     const u = o.ultimo.endsWith('-00') ? mesLbl(o.ultimo.slice(0,7), true) : fmtShort(o.ultimo);
     html += `<tr onclick="llDetail('${esc(o.nombre).replace(/'/g,"\\'")}')">
       <td><span class="rank ${o.rank<=3?'top':''}">${o.rank}</span></td>
-      <td class="cname">${esc(o.nombre)}</td>` +
+      <td class="cname">${esc(o.nombre)}${LL.mes && o.total >= LL_ALERTA && !LL.cat ? '<span class="alert-badge">3+</span>' : ''}</td>` +
       LL_CATS.map(c => `<td class="num hide-sm">${o.cats[c.k] ? `<span class="cnt" style="background:${c.bg};color:${c.c}">${o.cats[c.k]}</span>` : '<span class="cnt zero">–</span>'}</td>`).join('') +
       `<td class="num"><span class="tot">${o.total}</span></td>
       <td class="hide-sm"><div class="minibar" style="width:${Math.max(18, o.total/maxT*100)}%">${LL_CATS.map(c => o.cats[c.k] ? `<div style="width:${o.cats[c.k]/o.total*100}%;background:${c.c}"></div>` : '').join('')}</div></td>
@@ -1539,6 +1690,7 @@ function llTab(t){
   document.querySelectorAll('.ll-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
   document.getElementById('ll-planilla').style.display = t === 'planilla' ? '' : 'none';
   document.getElementById('ll-resumen').style.display = t === 'resumen' ? '' : 'none';
+  document.getElementById('ll-ranking').style.display = t === 'ranking' ? '' : 'none';
   if (LL.data) renderLL();
 }
 function pmShift(n){ const [y, m] = LL.pm.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); LL.pm = d.toISOString().slice(0,7); renderPM(); }
@@ -1573,12 +1725,13 @@ function renderPM(){
   if (!names.length) html += `<tr><td class="ll-empty" colspan="${days.length+2}">No hay colaboradores que coincidan.</td></tr>`;
   names.forEach(n => {
     const nn = esc(n).replace(/'/g, "\\'");
-    html += `<tr><td class="c-name" title="${esc(n)}">${esc(n)}</td>` + days.map(d => {
+    const al = (totBy[n] || 0) >= LL_ALERTA;
+    html += `<tr class="${al?'alert':''}"><td class="c-name" title="${esc(n)}${al ? ' · llegó a ' + totBy[n] + ' llamados en el mes' : ''}">${esc(n)}</td>` + days.map(d => {
       const rs = cell.get(n + '|' + d) || [];
       const w = dow(d);
       const dots = LL_CATS.map(c => { const k = rs.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0); return k ? `<span class="dot" style="background:${c.c}" title="${c.k}: ${k}">${k > 1 ? k : ''}</span>` : ''; }).join('');
       return `<td class="cell ${w===6?'sat':''} ${w===1?'week-start':''} ${d>t?'future':''}" onclick="llOpenAdd('${nn}','${d}')">${dots ? `<div class="dots">${dots}</div>` : ''}</td>`;
-    }).join('') + `<td class="c-tot">${totBy[n] || ''}</td></tr>`;
+    }).join('') + `<td class="c-tot ${al?'alert':''}">${totBy[n] || ''}</td></tr>`;
   });
   html += '</tbody>';
   document.getElementById('pm-table').innerHTML = html;
@@ -1609,7 +1762,7 @@ function renderExist(){
   const rs = (LL.data || []).filter(r => r.colaborador === n && r.fecha === f);
   document.getElementById('la-exist').innerHTML = rs.length ? `<div class="field"><label>Ya cargado ese día</label></div>` + rs.map(r => { const c = LL_CATS.find(x => x.k === r.categoria);
     return `<div class="det-item"><span class="cat-pill" style="background:${c.bg};color:${c.c}">● ${r.categoria}</span>${r.cantidad>1?`<b>×${r.cantidad}</b>`:''}${r.marca?`<span class="mark">${r.marca}</span>`:''}
-      <span style="color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.nota || (r.cargado_por ? 'por ' + firstName(r.cargado_por) : 'planilla original'))}</span>
+      <span style="color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.pendiente ? '⏳ subiendo… · ' : ''}${esc(r.nota || (r.cargado_por ? 'por ' + firstName(r.cargado_por) : 'planilla original'))}</span>
       <button class="anular" onclick="llAnular(${r.id})">Anular</button></div>`; }).join('') : '';
 }
 function llValidate(){
@@ -1638,19 +1791,26 @@ async function llSave(){
     LL.colabs.push({ nombre: n, activo: true });
   }
   const row = { fecha: f, mes: f.slice(0,7), colaborador: n, categoria: LL.sel, cantidad: +document.getElementById('la-cant').value,
-    marca: document.getElementById('la-marca').value || null, nota: document.getElementById('la-nota').value.trim() || null, origen: 'app', cargado_por: S.user };
-  const btn = document.getElementById('la-save'); btn.disabled = true; btn.textContent = 'Guardando…';
-  const { error } = await sb.from('sj_llamados').insert(row);
-  btn.textContent = 'Guardar llamado';
-  if (error){ btn.disabled = false; return toast('No se pudo guardar: ' + error.message, 'err'); }
-  toast(`Cargado ✓ ${firstName(n.split(', ').reverse().join(' '))} · ${LL.sel}`, 'ok');
+    marca: document.getElementById('la-marca').value || null, nota: document.getElementById('la-nota').value.trim() || null, origen: 'app', cargado_por: S.user,
+    client_id: crypto.randomUUID() };
+  const antes = llTotalMes(n, row.mes);
+  // 1) queda guardado en el dispositivo  2) se sube  3) si no hay conexión, se reintenta solo
+  outboxSet([...outboxGet(), row]);
+  LL.data.push({ ...row, id: 'tmp-' + row.client_id, pendiente: true });
+  const cat = LL.sel;
+  await flushOutbox();
+  const pend = outboxGet().some(x => x.client_id === row.client_id);
+  toast(pend ? `Guardado en este dispositivo · se sube apenas vuelva la conexión` : `Cargado ✓ ${n} · ${cat}`, pend ? '' : 'ok');
   await loadLL(true);
+  llCheckAlert(n, row.mes, antes);
   LL.sel = null; renderCatBtns(); renderExist(); llValidate();
   document.getElementById('la-nota').value = '';
 }
 async function llAnular(id){
-  const { error } = await sb.from('sj_llamados').update({ anulado: true, anulado_por: S.user, anulado_at: new Date().toISOString() }).eq('id', id);
+  if (String(id).startsWith('tmp-')){ const cid = id.slice(4); outboxSet(outboxGet().filter(x => x.client_id !== cid)); LL.data = LL.data.filter(x => x.id !== id); renderLL(); renderExist(); return toast('Quitado antes de subirse', 'ok'); }
+  const { data, error } = await withRetry(() => sb.from('sj_llamados').update({ anulado: true, anulado_por: S.user, anulado_at: new Date().toISOString() }).eq('id', id).eq('anulado', false).select('id'));
   if (error) return toast('No se pudo anular: ' + error.message, 'err');
+  if (!data || !data.length) toast('Ese llamado ya lo había anulado otra persona.', '');
   toast('Llamado anulado (queda registrado)', 'ok');
   await loadLL(true); renderExist();
 }
@@ -1662,6 +1822,165 @@ async function pmAddColab(){
   const { error } = await sb.from('sj_colaboradores').insert({ nombre, creado_por: S.user });
   if (error) return toast('No se pudo agregar: ' + error.message, 'err');
   LL.colabs.push({ nombre, activo: true }); renderPM(); toast('Colaborador agregado ✓', 'ok');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ALERTA: 3 O MÁS LLAMADOS EN EL MES
+// ═══════════════════════════════════════════════════════════════
+const LL_ALERTA = 3;
+function llTotalMes(n, ym){ return (LL.data || []).filter(r => r.colaborador === n && r.mes === ym).reduce((a, r) => a + r.cantidad, 0); }
+function llAlertas(ym){
+  const m = {}; (LL.data || []).filter(r => r.mes === ym).forEach(r => m[r.colaborador] = (m[r.colaborador] || 0) + r.cantidad);
+  return Object.entries(m).filter(([, v]) => v >= LL_ALERTA).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+function llCheckAlert(n, ym, antes){
+  const ahora = llTotalMes(n, ym);
+  if (ahora < LL_ALERTA) return;
+  document.getElementById('ba-title').textContent = ahora === LL_ALERTA && antes < LL_ALERTA ? `${n} llegó a ${LL_ALERTA} llamados` : `${n} ya suma ${ahora} llamados`;
+  document.getElementById('ba-text').innerHTML = `En <b>${mesLbl(ym)}</b>. ` + LL_CATS.map(c => { const k = (LL.data||[]).filter(r => r.colaborador === n && r.mes === ym && r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0); return k ? `${c.k}: <b>${k}</b>` : ''; }).filter(Boolean).join(' · ');
+  document.getElementById('ba-ver').onclick = () => { closeModal('m-alert'); closeModal('m-lladd'); llDetail(n); };
+  openModal('m-alert');
+}
+function renderAlertPanel(){
+  const el = document.getElementById('ll-alert'); if (!el || !LL.data) return;
+  const ym = LL.mes || todayStr().slice(0,7);
+  const al = llAlertas(ym);
+  el.innerHTML = `<div class="alert-panel"><div class="ap-head">🚨 Llegaron a ${LL_ALERTA} o más llamados <span>· ${mesLbl(ym)}${LL.mes ? '' : ' (mes en curso)'}</span></div>` +
+    (al.length ? `<div class="ap-list">${al.map(([n, v]) => `<span class="ap-chip" onclick="llDetail('${esc(n).replace(/'/g,"\\'")}')"><b>${v}</b>${esc(n)}</span>`).join('')}</div>`
+               : `<div class="ap-ok">✓ Nadie llegó a ${LL_ALERTA} en este mes.</div>`) + '</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RANKING MENSUAL (los más reiterados de cada mes, con detalle)
+// ═══════════════════════════════════════════════════════════════
+function llMonthStats(ym){
+  const m = new Map();
+  LL.data.filter(r => r.mes === ym).forEach(r => {
+    let o = m.get(r.colaborador); if (!o){ o = { n: r.colaborador, t: 0, cats: {}, ev: [] }; m.set(r.colaborador, o); }
+    o.t += r.cantidad; o.cats[r.categoria] = (o.cats[r.categoria] || 0) + r.cantidad; o.ev.push(r);
+  });
+  const arr = [...m.values()].sort((a, b) => b.t - a.t || a.n.localeCompare(b.n));
+  arr.forEach((o, i) => { o.rank = i && arr[i-1].t === o.t ? arr[i-1].rank : i + 1; o.ev.sort((a, b) => String(a.fecha||'').localeCompare(String(b.fecha||''))); });
+  return arr;
+}
+LL.rkOpen = {};
+function renderRK(){
+  const meses = [...new Set(LL.data.map(r => r.mes))].sort();
+  const d = document.getElementById('rk-desde'), hs = document.getElementById('rk-hasta');
+  if (!d.options.length){
+    const opts = meses.map(m => `<option value="${m}">${mesLbl(m)}</option>`).join('');
+    d.innerHTML = opts; hs.innerHTML = opts;
+    d.value = meses[Math.max(0, meses.length - 6)]; hs.value = meses[meses.length - 1];
+  }
+  const top = +document.getElementById('rk-top').value;
+  const sel = meses.filter(m => m >= d.value && m <= hs.value).reverse();
+  // reincidentes: meses en alerta por colaborador
+  const rep = {};
+  sel.forEach(m => llAlertas(m).forEach(([n]) => (rep[n] = rep[n] || []).push(m)));
+  const repArr = Object.entries(rep).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  document.getElementById('rk-rep').innerHTML = repArr.length ? repArr.slice(0, 8).map(([n, ms]) => `<div class="rk-rep" onclick="llDetail('${esc(n).replace(/'/g,"\\'")}')">
+      <b>${esc(n)}</b><div class="rk-months">${ms.slice().sort().map(m => `<i>${mesLbl(m, true)}</i>`).join('')}</div><span class="rr-n">${ms.length} ${ms.length===1?'mes':'meses'}</span></div>`).join('')
+    : '<div class="ap-ok">✓ Nadie llegó a 3 en el período elegido.</div>';
+  // categoría que más se repite
+  const per = LL.data.filter(r => r.mes >= d.value && r.mes <= hs.value);
+  const tt = per.reduce((a, r) => a + r.cantidad, 0) || 1;
+  document.getElementById('rk-cat').innerHTML = LL_CATS.map(c => ({ c, n: per.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0) })).sort((a, b) => b.n - a.n).map(({ c, n }) => `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px"><span style="width:150px;font-weight:700">${c.k}</span>
+      <div style="flex:1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden"><div style="height:100%;width:${n/tt*100}%;background:${c.c}"></div></div>
+      <b style="width:70px;text-align:right">${n} · ${Math.round(n/tt*100)}%</b></div>`).join('');
+  // tarjetas por mes
+  document.getElementById('rk-months').innerHTML = sel.map(m => {
+    const st = llMonthStats(m), tot = st.reduce((a, o) => a + o.t, 0), al = st.filter(o => o.t >= LL_ALERTA).length;
+    const lim = LL.rkOpen[m] ? 999 : top;
+    const rows = st.filter(o => o.rank <= lim);
+    return `<div class="rk-month"><div class="rk-mh"><div><div class="rk-mt">${mesLbl(m)}</div><div class="rk-ms">${tot} llamados · ${st.length} colaboradores</div></div>
+        <div class="rk-al">${al ? `<span class="cat-pill" style="background:var(--danger-lt);color:var(--danger)">⚠️ ${al} con 3 o más</span>` : '<span class="cat-pill" style="background:var(--avanza-lt);color:var(--avanza-md)">✓ Sin alertas</span>'}</div></div>` +
+      rows.map(o => {
+        const masRep = Object.entries(o.cats).sort((a, b) => b[1] - a[1])[0];
+        return `<div class="rk-row" onclick="llDetail('${esc(o.n).replace(/'/g,"\\'")}')">
+          <span class="rank ${o.rank<=3?'top':''}">${o.rank}</span>
+          <div><div class="cname">${esc(o.n)}${o.t >= LL_ALERTA ? '<span class="alert-badge">3+</span>' : ''}</div>
+            <div style="font-size:11px;color:var(--muted)">Más reiterado: <b style="color:${LL_CATS.find(c=>c.k===masRep[0]).c}">${masRep[0]}</b>${masRep[1]>1?' ×'+masRep[1]:''}</div></div>
+          <span class="tot ${o.t>=LL_ALERTA?'alert':''}" style="text-align:center">${o.t}</span>
+          <div class="rk-detail">${o.ev.map(r => { const c = LL_CATS.find(x => x.k === r.categoria); return `<span class="rk-ev" style="background:${c.bg};color:${c.c}" title="${r.categoria}${r.nota?' · '+esc(r.nota):''}">${r.fecha ? +r.fecha.slice(8) + '/' + +r.fecha.slice(5,7) : 's/f'} · ${c.short}${r.cantidad>1?' ×'+r.cantidad:''}</span>`; }).join('')}</div>
+        </div>`;
+      }).join('') +
+      (st.filter(o => o.rank > top).length && !LL.rkOpen[m] ? `<div class="rk-more" onclick="LL.rkOpen['${m}']=1;renderRK()">Ver los ${st.filter(o => o.rank > top).length} restantes ↓</div>` : '') +
+      (!st.length ? '<div class="ll-empty">Sin llamados cargados en este mes.</div>' : '') + '</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// EXPORTAR A EXCEL
+// ═══════════════════════════════════════════════════════════════
+async function llExport(){
+  if (!LL.data) return;
+  if (!window.ExcelJS) return toast('No se pudo cargar el generador de Excel. Revisá la conexión.', 'err');
+  const wb = new ExcelJS.Workbook(); wb.creator = S.user || 'Sala de Reuniones'; wb.created = new Date();
+  const HEAD = { type:'pattern', pattern:'solid', fgColor:{ argb:'FF1A2340' } };
+  const style = ws => { const r = ws.getRow(1); r.font = { bold:true, color:{ argb:'FFFFFFFF' } }; r.fill = HEAD; r.alignment = { vertical:'middle', horizontal:'center', wrapText:true }; r.height = 30; ws.views = [{ state:'frozen', ySplit:1, xSplit:ws.__xs || 0 }]; ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ws.columnCount } }; };
+  const catFill = k => ({ type:'pattern', pattern:'solid', fgColor:{ argb:'FF' + LL_CATS.find(c => c.k === k).c.slice(1).toUpperCase() } });
+  const ALERT = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFFDEAEA' } };
+  const filtro = LL.data.filter(r => (!LL.mes || r.mes === LL.mes) && (!LL.cat || r.categoria === LL.cat) && (!LL.q || normTxt(r.colaborador).includes(normTxt(LL.q))));
+
+  // 1. Ranking (con los filtros de pantalla)
+  const ws1 = wb.addWorksheet('Ranking');
+  ws1.columns = [{ header:'#', width:5 }, { header:'Colaborador', width:32 }, ...LL_CATS.map(c => ({ header:c.k, width:16 })), { header:'Total', width:9 }, { header:'Último', width:12 }];
+  const map = new Map();
+  filtro.forEach(r => { let o = map.get(r.colaborador); if (!o){ o = { n:r.colaborador, t:0, c:{}, u:'' }; map.set(r.colaborador, o); } o.t += r.cantidad; o.c[r.categoria] = (o.c[r.categoria]||0) + r.cantidad; if ((r.fecha||'') > o.u) o.u = r.fecha || ''; });
+  [...map.values()].sort((a, b) => b.t - a.t || a.n.localeCompare(b.n)).forEach((o, i) => {
+    const row = ws1.addRow([i+1, o.n, ...LL_CATS.map(c => o.c[c.k] || null), o.t, o.u ? new Date(o.u + 'T12:00:00') : null]);
+    row.getCell(LL_CATS.length + 4).numFmt = 'dd/mm/yyyy';
+    if (LL.mes && o.t >= LL_ALERTA) row.eachCell(c => c.fill = ALERT);
+  });
+  style(ws1);
+
+  // 2. Detalle (cada llamado)
+  const ws2 = wb.addWorksheet('Detalle');
+  ws2.columns = [{ header:'Fecha', width:12 }, { header:'Mes', width:14 }, { header:'Colaborador', width:32 }, { header:'Categoría', width:22 }, { header:'Cantidad', width:10 }, { header:'Marca', width:8 }, { header:'Observación', width:36 }, { header:'Cargado por', width:20 }];
+  filtro.slice().sort((a, b) => String(a.fecha||a.mes).localeCompare(String(b.fecha||b.mes)) || a.colaborador.localeCompare(b.colaborador)).forEach(r => {
+    const row = ws2.addRow([r.fecha ? new Date(r.fecha + 'T12:00:00') : 'Sin fecha', mesLbl(r.mes), r.colaborador, r.categoria, r.cantidad, r.marca || '', r.nota || '', r.cargado_por || 'Planilla original']);
+    row.getCell(1).numFmt = 'dd/mm/yyyy';
+    row.getCell(4).fill = catFill(r.categoria); row.getCell(4).font = { color:{ argb:'FFFFFFFF' }, bold:true };
+  });
+  style(ws2);
+
+  // 3. Planilla del mes (como la original: lunes a sábado)
+  const ym = LL.mes || LL.pm || todayStr().slice(0,7), days = monthDays(ym);
+  const ws3 = wb.addWorksheet('Planilla ' + mesLbl(ym, true));
+  ws3.__xs = 1;
+  ws3.columns = [{ header:'Colaborador', width:30 }, ...days.map(d => ({ header: DOW_SHORT[dow(d)] + ' ' + +d.slice(8), width:7 })), ...LL_CATS.map(c => ({ header:c.short, width:12 })), { header:'Total', width:8 }];
+  const recs = LL.data.filter(r => r.mes === ym);
+  const names = [...new Set([...LL.colabs.filter(c => c.activo).map(c => c.nombre), ...recs.map(r => r.colaborador)])].sort((a, b) => a.localeCompare(b));
+  const initials = { 'Reclamo mal generado':'R', 'Pedido devuelto':'P', 'Error de información':'E', 'Alertas actitudinales':'A' };
+  names.forEach(n => {
+    const rs = recs.filter(r => r.colaborador === n), tot = rs.reduce((a, r) => a + r.cantidad, 0);
+    const row = ws3.addRow([n, ...days.map(d => { const x = rs.filter(r => r.fecha === d); return x.length ? x.map(r => initials[r.categoria] + (r.cantidad > 1 ? r.cantidad : '')).join(' ') : null; }),
+      ...LL_CATS.map(c => rs.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0) || null), tot || null]);
+    days.forEach((d, i) => { const x = rs.filter(r => r.fecha === d); const cell = row.getCell(i + 2); cell.alignment = { horizontal:'center' };
+      if (x.length) { cell.fill = catFill(x[0].categoria); cell.font = { color:{ argb:'FFFFFFFF' }, bold:true }; }
+      else if (dow(d) === 6) cell.fill = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFF4F0FD' } }; });
+    if (tot >= LL_ALERTA){ row.getCell(1).fill = ALERT; row.getCell(1).font = { bold:true, color:{ argb:'FFC0392B' } }; row.getCell(row.cellCount).font = { bold:true, color:{ argb:'FFC0392B' } }; }
+  });
+  style(ws3);
+  ws3.addRow([]); ws3.addRow(['Referencias: R = Reclamo mal generado · P = Pedido devuelto · E = Error de información · A = Alertas actitudinales · en rojo: 3 o más en el mes']).font = { italic:true, color:{ argb:'FF64748B' } };
+
+  // 4. Ranking mensual
+  const ws4 = wb.addWorksheet('Ranking mensual');
+  ws4.columns = [{ header:'Mes', width:16 }, { header:'#', width:5 }, { header:'Colaborador', width:32 }, { header:'Total', width:8 }, ...LL_CATS.map(c => ({ header:c.k, width:16 })), { header:'Más reiterado', width:22 }, { header:'Alerta 3+', width:10 }, { header:'Detalle', width:60 }];
+  [...new Set(LL.data.map(r => r.mes))].sort().reverse().forEach(m => llMonthStats(m).forEach(o => {
+    const mr = Object.entries(o.cats).sort((a, b) => b[1] - a[1])[0][0];
+    const row = ws4.addRow([mesLbl(m), o.rank, o.n, o.t, ...LL_CATS.map(c => o.cats[c.k] || null), mr, o.t >= LL_ALERTA ? 'SÍ' : '', o.ev.map(r => (r.fecha ? +r.fecha.slice(8) + '/' + +r.fecha.slice(5,7) : 's/f') + ' ' + initials[r.categoria] + (r.cantidad > 1 ? '×' + r.cantidad : '')).join(', ')]);
+    if (o.t >= LL_ALERTA) row.eachCell(c => c.fill = ALERT);
+  }));
+  style(ws4);
+
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = `Llamados_de_atencion_${LL.mes || 'historico'}_${todayStr()}.xlsx`;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Excel descargado ✓', 'ok');
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1691,7 +2010,7 @@ function renderHome(){
       <div class="lc-lbl">Tus próximas reservas</div><div class="lc-val">${mine.length}</div><div class="lc-sub">${mine[0] ? fmtShort(mine[0].a.date) + ' ' + hm(mine[0].a.min) + ' · ' + esc(mine[0].titulo) : 'No tenés reservas próximas'}</div></div>
     <div class="live-card" onclick="goView('llamados')"><div class="lc-ico" style="background:rgba(232,97,140,.12)">⚠️</div>
       <div class="lc-lbl">Llamados · ${MESES[+ym.slice(5)-1]}</div><div class="lc-val">${llM ?? '…'}</div>
-      <div class="lc-sub">${llM == null ? 'Cargando…' : (llHoy ? llHoy + ' hoy · ' : '') + (llP ? (llM > llP ? `<span class="up">▲</span> vs ${llP} el mes pasado` : llM < llP ? `<span class="down">▼</span> vs ${llP} el mes pasado` : `igual que el mes pasado`) : '')}</div></div>`;
+      <div class="lc-sub">${llM == null ? 'Cargando…' : (llAlertas(ym).length ? `<span class="up">⚠️ ${llAlertas(ym).length} en alerta</span> · ` : '') + (llHoy ? llHoy + ' hoy · ' : '') + (llP ? (llM > llP ? `<span class="up">▲</span> vs ${llP} el mes pasado` : llM < llP ? `<span class="down">▼</span> vs ${llP} el mes pasado` : `igual que el mes pasado`) : '')}</div></div>`;
 }
 
 // ═══════════════════════════════════════════════════════════════
